@@ -1,0 +1,222 @@
+{
+  "case_id": "case_520",
+  "campaign_id": "campaign_03",
+  "timestamp": "2026-12-13T08:50:34.659188+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_12",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_12",
+        "scope_id": "scope_596",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_13",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_596",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_597",
+        "as_of": "2026-06-04"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_520",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "allocation_usd": 123
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "allocation_usd": 7
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "spend_usd": 811.3,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 119,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 490,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "spend_usd": 811.3,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 161,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 798,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_597"
+        },
+        "spend_usd": 811.3,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 196,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 616,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_520",
+        "detail": "max_confirmed_outcomes objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+      },
+      {
+        "source_id": "scope_596",
+        "detail": "Eligible placement in Seattle (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1222",
+        "detail": "ad_12 ran in Seattle on 2026-04-02 ($811.3 spent, 71,629 impressions, 2990 clicks)."
+      },
+      {
+        "source_id": "ad-limit_722",
+        "detail": "ad_12 in scope_596 capped at $60.0. Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2557",
+        "detail": "Seattle qualifying outcome report for ad_12 (119)."
+      },
+      {
+        "source_id": "secondary-report_1291",
+        "detail": "seven_day_uninstall_rate was 35 of 490 (7.14%)."
+      },
+      {
+        "source_id": "delivery_1221",
+        "detail": "ad_13 ran in Seattle on 2026-04-02 ($811.3 spent, 72,430 impressions, 2107 clicks)."
+      },
+      {
+        "source_id": "ad-limit_724",
+        "detail": "ad_13 in scope_596 capped at $123.0. Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2555",
+        "detail": "Seattle qualifying outcome report for ad_13 (161)."
+      },
+      {
+        "source_id": "secondary-report_1290",
+        "detail": "seven_day_uninstall_rate was 63 of 798 (7.89%)."
+      },
+      {
+        "source_id": "scope_597",
+        "detail": "Ineligible placement in Vancouver (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1223",
+        "detail": "ad_13 ran in Vancouver on 2026-04-02 ($811.3 spent, 77,304 impressions, 3110 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2560",
+        "detail": "Vancouver qualifying outcome report for ad_13 (196)."
+      },
+      {
+        "source_id": "secondary-report_1292",
+        "detail": "seven_day_uninstall_rate was 42 of 616 (6.82%)."
+      }
+    ],
+    "rationale": "Fund ad_13 in Seattle ($123), ad_12 in Seattle ($7).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

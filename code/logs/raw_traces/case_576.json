@@ -1,0 +1,170 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "timestamp": "2026-12-13T08:50:34.768687+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_58",
+        "as_of": "2026-04-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_58",
+        "scope_id": "scope_1031",
+        "as_of": "2026-04-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_61",
+        "as_of": "2026-04-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_61",
+        "scope_id": "scope_1032",
+        "as_of": "2026-04-08"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_576",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1032"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1031"
+        },
+        "spend_usd": 465.85,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.75,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 400,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1032"
+        },
+        "spend_usd": 465.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.21,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 380,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_576",
+        "detail": "cost_per_outcome objective, budget $135, guardrail two_channel_publication_failure_rate <= 12%, cutoff 2026-04-08."
+      },
+      {
+        "source_id": "scope_1031",
+        "detail": "Eligible placement in US Eastern (Fanout, web). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_1880",
+        "detail": "ad_58 ran in US Eastern on 2025-08-09 ($465.85 spent, 31,398 impressions, 959 clicks)."
+      },
+      {
+        "source_id": "ad-limit_453",
+        "detail": "ad_58 in scope_1031 capped at $0.0. Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3953",
+        "detail": "US Eastern qualifying outcome report for ad_58 (95)."
+      },
+      {
+        "source_id": "secondary-report_1949",
+        "detail": "two_channel_publication_failure_rate was 35 of 400 (8.75%)."
+      },
+      {
+        "source_id": "scope_1032",
+        "detail": "Eligible placement in US Pacific (Fanout, web). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_1881",
+        "detail": "ad_61 ran in US Pacific on 2025-08-09 ($465.85 spent, 41,480 impressions, 860 clicks)."
+      },
+      {
+        "source_id": "ad-limit_455",
+        "detail": "ad_61 in scope_1032 capped at $67.0. Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3955",
+        "detail": "US Pacific qualifying outcome report for ad_61 (65)."
+      },
+      {
+        "source_id": "secondary-report_1950",
+        "detail": "two_channel_publication_failure_rate was 35 of 380 (9.21%)."
+      }
+    ],
+    "rationale": "Fund ad_61 in US Pacific ($67). Leave $68 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

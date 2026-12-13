@@ -1,0 +1,260 @@
+{
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "timestamp": "2026-12-13T08:50:33.850193+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_72",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_689",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_690",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_71",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_691",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_692",
+        "as_of": "2026-05-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_94",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_689"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 395,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 430,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_691"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "numerator": 25,
+          "denominator": 370,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 765,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_94",
+        "detail": "cost_per_outcome objective, budget $150, guardrail invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+      },
+      {
+        "source_id": "scope_689",
+        "detail": "Ineligible placement in Parbhani (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1370",
+        "detail": "ad_72 ran in Parbhani on 2026-03-08 ($492.75 spent, 87,545 impressions, 2751 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2885",
+        "detail": "Parbhani qualifying outcome report for ad_72 (80)."
+      },
+      {
+        "source_id": "secondary-report_1439",
+        "detail": "invalid_campaign_code_rate was 30 of 395 (7.59%)."
+      },
+      {
+        "source_id": "scope_690",
+        "detail": "Eligible placement in Parbhani (Facebook, web). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_1371",
+        "detail": "ad_72 ran in Parbhani on 2026-03-08 ($492.75 spent, 88,484 impressions, 2171 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2887",
+        "detail": "Parbhani qualifying outcome report for ad_72 (40)."
+      },
+      {
+        "source_id": "secondary-report_1440",
+        "detail": "invalid_campaign_code_rate was 35 of 430 (8.14%)."
+      },
+      {
+        "source_id": "scope_691",
+        "detail": "Ineligible placement in Nashik (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1372",
+        "detail": "ad_71 ran in Nashik on 2026-03-08 ($492.75 spent, 99,389 impressions, 1745 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2889",
+        "detail": "Nashik qualifying outcome report for ad_71 (55)."
+      },
+      {
+        "source_id": "secondary-report_1441",
+        "detail": "invalid_campaign_code_rate was 25 of 370 (6.76%)."
+      },
+      {
+        "source_id": "scope_692",
+        "detail": "Eligible placement in Nashik (Facebook, web). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_1373",
+        "detail": "ad_71 ran in Nashik on 2026-03-08 ($492.75 spent, 123,024 impressions, 3556 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2891",
+        "detail": "Nashik qualifying outcome report for ad_71 (70)."
+      },
+      {
+        "source_id": "secondary-report_1442",
+        "detail": "invalid_campaign_code_rate was 60 of 765 (7.84%)."
+      }
+    ],
+    "rationale": "Fund ad_71 in Nashik ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

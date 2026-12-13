@@ -1,0 +1,166 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "timestamp": "2026-12-13T08:50:34.085195+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_72",
+        "as_of": "2026-05-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_431",
+        "as_of": "2026-05-19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_71",
+        "as_of": "2026-05-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_432",
+        "as_of": "2026-05-19"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_225",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_431"
+        },
+        "spend_usd": 67.94,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 119,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "spend_usd": 67.94,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 113,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_225",
+        "detail": "cost_per_outcome objective, budget $150, guardrail invalid_campaign_code_rate <= 10%, cutoff 2026-05-19."
+      },
+      {
+        "source_id": "scope_431",
+        "detail": "Eligible placement in Parbhani (Google Ads, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_970",
+        "detail": "ad_72 ran in Parbhani on 2026-05-08 ($67.94 spent, 14,694 impressions, 364 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1989",
+        "detail": "Parbhani qualifying outcome report for ad_72 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1039",
+        "detail": "invalid_campaign_code_rate was 9 of 119 (7.56%)."
+      },
+      {
+        "source_id": "scope_432",
+        "detail": "Eligible placement in Nashik (Google Ads, Android). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_971",
+        "detail": "ad_71 ran in Nashik on 2026-05-08 ($67.94 spent, 19,667 impressions, 612 clicks)."
+      },
+      {
+        "source_id": "ad-limit_91",
+        "detail": "ad_71 in scope_432 capped at $75.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_1988",
+        "detail": "Nashik qualifying outcome report for ad_71 (10)."
+      },
+      {
+        "source_id": "secondary-report_1040",
+        "detail": "invalid_campaign_code_rate was 9 of 113 (7.96%)."
+      }
+    ],
+    "rationale": "Fund ad_71 in Nashik ($75). ad_72 in Parbhani remains pending at cutoff 2026-05-19. Leave $75 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

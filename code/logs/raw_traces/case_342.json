@@ -1,0 +1,346 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "timestamp": "2026-12-13T08:50:34.320218+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_101",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_101",
+        "scope_id": "scope_859",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_102",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_859",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_101",
+        "scope_id": "scope_860",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_860",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_101",
+        "scope_id": "scope_861",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_861",
+        "as_of": "2026-07-25"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_342",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percent",
+          "numerator": 66,
+          "denominator": 1200,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 472,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percent",
+          "numerator": 65,
+          "denominator": 1165,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 464,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_861"
+        },
+        "spend_usd": 1901.04,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 3.92,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 408,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_861"
+        },
+        "spend_usd": 2683.84,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 504,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_342",
+        "detail": "cost_per_outcome objective, budget $135, guardrail paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+      },
+      {
+        "source_id": "scope_859",
+        "detail": "Eligible placement in Los Angeles (Facebook, iOS). Spend cap $0."
+      },
+      {
+        "source_id": "delivery_1631",
+        "detail": "ad_101 ran in Los Angeles on 2026-07-08 ($1006.48 spent, 91,113 impressions, 3961 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3431",
+        "detail": "Los Angeles qualifying outcome report for ad_101 (56)."
+      },
+      {
+        "source_id": "secondary-report_1700",
+        "detail": "paid_pickup_cancellation_rate was 66 of 1200 (5.5%)."
+      },
+      {
+        "source_id": "delivery_1630",
+        "detail": "ad_102 ran in Los Angeles on 2026-07-08 ($1006.48 spent, 72,701 impressions, 2749 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3429",
+        "detail": "Los Angeles qualifying outcome report for ad_102 (120)."
+      },
+      {
+        "source_id": "secondary-report_1699",
+        "detail": "paid_pickup_cancellation_rate was 24 of 472 (5.08%)."
+      },
+      {
+        "source_id": "scope_860",
+        "detail": "Eligible placement in Los Angeles (Facebook, web). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_1633",
+        "detail": "ad_101 ran in Los Angeles on 2026-07-08 ($1006.48 spent, 93,375 impressions, 4245 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3435",
+        "detail": "Los Angeles qualifying outcome report for ad_101 (152)."
+      },
+      {
+        "source_id": "secondary-report_1702",
+        "detail": "paid_pickup_cancellation_rate was 65 of 1165 (5.58%)."
+      },
+      {
+        "source_id": "delivery_1632",
+        "detail": "ad_102 ran in Los Angeles on 2026-07-08 ($1006.48 spent, 62,087 impressions, 2567 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3433",
+        "detail": "Los Angeles qualifying outcome report for ad_102 (48)."
+      },
+      {
+        "source_id": "secondary-report_1701",
+        "detail": "paid_pickup_cancellation_rate was 24 of 464 (5.17%)."
+      },
+      {
+        "source_id": "scope_861",
+        "detail": "Ineligible placement in Orange County (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1635",
+        "detail": "ad_101 ran in Orange County on 2026-07-08 ($1901.04 spent, 72,550 impressions, 1753 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3439",
+        "detail": "Orange County qualifying outcome report for ad_101 (216)."
+      },
+      {
+        "source_id": "secondary-report_1704",
+        "detail": "paid_pickup_cancellation_rate was 16 of 408 (3.92%)."
+      },
+      {
+        "source_id": "delivery_1634",
+        "detail": "ad_102 ran in Orange County on 2026-07-08 ($2683.84 spent, 138,500 impressions, 4941 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3437",
+        "detail": "Orange County qualifying outcome report for ad_102 (144)."
+      },
+      {
+        "source_id": "secondary-report_1703",
+        "detail": "paid_pickup_cancellation_rate was 24 of 504 (4.76%)."
+      }
+    ],
+    "rationale": "Fund ad_101 in Los Angeles ($135).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

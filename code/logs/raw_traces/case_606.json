@@ -1,0 +1,248 @@
+{
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "timestamp": "2026-12-13T08:50:34.844994+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_50",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_50",
+        "scope_id": "scope_1363",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_50",
+        "scope_id": "scope_1364",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_51",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_51",
+        "scope_id": "scope_1364",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_51",
+        "scope_id": "scope_1365",
+        "as_of": "2026-12-20"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_606",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1363"
+        },
+        "spend_usd": 1247.2,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "net_value",
+          "value": 3359.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 270,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "net_value",
+          "value": 2319.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 414,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1365"
+        },
+        "spend_usd": 1555.2,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 5724.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.51,
+          "unit": "percent",
+          "numerator": 49,
+          "denominator": 889,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_606",
+        "detail": "net_value objective, budget $125, guardrail late_gift_delivery_rate <= 8%, cutoff 2026-12-20."
+      },
+      {
+        "source_id": "scope_1363",
+        "detail": "Ineligible placement in Northeast (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_2352",
+        "detail": "ad_50 ran in Northeast on 2026-11-18 ($1247.2 spent, 83,690 impressions, 2130 clicks)."
+      },
+      {
+        "source_id": "scope_1364",
+        "detail": "Eligible placement in Northeast (Facebook, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_2349",
+        "detail": "ad_50 ran in Northeast on 2026-12-09 ($1320.5 spent, 82,030 impressions, 1300 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4933",
+        "detail": "Northeast qualifying outcome report for ad_50 (180)."
+      },
+      {
+        "source_id": "secondary-report_2362",
+        "detail": "late_gift_delivery_rate was 12 of 270 (4.44%)."
+      },
+      {
+        "source_id": "delivery_2350",
+        "detail": "ad_51 ran in Northeast on 2026-12-09 ($1320.5 spent, 98,877 impressions, 1879 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4935",
+        "detail": "Northeast qualifying outcome report for ad_51 (140)."
+      },
+      {
+        "source_id": "secondary-report_2363",
+        "detail": "late_gift_delivery_rate was 27 of 414 (6.52%)."
+      },
+      {
+        "source_id": "scope_1365",
+        "detail": "Ineligible placement in Midwest (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2351",
+        "detail": "ad_51 ran in Midwest on 2026-11-11 ($1555.2 spent, 114,303 impressions, 3806 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4937",
+        "detail": "Midwest qualifying outcome report for ad_51 (280)."
+      },
+      {
+        "source_id": "secondary-report_2364",
+        "detail": "late_gift_delivery_rate was 49 of 889 (5.51%)."
+      }
+    ],
+    "rationale": "Fund ad_50 in Northeast ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

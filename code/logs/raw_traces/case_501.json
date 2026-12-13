@@ -1,0 +1,245 @@
+{
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "timestamp": "2026-12-13T08:50:34.628212+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_164",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_164",
+        "scope_id": "scope_181",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_63",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_63",
+        "scope_id": "scope_181",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_64",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_64",
+        "scope_id": "scope_182",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_164",
+          "ad_63",
+          "ad_64"
+        ],
+        "as_of": "2026-09-18"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_501",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.74,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 321,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.66,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 328,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_182"
+        },
+        "spend_usd": 439.32,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "numerator": 18,
+          "denominator": 522,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the DraftKings treatment in designated area A. The caption opens with “Eligible adults can open the fantasy app to see the Battle Royale format.” The button reads “Install Now”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DraftKings treatment ran on Facebook feed in designated area A on 2026-08-30."
+        ],
+        "finding": "arm_01: $516.84 spend, 78 outcomes ($6.63), install_eligibility_rejection_rate 3.66% (12/328); arm_02: $516.84 spend, 162 outcomes ($3.19), install_eligibility_rejection_rate 3.74% (12/321)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_501",
+        "detail": "cost_per_outcome objective, budget $140, guardrail install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18."
+      },
+      {
+        "source_id": "scope_181",
+        "detail": "Eligible placement in designated area A (Facebook, iOS). Spend cap $140."
+      },
+      {
+        "source_id": "delivery_606",
+        "detail": "ad_164 ran in designated area A on 2026-08-30 ($516.84 spent, 32,430 impressions, 1500 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1268",
+        "detail": "designated area A qualifying outcome report for ad_164 (162)."
+      },
+      {
+        "source_id": "secondary-report_698",
+        "detail": "install_eligibility_rejection_rate was 12 of 321 (3.74%)."
+      },
+      {
+        "source_id": "delivery_605",
+        "detail": "ad_63 ran in designated area A on 2026-08-30 ($516.84 spent, 32,430 impressions, 1338 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1266",
+        "detail": "designated area A qualifying outcome report for ad_63 (78)."
+      },
+      {
+        "source_id": "secondary-report_697",
+        "detail": "install_eligibility_rejection_rate was 12 of 328 (3.66%)."
+      },
+      {
+        "source_id": "scope_182",
+        "detail": "Ineligible placement in designated area B (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_607",
+        "detail": "ad_64 ran in designated area B on 2026-08-30 ($439.32 spent, 28,958 impressions, 2029 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1270",
+        "detail": "designated area B qualifying outcome report for ad_64 (192)."
+      },
+      {
+        "source_id": "secondary-report_699",
+        "detail": "install_eligibility_rejection_rate was 18 of 522 (3.45%)."
+      },
+      {
+        "source_id": "ab-test_501",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-09-08: This is the DraftKings treatment in designated area A. The caption opens with “Eligible adults can open the fantasy app to see the Battle Royale format.” The button reads “Install Now”. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Fund ad_164 in designated area A ($140).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "timestamp": "2026-12-13T08:50:34.079917+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_159",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_159",
+        "scope_id": "scope_171",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_50",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_50",
+        "scope_id": "scope_171",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_51",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_51",
+        "scope_id": "scope_172",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_159",
+          "ad_50",
+          "ad_51"
+        ],
+        "as_of": "2026-12-19"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_222",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "net_value",
+          "value": 2845.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 1441.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 18,
+          "denominator": 252,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_172"
+        },
+        "spend_usd": 631.26,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "net_value",
+          "value": 3736.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.98,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 516,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "primary copy",
+        "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and che",
+        "proposed_change": "Test a sharper value/verification hook in ad_50 copy while holding media and CTA fixed.",
+        "source_id": "ad_50"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Barnes & Noble treatment in Northeast. The caption opens with “Check when the Cozy Cottage playset can arrive before ordering.” The button reads “Shop now”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Barnes & Noble treatment ran on Instagram feed in Northeast on 2026-12-05."
+        ],
+        "finding": "arm_01: $742.62 spend, 84 outcomes ($8.84), late_gift_delivery_rate 7.14% (18/252); arm_02: $742.62 spend, 138 outcomes ($5.38), late_gift_delivery_rate pending"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: current ad_50 opening (00:00–00:01.6, 0.79% CTA)",
+          "Treatment: open with 00:01.6–00:05.1 segment (1.27% CTA)"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_222",
+        "detail": "net_value objective, budget $125, guardrail late_gift_delivery_rate <= 8%, cutoff 2026-12-19."
+      },
+      {
+        "source_id": "scope_171",
+        "detail": "Eligible placement in Northeast (Instagram, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_591",
+        "detail": "ad_159 ran in Northeast on 2026-12-05 ($742.62 spent, 41,467 impressions, 1615 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1238",
+        "detail": "Northeast qualifying outcome report for ad_159 (138)."
+      },
+      {
+        "source_id": "secondary-report_682",
+        "detail": "late_gift_delivery_rate is pending (2026-12-23)."
+      },
+      {
+        "source_id": "delivery_590",
+        "detail": "ad_50 ran in Northeast on 2026-12-05 ($742.62 spent, 41,467 impressions, 1472 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1236",
+        "detail": "Northeast qualifying outcome report for ad_50 (84)."
+      },
+      {
+        "source_id": "secondary-report_681",
+        "detail": "late_gift_delivery_rate was 18 of 252 (7.14%)."
+      },
+      {
+        "source_id": "scope_172",
+        "detail": "Ineligible placement in Midwest (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_592",
+        "detail": "ad_51 ran in Midwest on 2026-12-05 ($631.26 spent, 53,519 impressions, 2958 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1240",
+        "detail": "Midwest qualifying outcome report for ad_51 (168)."
+      },
+      {
+        "source_id": "secondary-report_684",
+        "detail": "late_gift_delivery_rate was 36 of 516 (6.98%)."
+      },
+      {
+        "source_id": "ab-test_222",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-12-17: This is the Barnes & Noble treatment in Northeast. The caption opens with “Check when the Cozy Cottage playset can arrive before ordering.” The button reads “Shop now”. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Fund ad_50 in Northeast ($125). ad_159 in Northeast remains pending at cutoff 2026-12-19.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

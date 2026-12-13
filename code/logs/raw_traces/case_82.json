@@ -1,0 +1,187 @@
+{
+  "case_id": "case_82",
+  "campaign_id": "campaign_29",
+  "timestamp": "2026-12-13T08:50:33.822275+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_135",
+        "as_of": "2026-10-06"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_135",
+        "scope_id": "scope_1381",
+        "as_of": "2026-10-06"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_136",
+        "as_of": "2026-10-06"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_136",
+        "scope_id": "scope_1382",
+        "as_of": "2026-10-06"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_135",
+          "ad_136"
+        ],
+        "as_of": "2026-10-06"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_82",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "allocation_usd": 72
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "allocation_usd": 53
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 660,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 344,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_82",
+        "detail": "cost_per_outcome objective, budget $125, guardrail first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+      },
+      {
+        "source_id": "scope_1381",
+        "detail": "Eligible placement in Northeast (LinkedIn, macOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_2376",
+        "detail": "ad_135 ran in Northeast on 2026-09-09 ($407.45 spent, 39,662 impressions, 1125 clicks)."
+      },
+      {
+        "source_id": "ad-limit_490",
+        "detail": "ad_135 in scope_1381 capped at $72.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_4988",
+        "detail": "Northeast qualifying outcome report for ad_135 (80)."
+      },
+      {
+        "source_id": "secondary-report_2387",
+        "detail": "first_exercise_test_failure_rate was 60 of 660 (9.09%)."
+      },
+      {
+        "source_id": "scope_1382",
+        "detail": "Eligible placement in West Coast (LinkedIn, macOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_2377",
+        "detail": "ad_136 ran in West Coast on 2026-09-09 ($407.45 spent, 21,668 impressions, 632 clicks)."
+      },
+      {
+        "source_id": "ad-limit_491",
+        "detail": "ad_136 in scope_1382 capped at $53.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_4990",
+        "detail": "West Coast qualifying outcome report for ad_136 (50)."
+      },
+      {
+        "source_id": "secondary-report_2388",
+        "detail": "first_exercise_test_failure_rate was 36 of 344 (10.47%)."
+      }
+    ],
+    "rationale": "Fund ad_135 in Northeast ($72), ad_136 in West Coast ($53).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

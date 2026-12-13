@@ -1,0 +1,268 @@
+{
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "timestamp": "2026-12-13T08:50:34.083258+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_97",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_97",
+        "scope_id": "scope_1398",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_99",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_99",
+        "scope_id": "scope_1398",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_98",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_98",
+        "scope_id": "scope_1399",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "as_of": "2026-10-14"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_224",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "allocation_usd": 45
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 312,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 320,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 518,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "primary copy",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your",
+        "proposed_change": "Test a sharper value/verification hook in ad_97 copy while holding media and CTA fixed.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_97",
+          "Arm B: ad_98"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_224",
+        "detail": "cost_per_outcome objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+      },
+      {
+        "source_id": "scope_1398",
+        "detail": "Eligible placement in Colorado (Instagram, iOS)."
+      },
+      {
+        "source_id": "delivery_2397",
+        "detail": "ad_97 ran in Colorado on 2026-10-03 ($880.64 spent, 56,290 impressions, 1154 clicks)."
+      },
+      {
+        "source_id": "ad-limit_522",
+        "detail": "ad_97 in scope_1398 capped at $45.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5030",
+        "detail": "Colorado qualifying outcome report for ad_97 (160)."
+      },
+      {
+        "source_id": "secondary-report_2408",
+        "detail": "seven_day_uninstall_rate was 24 of 312 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2399",
+        "detail": "ad_99 ran in Colorado on 2026-10-03 ($880.64 spent, 54,870 impressions, 1170 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5034",
+        "detail": "Colorado qualifying outcome report for ad_99 (224)."
+      },
+      {
+        "source_id": "secondary-report_2410",
+        "detail": "seven_day_uninstall_rate was 48 of 320 (15.0%)."
+      },
+      {
+        "source_id": "scope_1399",
+        "detail": "Eligible placement in Texas (Instagram, Android). Spend cap $110."
+      },
+      {
+        "source_id": "delivery_2398",
+        "detail": "ad_98 ran in Texas on 2026-10-03 ($880.64 spent, 59,473 impressions, 1737 clicks)."
+      },
+      {
+        "source_id": "ad-limit_523",
+        "detail": "ad_98 in scope_1399 capped at $75.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5032",
+        "detail": "Texas qualifying outcome report for ad_98 (104)."
+      },
+      {
+        "source_id": "secondary-report_2409",
+        "detail": "seven_day_uninstall_rate was 35 of 518 (6.76%)."
+      }
+    ],
+    "rationale": "Fund ad_97 in Colorado ($45), ad_98 in Texas ($75). ad_99 in Colorado failed seven_day_uninstall_rate at 15.0%. Leave $10 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

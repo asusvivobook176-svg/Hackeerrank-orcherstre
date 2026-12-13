@@ -1,0 +1,221 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "timestamp": "2026-12-13T08:50:34.099260+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_101",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_101",
+        "scope_id": "scope_440",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_102",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_440",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_441",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_101",
+          "ad_102"
+        ],
+        "as_of": "2026-07-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_232",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 480.52,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 202,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 404.64,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "numerator": 11,
+          "denominator": 198,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_441"
+        },
+        "spend_usd": 202.32,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 25.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "numerator": 10,
+          "denominator": 230,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_232",
+        "detail": "cost_per_outcome objective, budget $135, guardrail paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+      },
+      {
+        "source_id": "scope_440",
+        "detail": "Eligible placement in Los Angeles (Google Ads, iOS). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_984",
+        "detail": "ad_101 ran in Los Angeles on 2026-07-11 ($480.52 spent, 46,793 impressions, 636 clicks)."
+      },
+      {
+        "source_id": "ad-limit_93",
+        "detail": "ad_101 in scope_440 capped at $67.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2017",
+        "detail": "Los Angeles qualifying outcome report for ad_101 (48)."
+      },
+      {
+        "source_id": "secondary-report_1053",
+        "detail": "paid_pickup_cancellation_rate was 12 of 202 (5.94%)."
+      },
+      {
+        "source_id": "delivery_983",
+        "detail": "ad_102 ran in Los Angeles on 2026-07-11 ($404.64 spent, 33,851 impressions, 585 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2018",
+        "detail": "Los Angeles qualifying outcome report for ad_102 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1052",
+        "detail": "paid_pickup_cancellation_rate was 11 of 198 (5.56%)."
+      },
+      {
+        "source_id": "scope_441",
+        "detail": "Ineligible placement in Orange County (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_985",
+        "detail": "ad_102 ran in Orange County on 2026-07-02 ($202.32 spent, 20,891 impressions, 674 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2021",
+        "detail": "Orange County qualifying outcome report for ad_102 (8)."
+      },
+      {
+        "source_id": "secondary-report_1054",
+        "detail": "paid_pickup_cancellation_rate was 10 of 230 (4.35%)."
+      }
+    ],
+    "rationale": "Fund ad_101 in Los Angeles ($67). ad_102 in Los Angeles remains pending at cutoff 2026-07-22. Leave $68 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

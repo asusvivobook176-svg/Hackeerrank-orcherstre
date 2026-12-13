@@ -1,0 +1,207 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "timestamp": "2026-12-13T08:50:33.912028+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_58",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_58",
+        "scope_id": "scope_384",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_61",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_61",
+        "scope_id": "scope_384",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_58",
+        "scope_id": "scope_385",
+        "as_of": "2026-04-09"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_135",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 384,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 344,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_385"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.82,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 448,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_135",
+        "detail": "cost_per_outcome objective, budget $135, guardrail two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+      },
+      {
+        "source_id": "scope_384",
+        "detail": "Eligible placement in US Eastern (Fanout, macOS). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_898",
+        "detail": "ad_58 ran in US Eastern on 2026-02-11 ($388.88 spent, 42,903 impressions, 1363 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1823",
+        "detail": "US Eastern qualifying outcome report for ad_58 (92)."
+      },
+      {
+        "source_id": "secondary-report_967",
+        "detail": "two_channel_publication_failure_rate was 36 of 384 (9.38%)."
+      },
+      {
+        "source_id": "delivery_899",
+        "detail": "ad_61 ran in US Eastern on 2026-02-11 ($388.88 spent, 41,322 impressions, 1423 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1825",
+        "detail": "US Eastern qualifying outcome report for ad_61 (68)."
+      },
+      {
+        "source_id": "secondary-report_968",
+        "detail": "two_channel_publication_failure_rate was 32 of 344 (9.3%)."
+      },
+      {
+        "source_id": "scope_385",
+        "detail": "Ineligible placement in Sydney (Fanout, macOS)."
+      },
+      {
+        "source_id": "delivery_900",
+        "detail": "ad_58 ran in Sydney on 2026-02-11 ($388.88 spent, 36,384 impressions, 896 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1828",
+        "detail": "Sydney qualifying outcome report for ad_58 (112)."
+      },
+      {
+        "source_id": "secondary-report_969",
+        "detail": "two_channel_publication_failure_rate was 44 of 448 (9.82%)."
+      }
+    ],
+    "rationale": "Fund ad_58 in US Eastern ($135).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

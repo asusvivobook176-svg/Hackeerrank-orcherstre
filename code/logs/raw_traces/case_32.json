@@ -1,0 +1,188 @@
+{
+  "case_id": "case_32",
+  "campaign_id": "campaign_22",
+  "timestamp": "2026-12-12T16:07:43.762188+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_101",
+        "as_of": "2026-07-12"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_101",
+        "scope_id": "scope_123",
+        "as_of": "2026-07-12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_102",
+        "as_of": "2026-07-12"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_123",
+        "as_of": "2026-07-12"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_101",
+          "ad_102"
+        ],
+        "as_of": "2026-07-12"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_32",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "allocation_usd": 40
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 3.0,
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 100,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "numerator": 2,
+          "denominator": 100,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_32",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE treatment in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. The product image changed in both cup composition and featured flavor."
+        ],
+        "held_fixed": [
+          "Both arms shared audience, placement, caption, and total arm spend. The CHAGEE treatment ran on Facebook feed in Los Angeles on 2026-07-02."
+        ],
+        "finding": "arm_01: $36 spend, 18 outcomes ($2), paid_pickup_cancellation_rate 2% (2/100); arm_02: $36 spend, 12 outcomes ($3), paid_pickup_cancellation_rate 3% (3/100)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_32",
+        "detail": "cost_per_outcome objective, budget $40, guardrail paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-12."
+      },
+      {
+        "source_id": "scope_123",
+        "detail": "Eligible placement in Los Angeles (Facebook, iOS). Spend cap $40."
+      },
+      {
+        "source_id": "delivery_518",
+        "detail": "ad_101 ran in Los Angeles on 2026-07-02 ($36 spent, 6,000 impressions, 150 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1036",
+        "detail": "Los Angeles qualifying outcome report for ad_101 (12)."
+      },
+      {
+        "source_id": "secondary-report_579",
+        "detail": "paid_pickup_cancellation_rate was 3 of 100 (3.0%)."
+      },
+      {
+        "source_id": "delivery_517",
+        "detail": "ad_102 ran in Los Angeles on 2026-07-02 ($36 spent, 6,000 impressions, 150 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1034",
+        "detail": "Los Angeles qualifying outcome report for ad_102 (18)."
+      },
+      {
+        "source_id": "secondary-report_578",
+        "detail": "paid_pickup_cancellation_rate was 2 of 100 (2.0%)."
+      },
+      {
+        "source_id": "ab-test_32",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-07-12: This is the CHAGEE treatment in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. The product image changed in both cup composition and featured flavor."
+      }
+    ],
+    "rationale": "Fund ad_102 in Los Angeles ($40).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

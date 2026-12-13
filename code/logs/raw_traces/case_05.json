@@ -1,0 +1,1008 @@
+{
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "timestamp": "2026-12-12T16:07:43.647203+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_18",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_18",
+        "scope_id": "scope_33",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_19",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_19",
+        "scope_id": "scope_33",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_21",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_33",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_22",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_22",
+        "scope_id": "scope_33",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_23",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_23",
+        "scope_id": "scope_33",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_18",
+        "scope_id": "scope_67",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_19",
+        "scope_id": "scope_67",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_67",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_22",
+        "scope_id": "scope_67",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_23",
+        "scope_id": "scope_67",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_18",
+        "scope_id": "scope_88",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_19",
+        "scope_id": "scope_88",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_88",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_22",
+        "scope_id": "scope_88",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_23",
+        "scope_id": "scope_88",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_18",
+        "scope_id": "scope_117",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_19",
+        "scope_id": "scope_117",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_117",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_22",
+        "scope_id": "scope_117",
+        "as_of": "2026-12-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_23",
+        "scope_id": "scope_117",
+        "as_of": "2026-12-07"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_05",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 87
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "allocation_usd": 74
+      }
+    ],
+    "unallocated_budget_usd": 21,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 3.12,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 32,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_22",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 45,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_67"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_67"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 3.12,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 32,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_67"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 35,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 18.6,
+          "unit": "percent",
+          "numerator": 8,
+          "denominator": 43,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_22",
+        "scope": {
+          "scope_id": "scope_67"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_67"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 18,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 30,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 15,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_22",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 18,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 57.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 53.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_22",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 32,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_05",
+        "detail": "cost_per_outcome objective, budget $182, guardrail gift_claim_rejection_rate <= 11%, cutoff 2026-12-07."
+      },
+      {
+        "source_id": "scope_33",
+        "detail": "Ineligible placement in Greater London (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_71",
+        "detail": "ad_18 ran in Greater London on 2026-11-25 ($55 spent, 8,753 impressions, 123 clicks)."
+      },
+      {
+        "source_id": "outcome-report_142",
+        "detail": "Greater London qualifying outcome report for ad_18 (31)."
+      },
+      {
+        "source_id": "secondary-report_79",
+        "detail": "gift_claim_rejection_rate was 1 of 32 (3.12%)."
+      },
+      {
+        "source_id": "delivery_73",
+        "detail": "ad_19 ran in Greater London on 2026-11-24 ($73 spent, 8,880 impressions, 119 clicks)."
+      },
+      {
+        "source_id": "outcome-report_146",
+        "detail": "Greater London qualifying outcome report for ad_19 (27)."
+      },
+      {
+        "source_id": "secondary-report_81",
+        "detail": "gift_claim_rejection_rate was 1 of 28 (3.57%)."
+      },
+      {
+        "source_id": "delivery_74",
+        "detail": "ad_21 ran in Greater London on 2026-11-25 ($73 spent, 6,109 impressions, 185 clicks)."
+      },
+      {
+        "source_id": "outcome-report_148",
+        "detail": "Greater London qualifying outcome report for ad_21 (24)."
+      },
+      {
+        "source_id": "secondary-report_82",
+        "detail": "gift_claim_rejection_rate was 1 of 25 (4.0%)."
+      },
+      {
+        "source_id": "delivery_70",
+        "detail": "ad_22 ran in Greater London on 2026-11-24 ($62 spent, 6,328 impressions, 130 clicks)."
+      },
+      {
+        "source_id": "outcome-report_140",
+        "detail": "Greater London qualifying outcome report for ad_22 (36)."
+      },
+      {
+        "source_id": "secondary-report_78",
+        "detail": "gift_claim_rejection_rate was 9 of 45 (20.0%)."
+      },
+      {
+        "source_id": "delivery_72",
+        "detail": "ad_23 ran in Greater London on 2026-11-25 ($67 spent, 3,591 impressions, 180 clicks)."
+      },
+      {
+        "source_id": "outcome-report_144",
+        "detail": "Greater London qualifying outcome report for ad_23 (28)."
+      },
+      {
+        "source_id": "secondary-report_80",
+        "detail": "gift_claim_rejection_rate was 1 of 29 (3.45%)."
+      },
+      {
+        "source_id": "scope_67",
+        "detail": "Ineligible placement in West Midlands (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_83",
+        "detail": "ad_18 ran in West Midlands on 2026-11-26 ($63 spent, 3,764 impressions, 107 clicks)."
+      },
+      {
+        "source_id": "outcome-report_166",
+        "detail": "West Midlands qualifying outcome report for ad_18 (27)."
+      },
+      {
+        "source_id": "secondary-report_92",
+        "detail": "gift_claim_rejection_rate was 1 of 28 (3.57%)."
+      },
+      {
+        "source_id": "delivery_81",
+        "detail": "ad_19 ran in West Midlands on 2026-11-24 ($73 spent, 5,674 impressions, 195 clicks)."
+      },
+      {
+        "source_id": "outcome-report_162",
+        "detail": "West Midlands qualifying outcome report for ad_19 (31)."
+      },
+      {
+        "source_id": "secondary-report_90",
+        "detail": "gift_claim_rejection_rate was 1 of 32 (3.12%)."
+      },
+      {
+        "source_id": "delivery_80",
+        "detail": "ad_21 ran in West Midlands on 2026-11-25 ($55 spent, 7,812 impressions, 122 clicks)."
+      },
+      {
+        "source_id": "outcome-report_160",
+        "detail": "West Midlands qualifying outcome report for ad_21 (35)."
+      },
+      {
+        "source_id": "secondary-report_89",
+        "detail": "gift_claim_rejection_rate was 8 of 43 (18.6%)."
+      },
+      {
+        "source_id": "delivery_82",
+        "detail": "ad_22 ran in West Midlands on 2026-11-26 ($55 spent, 4,957 impressions, 185 clicks)."
+      },
+      {
+        "source_id": "outcome-report_164",
+        "detail": "West Midlands qualifying outcome report for ad_22 (28)."
+      },
+      {
+        "source_id": "secondary-report_91",
+        "detail": "gift_claim_rejection_rate was 1 of 29 (3.45%)."
+      },
+      {
+        "source_id": "delivery_84",
+        "detail": "ad_23 ran in West Midlands on 2026-11-25 ($77 spent, 5,945 impressions, 159 clicks)."
+      },
+      {
+        "source_id": "outcome-report_168",
+        "detail": "West Midlands qualifying outcome report for ad_23 (22)."
+      },
+      {
+        "source_id": "secondary-report_93",
+        "detail": "gift_claim_rejection_rate was 1 of 23 (4.35%)."
+      },
+      {
+        "source_id": "scope_88",
+        "detail": "Eligible placement in Greater London (Facebook, iOS). Spend cap $74."
+      },
+      {
+        "source_id": "delivery_68",
+        "detail": "ad_18 ran in Greater London on 2026-11-26 ($71 spent, 6,009 impressions, 125 clicks)."
+      },
+      {
+        "source_id": "outcome-report_136",
+        "detail": "Greater London qualifying outcome report for ad_18 (17)."
+      },
+      {
+        "source_id": "secondary-report_76",
+        "detail": "gift_claim_rejection_rate was 1 of 18 (5.56%)."
+      },
+      {
+        "source_id": "delivery_65",
+        "detail": "ad_19 ran in Greater London on 2026-11-26 ($73 spent, 3,143 impressions, 92 clicks)."
+      },
+      {
+        "source_id": "outcome-report_130",
+        "detail": "Greater London qualifying outcome report for ad_19 (24)."
+      },
+      {
+        "source_id": "secondary-report_72",
+        "detail": "gift_claim_rejection_rate was 6 of 30 (20.0%)."
+      },
+      {
+        "source_id": "delivery_69",
+        "detail": "ad_21 ran in Greater London on 2026-11-24 ($56 spent, 5,744 impressions, 123 clicks)."
+      },
+      {
+        "source_id": "outcome-report_138",
+        "detail": "Greater London qualifying outcome report for ad_21 (14)."
+      },
+      {
+        "source_id": "secondary-report_77",
+        "detail": "gift_claim_rejection_rate was 1 of 15 (6.67%)."
+      },
+      {
+        "source_id": "delivery_67",
+        "detail": "ad_22 ran in Greater London on 2026-11-24 ($72 spent, 7,845 impressions, 82 clicks)."
+      },
+      {
+        "source_id": "outcome-report_134",
+        "detail": "Greater London qualifying outcome report for ad_22 (19)."
+      },
+      {
+        "source_id": "secondary-report_74",
+        "detail": "gift_claim_rejection_rate is pending (2026-12-08)."
+      },
+      {
+        "source_id": "delivery_66",
+        "detail": "ad_23 ran in Greater London on 2026-11-26 ($77 spent, 6,091 impressions, 60 clicks)."
+      },
+      {
+        "source_id": "outcome-report_132",
+        "detail": "Greater London qualifying outcome report for ad_23 (22)."
+      },
+      {
+        "source_id": "secondary-report_73",
+        "detail": "gift_claim_rejection_rate was 1 of 23 (4.35%)."
+      },
+      {
+        "source_id": "scope_117",
+        "detail": "Eligible placement in West Midlands (Facebook, Android). Spend cap $87."
+      },
+      {
+        "source_id": "delivery_78",
+        "detail": "ad_18 ran in West Midlands on 2026-11-24 ($68 spent, 6,447 impressions, 135 clicks)."
+      },
+      {
+        "source_id": "outcome-report_156",
+        "detail": "West Midlands qualifying outcome report for ad_18 (17)."
+      },
+      {
+        "source_id": "secondary-report_87",
+        "detail": "gift_claim_rejection_rate was 1 of 18 (5.56%)."
+      },
+      {
+        "source_id": "delivery_77",
+        "detail": "ad_19 ran in West Midlands on 2026-11-26 ($57 spent, 5,733 impressions, 121 clicks)."
+      },
+      {
+        "source_id": "outcome-report_154",
+        "detail": "West Midlands qualifying outcome report for ad_19 (19)."
+      },
+      {
+        "source_id": "secondary-report_85",
+        "detail": "gift_claim_rejection_rate is pending (2026-12-08)."
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "ad_21 ran in West Midlands on 2026-11-25 ($53 spent, 3,683 impressions, 123 clicks)."
+      },
+      {
+        "source_id": "outcome-report_152",
+        "detail": "West Midlands qualifying outcome report for ad_21 (22)."
+      },
+      {
+        "source_id": "secondary-report_84",
+        "detail": "gift_claim_rejection_rate was 1 of 23 (4.35%)."
+      },
+      {
+        "source_id": "delivery_79",
+        "detail": "ad_22 ran in West Midlands on 2026-11-25 ($58 spent, 4,511 impressions, 133 clicks)."
+      },
+      {
+        "source_id": "outcome-report_158",
+        "detail": "West Midlands qualifying outcome report for ad_22 (13)."
+      },
+      {
+        "source_id": "secondary-report_88",
+        "detail": "gift_claim_rejection_rate was 1 of 14 (7.14%)."
+      },
+      {
+        "source_id": "delivery_75",
+        "detail": "ad_23 ran in West Midlands on 2026-11-25 ($67 spent, 5,579 impressions, 113 clicks)."
+      },
+      {
+        "source_id": "outcome-report_150",
+        "detail": "West Midlands qualifying outcome report for ad_23 (26)."
+      },
+      {
+        "source_id": "secondary-report_83",
+        "detail": "gift_claim_rejection_rate was 6 of 32 (18.75%)."
+      }
+    ],
+    "rationale": "Fund ad_21 in West Midlands ($87), ad_23 in Greater London ($74). ad_19 in Greater London failed gift_claim_rejection_rate at 20.0%. ad_22 in Greater London remains pending at cutoff 2026-12-07. Leave $21 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

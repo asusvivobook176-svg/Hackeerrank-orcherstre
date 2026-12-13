@@ -1,0 +1,280 @@
+{
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "timestamp": "2026-12-13T08:50:34.794506+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_218",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_218",
+        "scope_id": "scope_1353",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_219",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_219",
+        "scope_id": "scope_1353",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_173",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_173",
+        "scope_id": "scope_1354",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_173",
+          "ad_218",
+          "ad_219"
+        ],
+        "as_of": "2026-09-25"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_588",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 23,
+          "denominator": 322,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 399,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_1354"
+        },
+        "spend_usd": 469.08,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 576,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "element": "primary copy",
+        "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+        "proposed_change": "Test a sharper value/verification hook in ad_218 copy while holding media and CTA fixed.",
+        "source_id": "ad_218"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01: $518.14 spend, 96 outcomes ($5.4), eligible_air_monarch_iv_return_rate 7.14% (23/322); arm_02: $518.14 spend, 96 outcomes ($5.4), eligible_air_monarch_iv_return_rate 7.02% (28/399)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_173",
+          "Arm B: ad_218"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_588",
+        "detail": "cost_per_outcome objective, budget $125, guardrail eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+      },
+      {
+        "source_id": "scope_1353",
+        "detail": "Eligible placement in California (Google Ads, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_2337",
+        "detail": "ad_218 ran in California on 2026-07-26 ($518.14 spent, 35,907 impressions, 705 clicks)."
+      },
+      {
+        "source_id": "ad-limit_934",
+        "detail": "ad_218 in scope_1353 capped at $125.0. Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "outcome-report_4908",
+        "detail": "California qualifying outcome report for ad_218 (96)."
+      },
+      {
+        "source_id": "secondary-report_2351",
+        "detail": "eligible_air_monarch_iv_return_rate was 23 of 322 (7.14%)."
+      },
+      {
+        "source_id": "delivery_2336",
+        "detail": "ad_219 ran in California on 2026-07-26 ($518.14 spent, 66,481 impressions, 1211 clicks)."
+      },
+      {
+        "source_id": "ad-limit_933",
+        "detail": "ad_219 in scope_1353 capped at $125.0. Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "outcome-report_4906",
+        "detail": "California qualifying outcome report for ad_219 (96)."
+      },
+      {
+        "source_id": "secondary-report_2350",
+        "detail": "eligible_air_monarch_iv_return_rate was 28 of 399 (7.02%)."
+      },
+      {
+        "source_id": "scope_1354",
+        "detail": "Ineligible placement in New York (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_2338",
+        "detail": "ad_173 ran in New York on 2026-08-03 ($469.08 spent, 39,476 impressions, 1461 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4910",
+        "detail": "New York qualifying outcome report for ad_173 (132)."
+      },
+      {
+        "source_id": "secondary-report_2352",
+        "detail": "eligible_air_monarch_iv_return_rate was 44 of 576 (7.64%)."
+      },
+      {
+        "source_id": "ab-test_588",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-09-24: The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+      }
+    ],
+    "rationale": "Fund ad_218 in California ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

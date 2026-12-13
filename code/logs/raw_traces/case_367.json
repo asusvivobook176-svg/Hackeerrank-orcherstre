@@ -1,0 +1,170 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "timestamp": "2026-12-13T08:50:34.360472+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_13",
+        "as_of": "2026-06-03"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_879",
+        "as_of": "2026-06-03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_12",
+        "as_of": "2026-06-03"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_12",
+        "scope_id": "scope_880",
+        "as_of": "2026-06-03"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_367",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 567,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "numerator": 14,
+          "denominator": 217,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_367",
+        "detail": "cost_per_outcome objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-03."
+      },
+      {
+        "source_id": "scope_879",
+        "detail": "Eligible placement in Seattle (Facebook, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_1664",
+        "detail": "ad_13 ran in Seattle on 2026-05-15 ($742.91 spent, 62,703 impressions, 1646 clicks)."
+      },
+      {
+        "source_id": "ad-limit_301",
+        "detail": "ad_13 in scope_879 capped at $0.0. Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3499",
+        "detail": "Seattle qualifying outcome report for ad_13 (133)."
+      },
+      {
+        "source_id": "secondary-report_1733",
+        "detail": "seven_day_uninstall_rate was 42 of 567 (7.41%)."
+      },
+      {
+        "source_id": "scope_880",
+        "detail": "Eligible placement in Boston (Facebook, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_1665",
+        "detail": "ad_12 ran in Boston on 2026-05-15 ($742.91 spent, 59,982 impressions, 1490 clicks)."
+      },
+      {
+        "source_id": "ad-limit_303",
+        "detail": "ad_12 in scope_880 capped at $65.0. Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3501",
+        "detail": "Boston qualifying outcome report for ad_12 (91)."
+      },
+      {
+        "source_id": "secondary-report_1734",
+        "detail": "seven_day_uninstall_rate was 14 of 217 (6.45%)."
+      }
+    ],
+    "rationale": "Fund ad_12 in Boston ($65). Leave $65 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

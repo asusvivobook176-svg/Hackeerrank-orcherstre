@@ -1,0 +1,233 @@
+{
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "timestamp": "2026-12-13T08:50:33.803439+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_54",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_54",
+        "scope_id": "scope_1102",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_55",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_55",
+        "scope_id": "scope_1102",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_161",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_161",
+        "scope_id": "scope_1103",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_161",
+          "ad_54",
+          "ad_55"
+        ],
+        "as_of": "2026-01-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_75",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "numerator": 22,
+          "denominator": 124,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 159,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_1103"
+        },
+        "spend_usd": 543.25,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.35,
+          "unit": "percent",
+          "numerator": 34,
+          "denominator": 196,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_75",
+        "detail": "cost_per_outcome objective, budget $130, guardrail qualified_demo_no_show_rate <= 20%, cutoff 2026-01-15."
+      },
+      {
+        "source_id": "scope_1102",
+        "detail": "Eligible placement in Northeast (LinkedIn, ChromeOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_1989",
+        "detail": "ad_54 ran in Northeast on 2025-07-17 ($503.2 spent, 32,179 impressions, 625 clicks)."
+      },
+      {
+        "source_id": "ad-limit_638",
+        "detail": "ad_54 in scope_1102 capped at $130.0. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+      },
+      {
+        "source_id": "outcome-report_4180",
+        "detail": "Northeast qualifying outcome report for ad_54 (40)."
+      },
+      {
+        "source_id": "secondary-report_2053",
+        "detail": "qualified_demo_no_show_rate was 22 of 124 (17.74%)."
+      },
+      {
+        "source_id": "delivery_1990",
+        "detail": "ad_55 ran in Northeast on 2025-07-17 ($503.2 spent, 34,720 impressions, 924 clicks)."
+      },
+      {
+        "source_id": "ad-limit_641",
+        "detail": "ad_55 in scope_1102 capped at $130.0. Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+      },
+      {
+        "source_id": "outcome-report_4182",
+        "detail": "Northeast qualifying outcome report for ad_55 (40)."
+      },
+      {
+        "source_id": "secondary-report_2054",
+        "detail": "qualified_demo_no_show_rate was 27 of 159 (16.98%)."
+      },
+      {
+        "source_id": "scope_1103",
+        "detail": "Ineligible placement in West Coast (LinkedIn, ChromeOS)."
+      },
+      {
+        "source_id": "delivery_1991",
+        "detail": "ad_161 ran in West Coast on 2025-07-03 ($543.25 spent, 29,172 impressions, 1255 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4184",
+        "detail": "West Coast qualifying outcome report for ad_161 (70)."
+      },
+      {
+        "source_id": "secondary-report_2055",
+        "detail": "qualified_demo_no_show_rate was 34 of 196 (17.35%)."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast ($130).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "timestamp": "2026-12-13T08:50:33.825074+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_75",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_356",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_76",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_76",
+        "scope_id": "scope_356",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_357",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_75",
+          "ad_76"
+        ],
+        "as_of": "2026-04-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_83",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 643.86,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "percent",
+          "numerator": 19,
+          "denominator": 122,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "percent",
+          "numerator": 72,
+          "denominator": 452,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_357"
+        },
+        "spend_usd": 321.96,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 26.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 125,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_83",
+        "detail": "cost_per_outcome objective, budget $155, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-22."
+      },
+      {
+        "source_id": "scope_356",
+        "detail": "Eligible placement in Greater London (Instagram, iOS). Spend cap $155."
+      },
+      {
+        "source_id": "delivery_855",
+        "detail": "ad_75 ran in Greater London on 2026-04-09 ($643.86 spent, 42,176 impressions, 816 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1724",
+        "detail": "Greater London qualifying outcome report for ad_75 (pending)."
+      },
+      {
+        "source_id": "secondary-report_924",
+        "detail": "dealer_no_show_rate was 19 of 122 (15.57%)."
+      },
+      {
+        "source_id": "delivery_856",
+        "detail": "ad_76 ran in Greater London on 2026-04-09 ($764.64 spent, 55,160 impressions, 1860 clicks)."
+      },
+      {
+        "source_id": "ad-limit_76",
+        "detail": "ad_76 in scope_356 capped at $77.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_1723",
+        "detail": "Greater London qualifying outcome report for ad_76 (66)."
+      },
+      {
+        "source_id": "secondary-report_925",
+        "detail": "dealer_no_show_rate was 72 of 452 (15.93%)."
+      },
+      {
+        "source_id": "scope_357",
+        "detail": "Ineligible placement in West Midlands (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_857",
+        "detail": "ad_75 ran in West Midlands on 2026-03-31 ($321.96 spent, 25,725 impressions, 558 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1727",
+        "detail": "West Midlands qualifying outcome report for ad_75 (12)."
+      },
+      {
+        "source_id": "secondary-report_926",
+        "detail": "dealer_no_show_rate was 20 of 125 (16.0%)."
+      }
+    ],
+    "rationale": "Fund ad_76 in Greater London ($77). ad_75 in Greater London remains pending at cutoff 2026-04-22. Leave $78 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

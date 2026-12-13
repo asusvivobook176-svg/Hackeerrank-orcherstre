@@ -1,0 +1,229 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "timestamp": "2026-12-13T08:50:34.810224+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_71",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_1355",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_72",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_1356",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_73",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_73",
+        "scope_id": "scope_1357",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_71",
+          "ad_72",
+          "ad_73"
+        ],
+        "as_of": "2026-05-21"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_595",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 156,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1356"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 150,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_1357"
+        },
+        "spend_usd": 288.9,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 378,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_595",
+        "detail": "cost_per_outcome objective, budget $150, guardrail invalid_campaign_code_rate <= 10%, cutoff 2026-05-21."
+      },
+      {
+        "source_id": "scope_1355",
+        "detail": "Eligible placement in Nashik (Facebook, Android). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_2339",
+        "detail": "ad_71 ran in Nashik on 2026-03-15 ($249.36 spent, 48,086 impressions, 838 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4912",
+        "detail": "Nashik qualifying outcome report for ad_71 (48)."
+      },
+      {
+        "source_id": "secondary-report_2353",
+        "detail": "invalid_campaign_code_rate was 12 of 156 (7.69%)."
+      },
+      {
+        "source_id": "scope_1356",
+        "detail": "Eligible placement in Parbhani (Facebook, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_2340",
+        "detail": "ad_72 ran in Parbhani on 2026-03-15 ($249.36 spent, 44,407 impressions, 559 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4914",
+        "detail": "Parbhani qualifying outcome report for ad_72 (48)."
+      },
+      {
+        "source_id": "secondary-report_2354",
+        "detail": "invalid_campaign_code_rate was 12 of 150 (8.0%)."
+      },
+      {
+        "source_id": "scope_1357",
+        "detail": "Ineligible placement in Nashik (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2341",
+        "detail": "ad_73 ran in Nashik on 2026-03-01 ($288.9 spent, 45,219 impressions, 1165 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4916",
+        "detail": "Nashik qualifying outcome report for ad_73 (66)."
+      },
+      {
+        "source_id": "secondary-report_2355",
+        "detail": "invalid_campaign_code_rate was 27 of 378 (7.14%)."
+      }
+    ],
+    "rationale": "Fund ad_71 in Nashik ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

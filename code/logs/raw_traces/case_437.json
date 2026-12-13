@@ -1,0 +1,272 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "timestamp": "2026-12-13T08:50:34.494988+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_127",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_127",
+        "scope_id": "scope_237",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_183",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_183",
+        "scope_id": "scope_237",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_128",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_128",
+        "scope_id": "scope_238",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_127",
+          "ad_128",
+          "ad_183"
+        ],
+        "as_of": "2026-05-08"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_437",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "numerator": 64,
+          "denominator": 728,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_238"
+        },
+        "spend_usd": 554.96,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "numerator": 64,
+          "denominator": 680,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "element": "primary copy",
+        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at ",
+        "proposed_change": "Test a sharper value/verification hook in ad_127 copy while holding media and CTA fixed.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Hershey’s control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-25."
+        ],
+        "finding": "arm_01: $652.88 spend, 112 outcomes ($5.83), featured_bar_substitution_rate 8.79% (64/728); arm_02: $652.88 spend, 184 outcomes ($3.55), featured_bar_substitution_rate pending"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_127",
+          "Arm B: ad_128"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_437",
+        "detail": "cost_per_outcome objective, budget $160, guardrail featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+      },
+      {
+        "source_id": "scope_237",
+        "detail": "Eligible placement in Northeast (Facebook, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_690",
+        "detail": "ad_127 ran in Northeast on 2026-04-25 ($652.88 spent, 48,101 impressions, 2118 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1436",
+        "detail": "Northeast qualifying outcome report for ad_127 (112)."
+      },
+      {
+        "source_id": "secondary-report_787",
+        "detail": "featured_bar_substitution_rate was 64 of 728 (8.79%)."
+      },
+      {
+        "source_id": "delivery_691",
+        "detail": "ad_183 ran in Northeast on 2026-04-25 ($652.88 spent, 48,101 impressions, 2563 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1438",
+        "detail": "Northeast qualifying outcome report for ad_183 (184)."
+      },
+      {
+        "source_id": "secondary-report_788",
+        "detail": "featured_bar_substitution_rate is pending (2026-05-13)."
+      },
+      {
+        "source_id": "scope_238",
+        "detail": "Ineligible placement in Midwest (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_692",
+        "detail": "ad_128 ran in Midwest on 2026-04-25 ($554.96 spent, 34,134 impressions, 2566 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1440",
+        "detail": "Midwest qualifying outcome report for ad_128 (224)."
+      },
+      {
+        "source_id": "secondary-report_790",
+        "detail": "featured_bar_substitution_rate was 64 of 680 (9.41%)."
+      },
+      {
+        "source_id": "ab-test_437",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-05-06: This is the Hershey’s control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”."
+      }
+    ],
+    "rationale": "Fund ad_127 in Northeast ($160). ad_183 in Northeast remains pending at cutoff 2026-05-08.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

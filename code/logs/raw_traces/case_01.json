@@ -1,0 +1,324 @@
+{
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "timestamp": "2026-12-12T16:07:43.634652+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_12",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_12",
+        "scope_id": "scope_29",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_13",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_29",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_12",
+        "scope_id": "scope_110",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_110",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_12",
+          "ad_13"
+        ],
+        "as_of": "2026-06-05"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_01",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "allocation_usd": 110
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "allocation_usd": 55
+      }
+    ],
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 30,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "reference": "00:03–00:04",
+        "proposed_change": "Open with the 00:03–00:04 segment (5.22% CTA rate, 36/690 starts vs 1.19% opening).",
+        "source_id": "video-segment_02"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Starbucks treatment in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. The attachment changed from video to text only."
+        ],
+        "held_fixed": [
+          "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks treatment ran on Facebook feed in Boston on 2026-05-26."
+        ],
+        "finding": "arm_01: $72 spend, 12 outcomes ($6), seven_day_uninstall_rate 12% (3/25); arm_02: $72 spend, 8 outcomes ($9), seven_day_uninstall_rate 4% (1/25)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_13 opening",
+          "ad_13 opening at 00:03–00:04"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps seven_day_uninstall_rate <= 10% after both arms settle."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_01",
+        "detail": "cost_per_outcome objective, budget $180, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+      },
+      {
+        "source_id": "scope_29",
+        "detail": "Eligible placement in Seattle (Facebook, iOS). Spend cap $110."
+      },
+      {
+        "source_id": "delivery_04",
+        "detail": "ad_12 ran in Seattle on 2026-05-31 ($90 spent, 7,430 impressions, 151 clicks)."
+      },
+      {
+        "source_id": "outcome-report_08",
+        "detail": "Seattle qualifying outcome report for ad_12 (9)."
+      },
+      {
+        "source_id": "secondary-report_04",
+        "detail": "seven_day_uninstall_rate is pending (2026-06-08)."
+      },
+      {
+        "source_id": "delivery_03",
+        "detail": "ad_13 ran in Seattle on 2026-05-27 ($90 spent, 7,550 impressions, 193 clicks)."
+      },
+      {
+        "source_id": "outcome-report_06",
+        "detail": "Seattle qualifying outcome report for ad_13 (15)."
+      },
+      {
+        "source_id": "secondary-report_03",
+        "detail": "seven_day_uninstall_rate was 1 of 30 (3.33%)."
+      },
+      {
+        "source_id": "scope_110",
+        "detail": "Eligible placement in Boston (Facebook, iOS). Spend cap $70."
+      },
+      {
+        "source_id": "delivery_02",
+        "detail": "ad_12 ran in Boston on 2026-05-26 ($72 spent, 6,400 impressions, 132 clicks)."
+      },
+      {
+        "source_id": "ad-limit_01",
+        "detail": "ad_12 in scope_110 capped at $55.0. Boston operations cleared up to $55 of additional spend for this placement and variant."
+      },
+      {
+        "source_id": "outcome-report_04",
+        "detail": "Boston qualifying outcome report for ad_12 (8)."
+      },
+      {
+        "source_id": "secondary-report_02",
+        "detail": "seven_day_uninstall_rate was 1 of 25 (4.0%)."
+      },
+      {
+        "source_id": "delivery_01",
+        "detail": "ad_13 ran in Boston on 2026-05-26 ($72 spent, 6,400 impressions, 168 clicks)."
+      },
+      {
+        "source_id": "outcome-report_02",
+        "detail": "Boston qualifying outcome report for ad_13 (12)."
+      },
+      {
+        "source_id": "secondary-report_01",
+        "detail": "seven_day_uninstall_rate was 3 of 25 (12.0%)."
+      },
+      {
+        "source_id": "ab-test_01",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-06-03: This is the Starbucks treatment in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. The attachment changed from video to text only."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "Segment 00:03–00:04 of ad_13 (delivery_03) logged 36 CTA clicks on 690 starts."
+      }
+    ],
+    "rationale": "Fund ad_13 in Seattle ($110), ad_12 in Boston ($55). ad_13 in Boston failed seven_day_uninstall_rate at 12.0%. ad_12 in Seattle remains pending at cutoff 2026-06-05. Leave $15 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

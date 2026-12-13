@@ -1,0 +1,203 @@
+{
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "timestamp": "2026-12-13T08:50:34.382221+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_21",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_521",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_23",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_23",
+        "scope_id": "scope_521",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_522",
+        "as_of": "2026-12-11"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_380",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.33,
+          "unit": "percent",
+          "numerator": 106,
+          "denominator": 120,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 81.67,
+          "unit": "percent",
+          "numerator": 98,
+          "denominator": 120,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_522"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_380",
+        "detail": "cost_per_outcome objective, budget $135, guardrail approved_poster_share_of_qr_entries >= 85%, cutoff 2026-12-11."
+      },
+      {
+        "source_id": "scope_521",
+        "detail": "Eligible placement in Greater London (YouTube, iOS). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_1107",
+        "detail": "ad_21 ran in Greater London on 2026-11-25 ($538.79 spent, 52,718 impressions, 1710 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2303",
+        "detail": "Greater London qualifying outcome report for ad_21 (126)."
+      },
+      {
+        "source_id": "secondary-report_2513",
+        "detail": "approved_poster_share_of_qr_entries was 106 of 120 (88.33%)."
+      },
+      {
+        "source_id": "delivery_1108",
+        "detail": "ad_23 ran in Greater London on 2026-11-25 ($538.79 spent, 63,383 impressions, 2027 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2305",
+        "detail": "Greater London qualifying outcome report for ad_23 (84)."
+      },
+      {
+        "source_id": "secondary-report_2514",
+        "detail": "approved_poster_share_of_qr_entries was 98 of 120 (81.67%)."
+      },
+      {
+        "source_id": "scope_522",
+        "detail": "Ineligible placement in Dublin (YouTube, Android)."
+      },
+      {
+        "source_id": "delivery_1109",
+        "detail": "ad_21 ran in Dublin on 2026-11-25 ($538.79 spent, 75,725 impressions, 2179 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2308",
+        "detail": "Dublin qualifying outcome report for ad_21 (161)."
+      }
+    ],
+    "rationale": "Fund ad_21 in Greater London ($135). ad_23 in Greater London failed approved_poster_share_of_qr_entries at 81.67%.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

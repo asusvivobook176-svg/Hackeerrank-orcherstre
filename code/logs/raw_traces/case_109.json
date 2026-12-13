@@ -1,0 +1,221 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "timestamp": "2026-12-13T08:50:33.864607+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_58",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_58",
+        "scope_id": "scope_366",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_61",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_61",
+        "scope_id": "scope_366",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_58",
+        "scope_id": "scope_367",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_58",
+          "ad_61"
+        ],
+        "as_of": "2026-04-07"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_109",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "numerator": 39,
+          "denominator": 378,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 356,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_367"
+        },
+        "spend_usd": 135.76,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 228,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_109",
+        "detail": "cost_per_outcome objective, budget $135, guardrail two_channel_publication_failure_rate <= 12%, cutoff 2026-04-07."
+      },
+      {
+        "source_id": "scope_366",
+        "detail": "Eligible placement in US Eastern (Fanout, web)."
+      },
+      {
+        "source_id": "delivery_871",
+        "detail": "ad_58 ran in US Eastern on 2026-03-24 ($271.52 spent, 30,946 impressions, 634 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1761",
+        "detail": "US Eastern qualifying outcome report for ad_58 (pending)."
+      },
+      {
+        "source_id": "secondary-report_940",
+        "detail": "two_channel_publication_failure_rate was 39 of 378 (10.32%)."
+      },
+      {
+        "source_id": "delivery_872",
+        "detail": "ad_61 ran in US Eastern on 2026-03-24 ($322.44 spent, 38,868 impressions, 1274 clicks)."
+      },
+      {
+        "source_id": "ad-limit_79",
+        "detail": "ad_61 in scope_366 capped at $67.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "US Eastern qualifying outcome report for ad_61 (44)."
+      },
+      {
+        "source_id": "secondary-report_941",
+        "detail": "two_channel_publication_failure_rate was 36 of 356 (10.11%)."
+      },
+      {
+        "source_id": "scope_367",
+        "detail": "Ineligible placement in US Pacific (Fanout, web)."
+      },
+      {
+        "source_id": "delivery_873",
+        "detail": "ad_58 ran in US Pacific on 2026-03-15 ($135.76 spent, 24,959 impressions, 872 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1764",
+        "detail": "US Pacific qualifying outcome report for ad_58 (8)."
+      },
+      {
+        "source_id": "secondary-report_942",
+        "detail": "two_channel_publication_failure_rate was 20 of 228 (8.77%)."
+      }
+    ],
+    "rationale": "Fund ad_61 in US Eastern ($67). ad_58 in US Eastern remains pending at cutoff 2026-04-07. Leave $68 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

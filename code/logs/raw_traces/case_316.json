@@ -1,0 +1,270 @@
+{
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "timestamp": "2026-12-13T08:50:34.263169+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_24",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_24",
+        "scope_id": "scope_840",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_24",
+        "scope_id": "scope_841",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_25",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_25",
+        "scope_id": "scope_842",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_25",
+        "scope_id": "scope_843",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_24",
+          "ad_25"
+        ],
+        "as_of": "2026-02-21"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_316",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_840"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 315,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_841"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "numerator": 25,
+          "denominator": 450,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_842"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 468,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "numerator": 25,
+          "denominator": 500,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_316",
+        "detail": "cost_per_outcome objective, budget $140, guardrail failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+      },
+      {
+        "source_id": "scope_840",
+        "detail": "Eligible placement in United States (Facebook, iOS). Spend cap $0."
+      },
+      {
+        "source_id": "delivery_1604",
+        "detail": "ad_24 ran in United States on 2026-02-05 ($269.55 spent, 18,489 impressions, 841 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3373",
+        "detail": "United States qualifying outcome report for ad_24 (115)."
+      },
+      {
+        "source_id": "secondary-report_1673",
+        "detail": "failed_guide_delivery_rate was 20 of 315 (6.35%)."
+      },
+      {
+        "source_id": "scope_841",
+        "detail": "Eligible placement in United States (Facebook, web). Spend cap $140."
+      },
+      {
+        "source_id": "delivery_1605",
+        "detail": "ad_24 ran in United States on 2026-02-05 ($269.55 spent, 24,443 impressions, 1385 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3375",
+        "detail": "United States qualifying outcome report for ad_24 (75)."
+      },
+      {
+        "source_id": "secondary-report_1674",
+        "detail": "failed_guide_delivery_rate was 25 of 450 (5.56%)."
+      },
+      {
+        "source_id": "scope_842",
+        "detail": "Ineligible placement in Canada (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1606",
+        "detail": "ad_25 ran in Canada on 2026-02-05 ($269.55 spent, 19,996 impressions, 1286 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3377",
+        "detail": "Canada qualifying outcome report for ad_25 (90)."
+      },
+      {
+        "source_id": "secondary-report_1675",
+        "detail": "failed_guide_delivery_rate was 27 of 468 (5.77%)."
+      },
+      {
+        "source_id": "scope_843",
+        "detail": "Eligible placement in Canada (Facebook, web). Spend cap $140."
+      },
+      {
+        "source_id": "delivery_1607",
+        "detail": "ad_25 ran in Canada on 2026-02-05 ($269.55 spent, 28,070 impressions, 1349 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3379",
+        "detail": "Canada qualifying outcome report for ad_25 (105)."
+      },
+      {
+        "source_id": "secondary-report_1676",
+        "detail": "failed_guide_delivery_rate was 25 of 500 (5.0%)."
+      }
+    ],
+    "rationale": "Fund ad_25 in Canada ($140).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

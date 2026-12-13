@@ -1,0 +1,346 @@
+{
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "timestamp": "2026-12-13T08:50:34.066259+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_81",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_81",
+        "scope_id": "scope_780",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_82",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_82",
+        "scope_id": "scope_780",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_81",
+        "scope_id": "scope_781",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_82",
+        "scope_id": "scope_781",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_81",
+        "scope_id": "scope_782",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_82",
+        "scope_id": "scope_782",
+        "as_of": "2026-07-04"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_215",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_780"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "numerator": 40,
+          "denominator": 550,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_780"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "numerator": 45,
+          "denominator": 567,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "numerator": 15,
+          "denominator": 205,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 265,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_782"
+        },
+        "spend_usd": 1279.4,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.74,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 775,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_782"
+        },
+        "spend_usd": 906.2,
+        "qualifying_outcomes": 155,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "numerator": 55,
+          "denominator": 710,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_215",
+        "detail": "cost_per_outcome objective, budget $160, guardrail substitution_rate <= 10%, cutoff 2026-07-04."
+      },
+      {
+        "source_id": "scope_780",
+        "detail": "Ineligible placement in Atlanta (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1511",
+        "detail": "ad_81 ran in Atlanta on 2026-06-18 ($479.75 spent, 32,574 impressions, 1305 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3178",
+        "detail": "Atlanta qualifying outcome report for ad_81 (95)."
+      },
+      {
+        "source_id": "secondary-report_1580",
+        "detail": "substitution_rate was 40 of 550 (7.27%)."
+      },
+      {
+        "source_id": "delivery_1512",
+        "detail": "ad_82 ran in Atlanta on 2026-06-18 ($479.75 spent, 42,671 impressions, 1290 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3180",
+        "detail": "Atlanta qualifying outcome report for ad_82 (55)."
+      },
+      {
+        "source_id": "secondary-report_1581",
+        "detail": "substitution_rate was 45 of 567 (7.94%)."
+      },
+      {
+        "source_id": "scope_781",
+        "detail": "Eligible placement in Atlanta (Facebook, web). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_1513",
+        "detail": "ad_81 ran in Atlanta on 2026-06-18 ($479.75 spent, 31,869 impressions, 1090 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3182",
+        "detail": "Atlanta qualifying outcome report for ad_81 (50)."
+      },
+      {
+        "source_id": "secondary-report_1582",
+        "detail": "substitution_rate was 15 of 205 (7.32%)."
+      },
+      {
+        "source_id": "delivery_1514",
+        "detail": "ad_82 ran in Atlanta on 2026-06-18 ($479.75 spent, 41,321 impressions, 1170 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3184",
+        "detail": "Atlanta qualifying outcome report for ad_82 (115)."
+      },
+      {
+        "source_id": "secondary-report_1583",
+        "detail": "substitution_rate was 20 of 265 (7.55%)."
+      },
+      {
+        "source_id": "scope_782",
+        "detail": "Ineligible placement in Chicago (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1515",
+        "detail": "ad_81 ran in Chicago on 2026-06-18 ($1279.4 spent, 87,383 impressions, 2265 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3186",
+        "detail": "Chicago qualifying outcome report for ad_81 (110)."
+      },
+      {
+        "source_id": "secondary-report_1584",
+        "detail": "substitution_rate was 60 of 775 (7.74%)."
+      },
+      {
+        "source_id": "delivery_1516",
+        "detail": "ad_82 ran in Chicago on 2026-06-18 ($906.2 spent, 60,244 impressions, 2750 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3188",
+        "detail": "Chicago qualifying outcome report for ad_82 (155)."
+      },
+      {
+        "source_id": "secondary-report_1585",
+        "detail": "substitution_rate was 55 of 710 (7.75%)."
+      }
+    ],
+    "rationale": "Fund ad_82 in Atlanta ($160).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

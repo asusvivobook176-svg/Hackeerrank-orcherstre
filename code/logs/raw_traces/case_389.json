@@ -1,0 +1,203 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "timestamp": "2026-12-13T08:50:34.397587+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_54",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_54",
+        "scope_id": "scope_527",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_55",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_55",
+        "scope_id": "scope_527",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_54",
+        "scope_id": "scope_528",
+        "as_of": "2026-01-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_389",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 75.0,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 80,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 72.0,
+          "unit": "percent",
+          "numerator": 72,
+          "denominator": 100,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_528"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_389",
+        "detail": "cost_per_outcome objective, budget $130, guardrail target_company_share_of_booked_demos >= 75%, cutoff 2026-01-15."
+      },
+      {
+        "source_id": "scope_527",
+        "detail": "Eligible placement in Northeast (LinkedIn, Windows). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_1116",
+        "detail": "ad_54 ran in Northeast on 2026-01-01 ($187.77 spent, 13,352 impressions, 381 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2324",
+        "detail": "Northeast qualifying outcome report for ad_54 (75)."
+      },
+      {
+        "source_id": "secondary-report_2509",
+        "detail": "target_company_share_of_booked_demos was 60 of 80 (75.0%)."
+      },
+      {
+        "source_id": "delivery_1117",
+        "detail": "ad_55 ran in Northeast on 2026-01-01 ($187.77 spent, 15,121 impressions, 402 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2326",
+        "detail": "Northeast qualifying outcome report for ad_55 (57)."
+      },
+      {
+        "source_id": "secondary-report_2510",
+        "detail": "target_company_share_of_booked_demos was 72 of 100 (72.0%)."
+      },
+      {
+        "source_id": "scope_528",
+        "detail": "Ineligible placement in Singapore (LinkedIn, Windows)."
+      },
+      {
+        "source_id": "delivery_1118",
+        "detail": "ad_54 ran in Singapore on 2026-01-01 ($187.77 spent, 14,583 impressions, 369 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2329",
+        "detail": "Singapore qualifying outcome report for ad_54 (90)."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast ($130). ad_55 in Northeast failed target_company_share_of_booked_demos at 72.0%.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "timestamp": "2026-12-13T08:50:34.032364+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_127",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_127",
+        "scope_id": "scope_1390",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_129",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_129",
+        "scope_id": "scope_1390",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_128",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_128",
+        "scope_id": "scope_1391",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_127",
+          "ad_128",
+          "ad_129"
+        ],
+        "as_of": "2026-05-05"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_195",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1390"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1391"
+        },
+        "allocation_usd": 90
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1390"
+        },
+        "spend_usd": 1593.44,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "numerator": 143,
+          "denominator": 1793,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1390"
+        },
+        "spend_usd": 1593.44,
+        "qualifying_outcomes": 448,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "numerator": 194,
+          "denominator": 1261,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1391"
+        },
+        "spend_usd": 1593.44,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "numerator": 136,
+          "denominator": 1785,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "element": "primary copy",
+        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at ",
+        "proposed_change": "Test a sharper value/verification hook in ad_127 copy while holding media and CTA fixed.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_127",
+          "Arm B: ad_128"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_195",
+        "detail": "cost_per_outcome objective, budget $160, guardrail featured_bar_substitution_rate <= 10%, cutoff 2026-05-05."
+      },
+      {
+        "source_id": "scope_1390",
+        "detail": "Eligible placement in Northeast (Facebook, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_2387",
+        "detail": "ad_127 ran in Northeast on 2026-04-24 ($1593.44 spent, 132,355 impressions, 5550 clicks)."
+      },
+      {
+        "source_id": "ad-limit_506",
+        "detail": "ad_127 in scope_1390 capped at $60.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5010",
+        "detail": "Northeast qualifying outcome report for ad_127 (320)."
+      },
+      {
+        "source_id": "secondary-report_2398",
+        "detail": "featured_bar_substitution_rate was 143 of 1793 (7.98%)."
+      },
+      {
+        "source_id": "delivery_2389",
+        "detail": "ad_129 ran in Northeast on 2026-04-24 ($1593.44 spent, 114,007 impressions, 4303 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5014",
+        "detail": "Northeast qualifying outcome report for ad_129 (448)."
+      },
+      {
+        "source_id": "secondary-report_2400",
+        "detail": "featured_bar_substitution_rate was 194 of 1261 (15.38%)."
+      },
+      {
+        "source_id": "scope_1391",
+        "detail": "Eligible placement in Midwest (Facebook, Android). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_2388",
+        "detail": "ad_128 ran in Midwest on 2026-04-24 ($1593.44 spent, 157,171 impressions, 5931 clicks)."
+      },
+      {
+        "source_id": "ad-limit_507",
+        "detail": "ad_128 in scope_1391 capped at $90.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5012",
+        "detail": "Midwest qualifying outcome report for ad_128 (208)."
+      },
+      {
+        "source_id": "secondary-report_2399",
+        "detail": "featured_bar_substitution_rate was 136 of 1785 (7.62%)."
+      }
+    ],
+    "rationale": "Fund ad_127 in Northeast ($60), ad_128 in Midwest ($90). ad_129 in Northeast failed featured_bar_substitution_rate at 15.38%. Leave $10 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

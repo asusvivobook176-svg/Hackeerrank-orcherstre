@@ -1,0 +1,245 @@
+{
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "timestamp": "2026-12-13T08:50:34.326604+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_155",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_155",
+        "scope_id": "scope_158",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_37",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_37",
+        "scope_id": "scope_158",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_38",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_38",
+        "scope_id": "scope_159",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_155",
+          "ad_37",
+          "ad_38"
+        ],
+        "as_of": "2026-11-07"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_347",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.8,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 515,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 399,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_159"
+        },
+        "spend_usd": 404.52,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 522,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_347",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Apple treatment in California. The caption opens with “Check whether your Android model qualifies before starting an estimate.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Apple treatment ran on Google display in California on 2026-10-20."
+        ],
+        "finding": "arm_01: $475.92 spend, 66 outcomes ($7.21), invalid_estimate_rate 7.02% (28/399); arm_02: $475.92 spend, 150 outcomes ($3.17), invalid_estimate_rate 6.8% (35/515)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_347",
+        "detail": "cost_per_outcome objective, budget $155, guardrail invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+      },
+      {
+        "source_id": "scope_158",
+        "detail": "Eligible placement in California (Google Ads, iOS). Spend cap $155."
+      },
+      {
+        "source_id": "delivery_571",
+        "detail": "ad_155 ran in California on 2026-10-20 ($475.92 spent, 39,889 impressions, 1506 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1198",
+        "detail": "California qualifying outcome report for ad_155 (150)."
+      },
+      {
+        "source_id": "secondary-report_662",
+        "detail": "invalid_estimate_rate was 35 of 515 (6.8%)."
+      },
+      {
+        "source_id": "delivery_570",
+        "detail": "ad_37 ran in California on 2026-10-20 ($475.92 spent, 39,889 impressions, 1257 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1196",
+        "detail": "California qualifying outcome report for ad_37 (66)."
+      },
+      {
+        "source_id": "secondary-report_661",
+        "detail": "invalid_estimate_rate was 28 of 399 (7.02%)."
+      },
+      {
+        "source_id": "scope_159",
+        "detail": "Ineligible placement in New York (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_572",
+        "detail": "ad_38 ran in New York on 2026-10-20 ($404.52 spent, 31,506 impressions, 2340 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1200",
+        "detail": "New York qualifying outcome report for ad_38 (180)."
+      },
+      {
+        "source_id": "secondary-report_663",
+        "detail": "invalid_estimate_rate was 36 of 522 (6.9%)."
+      },
+      {
+        "source_id": "ab-test_347",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-10-29: This is the Apple treatment in California. The caption opens with “Check whether your Android model qualifies before starting an estimate.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”."
+      }
+    ],
+    "rationale": "Fund ad_155 in California ($155).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-13T08:50:33.797417+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_1097",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_86",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_1097",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_1098",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_85",
+          "ad_86"
+        ],
+        "as_of": "2026-11-21"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_72",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "numerator": 14,
+          "denominator": 224,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 406,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1098"
+        },
+        "spend_usd": 905.38,
+        "qualifying_outcomes": 217,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 819,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_72",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21."
+      },
+      {
+        "source_id": "scope_1097",
+        "detail": "Eligible placement in Hyderabad (Facebook, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_1981",
+        "detail": "ad_85 ran in Hyderabad on 2026-11-10 ($768.74 spent, 134,162 impressions, 2191 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4163",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (147)."
+      },
+      {
+        "source_id": "secondary-report_2047",
+        "detail": "first_order_delivery_failure_rate was 14 of 224 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1982",
+        "detail": "ad_86 ran in Hyderabad on 2026-11-10 ($768.74 spent, 101,762 impressions, 1868 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4165",
+        "detail": "Hyderabad qualifying outcome report for ad_86 (119)."
+      },
+      {
+        "source_id": "secondary-report_2048",
+        "detail": "first_order_delivery_failure_rate was 28 of 406 (6.9%)."
+      },
+      {
+        "source_id": "scope_1098",
+        "detail": "Ineligible placement in Pune (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1983",
+        "detail": "ad_86 ran in Pune on 2026-10-13 ($905.38 spent, 116,050 impressions, 3097 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4167",
+        "detail": "Pune qualifying outcome report for ad_86 (217)."
+      },
+      {
+        "source_id": "secondary-report_2049",
+        "detail": "first_order_delivery_failure_rate was 63 of 819 (7.69%)."
+      }
+    ],
+    "rationale": "Fund ad_85 in Hyderabad ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

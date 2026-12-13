@@ -1,0 +1,162 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "timestamp": "2026-12-13T08:50:34.622750+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_67",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_67",
+        "scope_id": "scope_583",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_68",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_68",
+        "scope_id": "scope_583",
+        "as_of": "2026-12-16"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_498",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 80,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "numerator": 4,
+          "denominator": 74,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_498",
+        "detail": "cost_per_outcome objective, budget $145, guardrail stock_related_cancellation_rate <= 8%, cutoff 2026-12-16."
+      },
+      {
+        "source_id": "scope_583",
+        "detail": "Eligible placement in Greater London (Facebook, iOS). Spend cap $145."
+      },
+      {
+        "source_id": "delivery_1201",
+        "detail": "ad_67 ran in Greater London on 2026-12-05 ($111.76 spent, 9,745 impressions, 309 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2514",
+        "detail": "Greater London qualifying outcome report for ad_67 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1270",
+        "detail": "stock_related_cancellation_rate was 5 of 80 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1202",
+        "detail": "ad_68 ran in Greater London on 2026-12-05 ($111.76 spent, 9,518 impressions, 259 clicks)."
+      },
+      {
+        "source_id": "ad-limit_115",
+        "detail": "ad_68 in scope_583 capped at $72.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2513",
+        "detail": "Greater London qualifying outcome report for ad_68 (13)."
+      },
+      {
+        "source_id": "secondary-report_1271",
+        "detail": "stock_related_cancellation_rate was 4 of 74 (5.41%)."
+      }
+    ],
+    "rationale": "Fund ad_68 in Greater London ($72). ad_67 in Greater London remains pending at cutoff 2026-12-16. Leave $73 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

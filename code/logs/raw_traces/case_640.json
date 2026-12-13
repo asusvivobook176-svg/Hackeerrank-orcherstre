@@ -1,0 +1,245 @@
+{
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-13T08:50:34.905259+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_189",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_189",
+        "scope_id": "scope_1458",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_1458",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_86",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_1459",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_189",
+          "ad_85",
+          "ad_86"
+        ],
+        "as_of": "2026-11-20"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_640",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "spend_usd": 706.79,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "numerator": 77,
+          "denominator": 847,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "spend_usd": 706.79,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 660,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1459"
+        },
+        "spend_usd": 600.74,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.28,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 679,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_640",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Flipkart treatment in Hyderabad. The caption opens with “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను…” The button reads “Shop Now”. Primary ad copy language from English to Telugu."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Flipkart treatment ran on Instagram feed in Hyderabad on 2026-10-11."
+        ],
+        "finding": "arm_01: $706.79 spend, 98 outcomes ($7.21), first_order_delivery_failure_rate 9.09% (60/660); arm_02: $706.79 spend, 196 outcomes ($3.61), first_order_delivery_failure_rate 9.09% (77/847)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_640",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+      },
+      {
+        "source_id": "scope_1458",
+        "detail": "Eligible placement in Hyderabad (Instagram, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_2477",
+        "detail": "ad_189 ran in Hyderabad on 2026-10-11 ($706.79 spent, 103,647 impressions, 3734 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5190",
+        "detail": "Hyderabad qualifying outcome report for ad_189 (196)."
+      },
+      {
+        "source_id": "secondary-report_2488",
+        "detail": "first_order_delivery_failure_rate was 77 of 847 (9.09%)."
+      },
+      {
+        "source_id": "delivery_2476",
+        "detail": "ad_85 ran in Hyderabad on 2026-10-11 ($706.79 spent, 103,647 impressions, 3619 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5188",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (98)."
+      },
+      {
+        "source_id": "secondary-report_2487",
+        "detail": "first_order_delivery_failure_rate was 60 of 660 (9.09%)."
+      },
+      {
+        "source_id": "scope_1459",
+        "detail": "Ineligible placement in Pune (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_2478",
+        "detail": "ad_86 ran in Pune on 2026-10-11 ($600.74 spent, 105,090 impressions, 4022 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5192",
+        "detail": "Pune qualifying outcome report for ad_86 (231)."
+      },
+      {
+        "source_id": "secondary-report_2489",
+        "detail": "first_order_delivery_failure_rate was 63 of 679 (9.28%)."
+      },
+      {
+        "source_id": "ab-test_640",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-10-20: This is the Flipkart treatment in Hyderabad. The caption opens with “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను…” The button reads “Shop Now”. Primary ad copy language from English to Telugu."
+      }
+    ],
+    "rationale": "Fund ad_189 in Hyderabad ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "timestamp": "2026-12-13T08:50:34.366012+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_117",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_117",
+        "scope_id": "scope_885",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_118",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_118",
+        "scope_id": "scope_885",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_117",
+        "scope_id": "scope_886",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_118",
+        "scope_id": "scope_886",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_117",
+        "scope_id": "scope_887",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_118",
+        "scope_id": "scope_887",
+        "as_of": "2026-07-17"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_372",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_885"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "numerator": 56,
+          "denominator": 735,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_885"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.24,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 765,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "numerator": 33,
+          "denominator": 407,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "numerator": 33,
+          "denominator": 550,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_887"
+        },
+        "spend_usd": 2612.61,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "numerator": 22,
+          "denominator": 429,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_887"
+        },
+        "spend_usd": 1850.64,
+        "qualifying_outcomes": 297,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.43,
+          "unit": "percent",
+          "numerator": 110,
+          "denominator": 1480,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_372",
+        "detail": "cost_per_outcome objective, budget $150, guardrail eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17."
+      },
+      {
+        "source_id": "scope_885",
+        "detail": "Ineligible placement in California (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1670",
+        "detail": "ad_117 ran in California on 2026-02-12 ($979.77 spent, 72,160 impressions, 2391 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3511",
+        "detail": "California qualifying outcome report for ad_117 (165)."
+      },
+      {
+        "source_id": "secondary-report_1739",
+        "detail": "eligible_soundgear_clips_return_rate was 56 of 735 (7.62%)."
+      },
+      {
+        "source_id": "delivery_1671",
+        "detail": "ad_118 ran in California on 2026-02-12 ($979.77 spent, 81,394 impressions, 2484 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3513",
+        "detail": "California qualifying outcome report for ad_118 (77)."
+      },
+      {
+        "source_id": "secondary-report_1740",
+        "detail": "eligible_soundgear_clips_return_rate was 63 of 765 (8.24%)."
+      },
+      {
+        "source_id": "scope_886",
+        "detail": "Eligible placement in California (Facebook, web). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_1672",
+        "detail": "ad_117 ran in California on 2026-02-12 ($979.77 spent, 54,629 impressions, 2101 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3515",
+        "detail": "California qualifying outcome report for ad_117 (66)."
+      },
+      {
+        "source_id": "secondary-report_1741",
+        "detail": "eligible_soundgear_clips_return_rate was 33 of 407 (8.11%)."
+      },
+      {
+        "source_id": "delivery_1673",
+        "detail": "ad_118 ran in California on 2026-02-12 ($979.77 spent, 77,025 impressions, 2301 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3517",
+        "detail": "California qualifying outcome report for ad_118 (209)."
+      },
+      {
+        "source_id": "secondary-report_1742",
+        "detail": "eligible_soundgear_clips_return_rate was 33 of 550 (6.0%)."
+      },
+      {
+        "source_id": "scope_887",
+        "detail": "Ineligible placement in Florida (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1674",
+        "detail": "ad_117 ran in Florida on 2026-02-12 ($2612.61 spent, 181,220 impressions, 3272 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3519",
+        "detail": "Florida qualifying outcome report for ad_117 (198)."
+      },
+      {
+        "source_id": "secondary-report_1743",
+        "detail": "eligible_soundgear_clips_return_rate was 22 of 429 (5.13%)."
+      },
+      {
+        "source_id": "delivery_1675",
+        "detail": "ad_118 ran in Florida on 2026-02-12 ($1850.64 spent, 128,008 impressions, 4303 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3521",
+        "detail": "Florida qualifying outcome report for ad_118 (297)."
+      },
+      {
+        "source_id": "secondary-report_1744",
+        "detail": "eligible_soundgear_clips_return_rate was 110 of 1480 (7.43%)."
+      }
+    ],
+    "rationale": "Fund ad_118 in California ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

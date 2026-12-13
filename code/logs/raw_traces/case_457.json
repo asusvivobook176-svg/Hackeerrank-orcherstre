@@ -1,0 +1,265 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "timestamp": "2026-12-13T08:50:34.545425+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_167",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_167",
+        "scope_id": "scope_189",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_71",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_189",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_72",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_190",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_167",
+          "ad_71",
+          "ad_72"
+        ],
+        "as_of": "2026-05-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_457",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 321,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 327,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_190"
+        },
+        "spend_usd": 382.76,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.87,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 496,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_457",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01: $352.23 spend, 48 outcomes ($7.34), invalid_campaign_code_rate 9.17% (30/327); arm_02: $352.23 spend, 81 outcomes ($4.35), invalid_campaign_code_rate 8.41% (27/321)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_457",
+        "detail": "cost_per_outcome objective, budget $150, guardrail invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+      },
+      {
+        "source_id": "scope_189",
+        "detail": "Eligible placement in Nashik (Facebook, Android). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_618",
+        "detail": "ad_167 ran in Nashik on 2026-03-21 ($211.32 spent, 36,109 impressions, 1428 clicks)."
+      },
+      {
+        "source_id": "delivery_619",
+        "detail": "ad_167 ran in Nashik on 2026-03-21 ($140.91 spent, 24,074 impressions, 1178 clicks)."
+      },
+      {
+        "source_id": "ad-limit_706",
+        "detail": "ad_167 in scope_189 capped at $150.0. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+      },
+      {
+        "source_id": "outcome-report_1292",
+        "detail": "Nashik qualifying outcome report for ad_167 (81)."
+      },
+      {
+        "source_id": "outcome-report_1294",
+        "detail": "Nashik qualifying outcome report for ad_167 (81)."
+      },
+      {
+        "source_id": "secondary-report_711",
+        "detail": "invalid_campaign_code_rate was 27 of 321 (8.41%)."
+      },
+      {
+        "source_id": "secondary-report_712",
+        "detail": "invalid_campaign_code_rate was 27 of 321 (8.41%)."
+      },
+      {
+        "source_id": "delivery_617",
+        "detail": "ad_71 ran in Nashik on 2026-03-21 ($352.23 spent, 60,183 impressions, 1992 clicks)."
+      },
+      {
+        "source_id": "ad-limit_705",
+        "detail": "ad_71 in scope_189 capped at $150.0. For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image."
+      },
+      {
+        "source_id": "outcome-report_1290",
+        "detail": "Nashik qualifying outcome report for ad_71 (48)."
+      },
+      {
+        "source_id": "secondary-report_710",
+        "detail": "invalid_campaign_code_rate was 30 of 327 (9.17%)."
+      },
+      {
+        "source_id": "scope_190",
+        "detail": "Ineligible placement in Parbhani (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_620",
+        "detail": "ad_72 ran in Parbhani on 2026-03-21 ($382.76 spent, 77,828 impressions, 3047 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1296",
+        "detail": "Parbhani qualifying outcome report for ad_72 (128)."
+      },
+      {
+        "source_id": "secondary-report_713",
+        "detail": "invalid_campaign_code_rate was 44 of 496 (8.87%)."
+      },
+      {
+        "source_id": "ab-test_457",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-05-22: The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence."
+      }
+    ],
+    "rationale": "Fund ad_167 in Nashik ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

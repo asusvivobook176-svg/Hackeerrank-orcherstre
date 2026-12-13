@@ -1,0 +1,284 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "timestamp": "2026-12-13T08:50:33.863037+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_156",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_156",
+        "scope_id": "scope_160",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_41",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_41",
+        "scope_id": "scope_160",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_42",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_42",
+        "scope_id": "scope_161",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_156",
+          "ad_41",
+          "ad_42"
+        ],
+        "as_of": "2026-03-27"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_107",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "percent",
+          "numerator": 80,
+          "denominator": 936,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 552,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_161"
+        },
+        "spend_usd": 312.72,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.6,
+          "unit": "percent",
+          "numerator": 40,
+          "denominator": 465,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "primary copy",
+        "reference": "See what happens to your group chats when you switch to the Fold8.\nCurious what happens to",
+        "proposed_change": "Test a sharper value/verification hook in ad_156 copy while holding media and CTA fixed.",
+        "source_id": "ad_156"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01: $582.48 spend, 80 outcomes ($7.28), eligible_fold8_return_rate 8.7% (48/552); arm_02: $582.48 spend, 168 outcomes ($3.47), eligible_fold8_return_rate 8.55% (80/936)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: current ad_41 opening (00:00–00:03.5, 0.0% CTA)",
+          "Treatment: open with 00:03.5–00:05.0 segment (0.14% CTA)"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_107",
+        "detail": "cost_per_outcome objective, budget $160, guardrail eligible_fold8_return_rate <= 10%, cutoff 2026-03-27."
+      },
+      {
+        "source_id": "scope_160",
+        "detail": "Eligible placement in California (Facebook, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_574",
+        "detail": "ad_156 ran in California on 2026-03-13 ($349.44 spent, 25,500 impressions, 1383 clicks)."
+      },
+      {
+        "source_id": "delivery_575",
+        "detail": "ad_156 ran in California on 2026-03-13 ($233.04 spent, 16,997 impressions, 840 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1204",
+        "detail": "California qualifying outcome report for ad_156 (168)."
+      },
+      {
+        "source_id": "outcome-report_1206",
+        "detail": "California qualifying outcome report for ad_156 (168)."
+      },
+      {
+        "source_id": "secondary-report_665",
+        "detail": "eligible_fold8_return_rate was 80 of 936 (8.55%)."
+      },
+      {
+        "source_id": "secondary-report_666",
+        "detail": "eligible_fold8_return_rate was 80 of 936 (8.55%)."
+      },
+      {
+        "source_id": "delivery_573",
+        "detail": "ad_41 ran in California on 2026-03-13 ($582.48 spent, 42,497 impressions, 1642 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1202",
+        "detail": "California qualifying outcome report for ad_41 (80)."
+      },
+      {
+        "source_id": "secondary-report_664",
+        "detail": "eligible_fold8_return_rate was 48 of 552 (8.7%)."
+      },
+      {
+        "source_id": "scope_161",
+        "detail": "Ineligible placement in Texas (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_576",
+        "detail": "ad_42 ran in Texas on 2026-03-13 ($312.72 spent, 35,565 impressions, 1867 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1208",
+        "detail": "Texas qualifying outcome report for ad_42 (156)."
+      },
+      {
+        "source_id": "secondary-report_667",
+        "detail": "eligible_fold8_return_rate was 40 of 465 (8.6%)."
+      },
+      {
+        "source_id": "ab-test_107",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-03-27: The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+      }
+    ],
+    "rationale": "Fund ad_156 in California ($160).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

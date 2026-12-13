@@ -1,0 +1,162 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "timestamp": "2026-12-13T08:50:33.878624+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_37",
+        "as_of": "2026-11-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_37",
+        "scope_id": "scope_376",
+        "as_of": "2026-11-04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_38",
+        "as_of": "2026-11-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_38",
+        "scope_id": "scope_376",
+        "as_of": "2026-11-04"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_118",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 97,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 91,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_118",
+        "detail": "cost_per_outcome objective, budget $155, guardrail invalid_estimate_rate <= 8%, cutoff 2026-11-04."
+      },
+      {
+        "source_id": "scope_376",
+        "detail": "Eligible placement in California (Google Ads, iOS)."
+      },
+      {
+        "source_id": "delivery_885",
+        "detail": "ad_37 ran in California on 2026-10-24 ($103.95 spent, 8,456 impressions, 261 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1793",
+        "detail": "California qualifying outcome report for ad_37 (pending)."
+      },
+      {
+        "source_id": "secondary-report_954",
+        "detail": "invalid_estimate_rate was 6 of 97 (6.19%)."
+      },
+      {
+        "source_id": "delivery_886",
+        "detail": "ad_38 ran in California on 2026-10-24 ($103.95 spent, 8,840 impressions, 234 clicks)."
+      },
+      {
+        "source_id": "ad-limit_81",
+        "detail": "ad_38 in scope_376 capped at $77.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_1792",
+        "detail": "California qualifying outcome report for ad_38 (10)."
+      },
+      {
+        "source_id": "secondary-report_955",
+        "detail": "invalid_estimate_rate was 5 of 91 (5.49%)."
+      }
+    ],
+    "rationale": "Fund ad_38 in California ($77). ad_37 in California remains pending at cutoff 2026-11-04. Leave $78 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

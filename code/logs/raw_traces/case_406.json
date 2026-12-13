@@ -1,0 +1,221 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "timestamp": "2026-12-13T08:50:34.435136+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_113",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_113",
+        "scope_id": "scope_534",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_114",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_114",
+        "scope_id": "scope_534",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_113",
+        "scope_id": "scope_535",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_113",
+          "ad_114"
+        ],
+        "as_of": "2026-02-04"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_406",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 352.45,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "numerator": 34,
+          "denominator": 459,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 418.5,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 321,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_535"
+        },
+        "spend_usd": 176.25,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 220,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_406",
+        "detail": "cost_per_outcome objective, budget $145, guardrail post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+      },
+      {
+        "source_id": "scope_534",
+        "detail": "Eligible placement in Northeast (LinkedIn, iOS). Spend cap $145."
+      },
+      {
+        "source_id": "delivery_1127",
+        "detail": "ad_113 ran in Northeast on 2026-01-20 ($352.45 spent, 20,809 impressions, 719 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2350",
+        "detail": "Northeast qualifying outcome report for ad_113 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1196",
+        "detail": "post_publish_verification_failure_rate was 34 of 459 (7.41%)."
+      },
+      {
+        "source_id": "delivery_1128",
+        "detail": "ad_114 ran in Northeast on 2026-01-20 ($418.5 spent, 24,891 impressions, 571 clicks)."
+      },
+      {
+        "source_id": "ad-limit_108",
+        "detail": "ad_114 in scope_534 capped at $72.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2349",
+        "detail": "Northeast qualifying outcome report for ad_114 (50)."
+      },
+      {
+        "source_id": "secondary-report_1197",
+        "detail": "post_publish_verification_failure_rate was 24 of 321 (7.48%)."
+      },
+      {
+        "source_id": "scope_535",
+        "detail": "Ineligible placement in West Coast (LinkedIn, Android)."
+      },
+      {
+        "source_id": "delivery_1129",
+        "detail": "ad_113 ran in West Coast on 2026-01-11 ($176.25 spent, 11,520 impressions, 354 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2353",
+        "detail": "West Coast qualifying outcome report for ad_113 (10)."
+      },
+      {
+        "source_id": "secondary-report_1198",
+        "detail": "post_publish_verification_failure_rate was 16 of 220 (7.27%)."
+      }
+    ],
+    "rationale": "Fund ad_114 in Northeast ($72). ad_113 in Northeast remains pending at cutoff 2026-02-04. Leave $73 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

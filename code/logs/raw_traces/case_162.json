@@ -1,0 +1,233 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "timestamp": "2026-12-13T08:50:33.973851+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_75",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_1146",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_76",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_76",
+        "scope_id": "scope_1146",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_169",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_169",
+        "scope_id": "scope_1147",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_169",
+          "ad_75",
+          "ad_76"
+        ],
+        "as_of": "2026-04-24"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_162",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.0,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 300,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "numerator": 39,
+          "denominator": 273,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_1147"
+        },
+        "spend_usd": 515.28,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.04,
+          "unit": "percent",
+          "numerator": 85,
+          "denominator": 530,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_162",
+        "detail": "cost_per_outcome objective, budget $155, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+      },
+      {
+        "source_id": "scope_1146",
+        "detail": "Eligible placement in Greater London (Google Ads, iOS). Spend cap $155."
+      },
+      {
+        "source_id": "delivery_2051",
+        "detail": "ad_75 ran in Greater London on 2026-02-25 ($455.64 spent, 62,786 impressions, 1353 clicks)."
+      },
+      {
+        "source_id": "ad-limit_686",
+        "detail": "ad_75 in scope_1146 capped at $155.0. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+      },
+      {
+        "source_id": "outcome-report_4310",
+        "detail": "Greater London qualifying outcome report for ad_75 (72)."
+      },
+      {
+        "source_id": "secondary-report_2107",
+        "detail": "dealer_no_show_rate was 42 of 300 (14.0%)."
+      },
+      {
+        "source_id": "delivery_2052",
+        "detail": "ad_76 ran in Greater London on 2026-02-25 ($455.64 spent, 57,433 impressions, 1071 clicks)."
+      },
+      {
+        "source_id": "ad-limit_689",
+        "detail": "ad_76 in scope_1146 capped at $155.0. Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement."
+      },
+      {
+        "source_id": "outcome-report_4312",
+        "detail": "Greater London qualifying outcome report for ad_76 (72)."
+      },
+      {
+        "source_id": "secondary-report_2108",
+        "detail": "dealer_no_show_rate was 39 of 273 (14.29%)."
+      },
+      {
+        "source_id": "scope_1147",
+        "detail": "Ineligible placement in West Midlands (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_2053",
+        "detail": "ad_169 ran in West Midlands on 2026-02-11 ($515.28 spent, 46,492 impressions, 1959 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4314",
+        "detail": "West Midlands qualifying outcome report for ad_169 (108)."
+      },
+      {
+        "source_id": "secondary-report_2109",
+        "detail": "dealer_no_show_rate was 85 of 530 (16.04%)."
+      }
+    ],
+    "rationale": "Fund ad_75 in Greater London ($155).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

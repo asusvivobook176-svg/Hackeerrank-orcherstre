@@ -1,0 +1,245 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "timestamp": "2026-12-13T08:50:33.887375+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_102",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_102",
+        "scope_id": "scope_217",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_176",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_176",
+        "scope_id": "scope_217",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_101",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_101",
+        "scope_id": "scope_218",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_101",
+          "ad_102",
+          "ad_176"
+        ],
+        "as_of": "2026-07-25"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_123",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 424,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 480,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_218"
+        },
+        "spend_usd": 515.16,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.93,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 606,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12."
+        ],
+        "finding": "arm_01: $606.06 spend, 78 outcomes ($7.77), paid_pickup_cancellation_rate 6.6% (28/424); arm_02: $606.06 spend, 162 outcomes ($3.74), paid_pickup_cancellation_rate 7.5% (36/480)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_123",
+        "detail": "cost_per_outcome objective, budget $135, guardrail paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+      },
+      {
+        "source_id": "scope_217",
+        "detail": "Eligible placement in Los Angeles (Instagram, iOS). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_660",
+        "detail": "ad_102 ran in Los Angeles on 2026-07-12 ($606.06 spent, 39,277 impressions, 1470 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1376",
+        "detail": "Los Angeles qualifying outcome report for ad_102 (78)."
+      },
+      {
+        "source_id": "secondary-report_755",
+        "detail": "paid_pickup_cancellation_rate was 28 of 424 (6.6%)."
+      },
+      {
+        "source_id": "delivery_661",
+        "detail": "ad_176 ran in Los Angeles on 2026-07-12 ($606.06 spent, 39,277 impressions, 1566 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1378",
+        "detail": "Los Angeles qualifying outcome report for ad_176 (162)."
+      },
+      {
+        "source_id": "secondary-report_756",
+        "detail": "paid_pickup_cancellation_rate was 36 of 480 (7.5%)."
+      },
+      {
+        "source_id": "scope_218",
+        "detail": "Ineligible placement in Orange County (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_662",
+        "detail": "ad_101 ran in Orange County on 2026-07-12 ($515.16 spent, 41,523 impressions, 1884 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1380",
+        "detail": "Orange County qualifying outcome report for ad_101 (192)."
+      },
+      {
+        "source_id": "secondary-report_757",
+        "detail": "paid_pickup_cancellation_rate was 42 of 606 (6.93%)."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-07-21: This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”."
+      }
+    ],
+    "rationale": "Fund ad_176 in Los Angeles ($135).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

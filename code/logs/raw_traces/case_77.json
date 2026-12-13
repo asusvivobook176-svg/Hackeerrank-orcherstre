@@ -1,0 +1,245 @@
+{
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "timestamp": "2026-12-13T08:50:33.810570+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_158",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_158",
+        "scope_id": "scope_167",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_46",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_46",
+        "scope_id": "scope_167",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_47",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_47",
+        "scope_id": "scope_168",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_158",
+          "ad_46",
+          "ad_47"
+        ],
+        "as_of": "2026-08-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_77",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 672,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 504,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_168"
+        },
+        "spend_usd": 612.12,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 594,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the NVIDIA treatment in Northeast. The caption opens with “Start here if you are planning AI factory infrastructure.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn more” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The NVIDIA treatment ran on Facebook feed in Northeast on 2026-03-30."
+        ],
+        "finding": "arm_01: $720.12 spend, 78 outcomes ($9.23), failed_guide_delivery_rate 7.14% (36/504); arm_02: $720.12 spend, 162 outcomes ($4.45), failed_guide_delivery_rate 7.14% (48/672)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_77",
+        "detail": "cost_per_outcome objective, budget $120, guardrail failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+      },
+      {
+        "source_id": "scope_167",
+        "detail": "Eligible placement in Northeast (Facebook, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_585",
+        "detail": "ad_158 ran in Northeast on 2026-03-30 ($720.12 spent, 56,279 impressions, 2182 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1226",
+        "detail": "Northeast qualifying outcome report for ad_158 (162)."
+      },
+      {
+        "source_id": "secondary-report_676",
+        "detail": "failed_guide_delivery_rate was 48 of 672 (7.14%)."
+      },
+      {
+        "source_id": "delivery_584",
+        "detail": "ad_46 ran in Northeast on 2026-03-30 ($720.12 spent, 56,279 impressions, 2110 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1224",
+        "detail": "Northeast qualifying outcome report for ad_46 (78)."
+      },
+      {
+        "source_id": "secondary-report_675",
+        "detail": "failed_guide_delivery_rate was 36 of 504 (7.14%)."
+      },
+      {
+        "source_id": "scope_168",
+        "detail": "Ineligible placement in West Coast (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_586",
+        "detail": "ad_47 ran in West Coast on 2026-03-30 ($612.12 spent, 53,317 impressions, 2157 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1228",
+        "detail": "West Coast qualifying outcome report for ad_47 (192)."
+      },
+      {
+        "source_id": "secondary-report_677",
+        "detail": "failed_guide_delivery_rate was 42 of 594 (7.07%)."
+      },
+      {
+        "source_id": "ab-test_77",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-04-08: This is the NVIDIA treatment in Northeast. The caption opens with “Start here if you are planning AI factory infrastructure.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn more” to “See Details”."
+      }
+    ],
+    "rationale": "Fund ad_158 in Northeast ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

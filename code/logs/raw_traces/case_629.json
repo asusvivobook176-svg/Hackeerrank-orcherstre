@@ -1,0 +1,180 @@
+{
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "timestamp": "2026-12-13T08:50:34.889767+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_75",
+        "as_of": "2026-04-23"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_1077",
+        "as_of": "2026-04-23"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_76",
+        "as_of": "2026-04-23"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_76",
+        "scope_id": "scope_1078",
+        "as_of": "2026-04-23"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_75",
+          "ad_76"
+        ],
+        "as_of": "2026-04-23"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_629",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1077"
+        },
+        "spend_usd": 290.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.62,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 384,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "spend_usd": 290.96,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.07,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 292,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_629",
+        "detail": "cost_per_outcome objective, budget $155, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-23."
+      },
+      {
+        "source_id": "scope_1077",
+        "detail": "Eligible placement in Greater London (Instagram, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_1955",
+        "detail": "ad_75 ran in Greater London on 2026-04-09 ($290.96 spent, 39,066 impressions, 1063 clicks)."
+      },
+      {
+        "source_id": "ad-limit_484",
+        "detail": "ad_75 in scope_1077 capped at $0.0. Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_4109",
+        "detail": "Greater London qualifying outcome report for ad_75 (88)."
+      },
+      {
+        "source_id": "secondary-report_2024",
+        "detail": "dealer_no_show_rate was 60 of 384 (15.62%)."
+      },
+      {
+        "source_id": "scope_1078",
+        "detail": "Eligible placement in West Midlands (Instagram, Android). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_1956",
+        "detail": "ad_76 ran in West Midlands on 2026-04-09 ($290.96 spent, 29,809 impressions, 1027 clicks)."
+      },
+      {
+        "source_id": "ad-limit_486",
+        "detail": "ad_76 in scope_1078 capped at $77.0. Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_4111",
+        "detail": "West Midlands qualifying outcome report for ad_76 (64)."
+      },
+      {
+        "source_id": "secondary-report_2025",
+        "detail": "dealer_no_show_rate was 44 of 292 (15.07%)."
+      }
+    ],
+    "rationale": "Fund ad_76 in West Midlands ($77). Leave $78 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "timestamp": "2026-12-13T08:50:34.265544+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_151",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_151",
+        "scope_id": "scope_148",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_28",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_148",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_29",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_29",
+        "scope_id": "scope_149",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_151",
+          "ad_28",
+          "ad_29"
+        ],
+        "as_of": "2026-03-14"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_317",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 504,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.57,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 280,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_149"
+        },
+        "spend_usd": 404.24,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 376,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Shop Now”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The AT&T treatment ran on Instagram feed in Dallas–Fort Worth on 2026-02-27."
+        ],
+        "finding": "arm_01: $475.56 spend, 52 outcomes ($9.15), number_transfer_failure_rate 8.57% (24/280); arm_02: $475.56 spend, 108 outcomes ($4.4), number_transfer_failure_rate 8.73% (44/504)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_317",
+        "detail": "cost_per_outcome objective, budget $145, guardrail number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+      },
+      {
+        "source_id": "scope_148",
+        "detail": "Eligible placement in Dallas–Fort Worth (Instagram, iOS). Spend cap $145."
+      },
+      {
+        "source_id": "delivery_556",
+        "detail": "ad_151 ran in Dallas–Fort Worth on 2026-02-27 ($475.56 spent, 31,488 impressions, 1346 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1168",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_151 (108)."
+      },
+      {
+        "source_id": "secondary-report_646",
+        "detail": "number_transfer_failure_rate was 44 of 504 (8.73%)."
+      },
+      {
+        "source_id": "delivery_555",
+        "detail": "ad_28 ran in Dallas–Fort Worth on 2026-02-27 ($475.56 spent, 31,488 impressions, 1233 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1166",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_28 (52)."
+      },
+      {
+        "source_id": "secondary-report_645",
+        "detail": "number_transfer_failure_rate was 24 of 280 (8.57%)."
+      },
+      {
+        "source_id": "scope_149",
+        "detail": "Ineligible placement in Houston (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_557",
+        "detail": "ad_29 ran in Houston on 2026-02-27 ($404.24 spent, 35,743 impressions, 1549 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1170",
+        "detail": "Houston qualifying outcome report for ad_29 (128)."
+      },
+      {
+        "source_id": "secondary-report_647",
+        "detail": "number_transfer_failure_rate was 32 of 376 (8.51%)."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-03-09: This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Shop Now”. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Fund ad_151 in Dallas–Fort Worth ($145).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

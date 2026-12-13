@@ -1,0 +1,865 @@
+{
+  "case_id": "case_07",
+  "campaign_id": "campaign_06",
+  "timestamp": "2026-12-12T16:07:43.654592+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_28",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_31",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_29",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_29",
+        "scope_id": "scope_31",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_30",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_30",
+        "scope_id": "scope_31",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_31",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_31",
+        "scope_id": "scope_31",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_48",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_29",
+        "scope_id": "scope_48",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_30",
+        "scope_id": "scope_48",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_31",
+        "scope_id": "scope_48",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_52",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_29",
+        "scope_id": "scope_52",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_30",
+        "scope_id": "scope_52",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_31",
+        "scope_id": "scope_52",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_92",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_29",
+        "scope_id": "scope_92",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_30",
+        "scope_id": "scope_92",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_31",
+        "scope_id": "scope_92",
+        "as_of": "2026-03-10"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "as_of": "2026-03-10"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_07",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 78
+      }
+    ],
+    "unallocated_budget_usd": 57,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_31"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 18,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_31"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 22,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_30",
+        "scope": {
+          "scope_id": "scope_31"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 20,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_31"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 19.35,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 31,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_30",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 5,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 6,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_52"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 19.35,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 31,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_52"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 22,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_30",
+        "scope": {
+          "scope_id": "scope_52"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_52"
+        },
+        "spend_usd": 50.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 16,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 17,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_30",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 12.5,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 8,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "video opening",
+        "reference": "00:01.3–00:04.1",
+        "proposed_change": "Open with the 00:01.3–00:04.1 segment (6.03% CTA rate, 46/763 starts vs 2.14% opening).",
+        "source_id": "video-segment_80"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_29 opening",
+          "ad_29 opening at 00:01.3–00:04.1"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps port_completion_failure_rate <= 14% after both arms settle."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_07",
+        "detail": "cost_per_outcome objective, budget $200, guardrail port_completion_failure_rate <= 14%, cutoff 2026-03-10."
+      },
+      {
+        "source_id": "scope_31",
+        "detail": "Ineligible placement in Dallas–Fort Worth (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_108",
+        "detail": "ad_28 ran in Dallas–Fort Worth on 2026-02-24 ($56 spent, 8,647 impressions, 193 clicks)."
+      },
+      {
+        "source_id": "outcome-report_216",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_28 (17)."
+      },
+      {
+        "source_id": "secondary-report_120",
+        "detail": "port_completion_failure_rate was 1 of 18 (5.56%)."
+      },
+      {
+        "source_id": "delivery_106",
+        "detail": "ad_29 ran in Dallas–Fort Worth on 2026-02-26 ($68 spent, 9,204 impressions, 134 clicks)."
+      },
+      {
+        "source_id": "outcome-report_212",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_29 (21)."
+      },
+      {
+        "source_id": "secondary-report_118",
+        "detail": "port_completion_failure_rate was 1 of 22 (4.55%)."
+      },
+      {
+        "source_id": "delivery_107",
+        "detail": "ad_30 ran in Dallas–Fort Worth on 2026-02-25 ($56 spent, 8,081 impressions, 186 clicks)."
+      },
+      {
+        "source_id": "outcome-report_214",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_30 (19)."
+      },
+      {
+        "source_id": "secondary-report_119",
+        "detail": "port_completion_failure_rate was 1 of 20 (5.0%)."
+      },
+      {
+        "source_id": "delivery_105",
+        "detail": "ad_31 ran in Dallas–Fort Worth on 2026-02-24 ($52 spent, 7,407 impressions, 133 clicks)."
+      },
+      {
+        "source_id": "outcome-report_210",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_31 (25)."
+      },
+      {
+        "source_id": "secondary-report_117",
+        "detail": "port_completion_failure_rate was 6 of 31 (19.35%)."
+      },
+      {
+        "source_id": "scope_48",
+        "detail": "Eligible placement in Houston (Facebook, Android). Spend cap $78."
+      },
+      {
+        "source_id": "delivery_110",
+        "detail": "ad_28 ran in Houston on 2026-02-26 ($73 spent, 8,834 impressions, 117 clicks)."
+      },
+      {
+        "source_id": "outcome-report_220",
+        "detail": "Houston qualifying outcome report for ad_28 (13)."
+      },
+      {
+        "source_id": "secondary-report_122",
+        "detail": "port_completion_failure_rate was 1 of 14 (7.14%)."
+      },
+      {
+        "source_id": "delivery_109",
+        "detail": "ad_29 ran in Houston on 2026-02-24 ($73 spent, 8,005 impressions, 71 clicks)."
+      },
+      {
+        "source_id": "outcome-report_218",
+        "detail": "Houston qualifying outcome report for ad_29 (14)."
+      },
+      {
+        "source_id": "secondary-report_121",
+        "detail": "port_completion_failure_rate was 3 of 17 (17.65%)."
+      },
+      {
+        "source_id": "delivery_112",
+        "detail": "ad_30 ran in Houston on 2026-02-25 ($62 spent, 3,181 impressions, 142 clicks)."
+      },
+      {
+        "source_id": "outcome-report_224",
+        "detail": "Houston qualifying outcome report for ad_30 (5)."
+      },
+      {
+        "source_id": "secondary-report_125",
+        "detail": "port_completion_failure_rate was 1 of 6 (16.67%)."
+      },
+      {
+        "source_id": "delivery_111",
+        "detail": "ad_31 ran in Houston on 2026-02-26 ($70 spent, 3,911 impressions, 62 clicks)."
+      },
+      {
+        "source_id": "outcome-report_222",
+        "detail": "Houston qualifying outcome report for ad_31 (10)."
+      },
+      {
+        "source_id": "secondary-report_123",
+        "detail": "port_completion_failure_rate is pending (2026-03-11)."
+      },
+      {
+        "source_id": "scope_52",
+        "detail": "Ineligible placement in Houston (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_113",
+        "detail": "ad_28 ran in Houston on 2026-02-25 ($62 spent, 6,995 impressions, 124 clicks)."
+      },
+      {
+        "source_id": "outcome-report_226",
+        "detail": "Houston qualifying outcome report for ad_28 (25)."
+      },
+      {
+        "source_id": "secondary-report_126",
+        "detail": "port_completion_failure_rate was 6 of 31 (19.35%)."
+      },
+      {
+        "source_id": "delivery_114",
+        "detail": "ad_29 ran in Houston on 2026-02-25 ($59 spent, 9,210 impressions, 147 clicks)."
+      },
+      {
+        "source_id": "outcome-report_228",
+        "detail": "Houston qualifying outcome report for ad_29 (21)."
+      },
+      {
+        "source_id": "secondary-report_127",
+        "detail": "port_completion_failure_rate was 1 of 22 (4.55%)."
+      },
+      {
+        "source_id": "delivery_115",
+        "detail": "ad_30 ran in Houston on 2026-02-26 ($59 spent, 9,030 impressions, 111 clicks)."
+      },
+      {
+        "source_id": "outcome-report_230",
+        "detail": "Houston qualifying outcome report for ad_30 (18)."
+      },
+      {
+        "source_id": "secondary-report_128",
+        "detail": "port_completion_failure_rate was 1 of 19 (5.26%)."
+      },
+      {
+        "source_id": "delivery_116",
+        "detail": "ad_31 ran in Houston on 2026-02-26 ($50 spent, 3,325 impressions, 116 clicks)."
+      },
+      {
+        "source_id": "outcome-report_232",
+        "detail": "Houston qualifying outcome report for ad_31 (15)."
+      },
+      {
+        "source_id": "secondary-report_129",
+        "detail": "port_completion_failure_rate was 1 of 16 (6.25%)."
+      },
+      {
+        "source_id": "scope_92",
+        "detail": "Eligible placement in Dallas–Fort Worth (Facebook, iOS). Spend cap $65."
+      },
+      {
+        "source_id": "delivery_101",
+        "detail": "ad_28 ran in Dallas–Fort Worth on 2026-02-25 ($66 spent, 4,831 impressions, 101 clicks)."
+      },
+      {
+        "source_id": "outcome-report_202",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_28 (14)."
+      },
+      {
+        "source_id": "secondary-report_112",
+        "detail": "port_completion_failure_rate was 3 of 17 (17.65%)."
+      },
+      {
+        "source_id": "delivery_103",
+        "detail": "ad_29 ran in Dallas–Fort Worth on 2026-02-26 ($73 spent, 7,707 impressions, 142 clicks)."
+      },
+      {
+        "source_id": "outcome-report_206",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_29 (8)."
+      },
+      {
+        "source_id": "secondary-report_114",
+        "detail": "port_completion_failure_rate is pending (2026-03-11)."
+      },
+      {
+        "source_id": "delivery_104",
+        "detail": "ad_30 ran in Dallas–Fort Worth on 2026-02-24 ($69 spent, 6,192 impressions, 116 clicks)."
+      },
+      {
+        "source_id": "outcome-report_208",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_30 (7)."
+      },
+      {
+        "source_id": "secondary-report_116",
+        "detail": "port_completion_failure_rate was 1 of 8 (12.5%)."
+      },
+      {
+        "source_id": "delivery_102",
+        "detail": "ad_31 ran in Dallas–Fort Worth on 2026-02-26 ($66 spent, 4,362 impressions, 94 clicks)."
+      },
+      {
+        "source_id": "outcome-report_204",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_31 (13)."
+      },
+      {
+        "source_id": "secondary-report_113",
+        "detail": "port_completion_failure_rate was 1 of 14 (7.14%)."
+      },
+      {
+        "source_id": "video-segment_80",
+        "detail": "Segment 00:01.3–00:04.1 of ad_29 (delivery_106) logged 46 CTA clicks on 763 starts."
+      }
+    ],
+    "rationale": "Fund ad_31 in Dallas–Fort Worth ($65), ad_28 in Houston ($78). ad_29 in Houston failed port_completion_failure_rate at 17.65%. ad_31 in Houston remains pending at cutoff 2026-03-10. Leave $57 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

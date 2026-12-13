@@ -1,0 +1,187 @@
+{
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-13T08:50:34.385829+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_1417",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_86",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_1418",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_85",
+          "ad_86"
+        ],
+        "as_of": "2026-11-17"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_383",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "spend_usd": 456.88,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.97,
+          "unit": "percent",
+          "numerator": 80,
+          "denominator": 1004,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "spend_usd": 456.88,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.79,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 616,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_383",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17."
+      },
+      {
+        "source_id": "scope_1417",
+        "detail": "Eligible placement in Hyderabad (Facebook, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_2422",
+        "detail": "ad_85 ran in Hyderabad on 2026-03-20 ($456.88 spent, 104,363 impressions, 3839 clicks)."
+      },
+      {
+        "source_id": "ad-limit_558",
+        "detail": "ad_85 in scope_1417 capped at $70.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5080",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (216)."
+      },
+      {
+        "source_id": "secondary-report_2433",
+        "detail": "first_order_delivery_failure_rate was 80 of 1004 (7.97%)."
+      },
+      {
+        "source_id": "scope_1418",
+        "detail": "Eligible placement in Pune (Facebook, Android). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_2423",
+        "detail": "ad_86 ran in Pune on 2026-03-20 ($456.88 spent, 96,525 impressions, 3679 clicks)."
+      },
+      {
+        "source_id": "ad-limit_559",
+        "detail": "ad_86 in scope_1418 capped at $50.0. Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "outcome-report_5082",
+        "detail": "Pune qualifying outcome report for ad_86 (168)."
+      },
+      {
+        "source_id": "secondary-report_2434",
+        "detail": "first_order_delivery_failure_rate was 48 of 616 (7.79%)."
+      }
+    ],
+    "rationale": "Fund ad_85 in Hyderabad ($70), ad_86 in Pune ($50).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

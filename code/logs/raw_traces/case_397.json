@@ -1,0 +1,284 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "timestamp": "2026-12-13T08:50:34.418218+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_208",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_208",
+        "scope_id": "scope_1277",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_209",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_209",
+        "scope_id": "scope_1277",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_130",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_130",
+        "scope_id": "scope_1278",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_130",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-07"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_397",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 368,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 432,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_130",
+        "scope": {
+          "scope_id": "scope_1278"
+        },
+        "spend_usd": 677.04,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.19,
+          "unit": "percent",
+          "numerator": 70,
+          "denominator": 973,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "video opening",
+        "reference": "00:02.2–00:03.1",
+        "proposed_change": "Open with the 00:02.2–00:03.1 segment (0.67% CTA rate, 63/9343 starts vs 0.31% opening).",
+        "source_id": "video-segment_611"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_397",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01: $791.44 spend, 105 outcomes ($7.54), featured_bar_substitution_rate 6.52% (24/368); arm_02: $791.44 spend, 105 outcomes ($7.54), featured_bar_substitution_rate 7.41% (32/432)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_208 opening",
+          "ad_208 opening at 00:02.2–00:03.1"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps featured_bar_substitution_rate <= 10% after both arms settle."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_397",
+        "detail": "cost_per_outcome objective, budget $160, guardrail featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+      },
+      {
+        "source_id": "scope_1277",
+        "detail": "Eligible placement in Northeast (YouTube, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_2232",
+        "detail": "ad_208 ran in Northeast on 2026-04-24 ($791.44 spent, 65,523 impressions, 1581 clicks)."
+      },
+      {
+        "source_id": "ad-limit_873",
+        "detail": "ad_208 in scope_1277 capped at $160.0. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_4691",
+        "detail": "Northeast qualifying outcome report for ad_208 (105)."
+      },
+      {
+        "source_id": "secondary-report_2260",
+        "detail": "featured_bar_substitution_rate was 24 of 368 (6.52%)."
+      },
+      {
+        "source_id": "delivery_2233",
+        "detail": "ad_209 ran in Northeast on 2026-04-24 ($791.44 spent, 68,196 impressions, 2059 clicks)."
+      },
+      {
+        "source_id": "ad-limit_874",
+        "detail": "ad_209 in scope_1277 capped at $160.0. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "outcome-report_4693",
+        "detail": "Northeast qualifying outcome report for ad_209 (105)."
+      },
+      {
+        "source_id": "secondary-report_2261",
+        "detail": "featured_bar_substitution_rate was 32 of 432 (7.41%)."
+      },
+      {
+        "source_id": "scope_1278",
+        "detail": "Ineligible placement in Midwest (YouTube, Android)."
+      },
+      {
+        "source_id": "delivery_2234",
+        "detail": "ad_130 ran in Midwest on 2026-04-12 ($677.04 spent, 50,487 impressions, 2186 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4695",
+        "detail": "Midwest qualifying outcome report for ad_130 (147)."
+      },
+      {
+        "source_id": "secondary-report_2262",
+        "detail": "featured_bar_substitution_rate was 70 of 973 (7.19%)."
+      },
+      {
+        "source_id": "ab-test_397",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-05-06: The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_611",
+        "detail": "Segment 00:02.2–00:03.1 of ad_208 (delivery_2232) logged 63 CTA clicks on 9343 starts."
+      }
+    ],
+    "rationale": "Fund ad_208 in Northeast ($160).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

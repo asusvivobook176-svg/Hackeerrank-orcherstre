@@ -1,0 +1,248 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "timestamp": "2026-12-13T08:50:34.070583+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_131",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1171",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1172",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_132",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_1172",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_1173",
+        "as_of": "2026-08-29"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_217",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1171"
+        },
+        "spend_usd": 488.16,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 192,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 208,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1173"
+        },
+        "spend_usd": 608.76,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 400,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_217",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+      },
+      {
+        "source_id": "scope_1171",
+        "detail": "Ineligible placement in Texas (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_2089",
+        "detail": "ad_131 ran in Texas on 2026-07-28 ($488.16 spent, 43,884 impressions, 1012 clicks)."
+      },
+      {
+        "source_id": "scope_1172",
+        "detail": "Eligible placement in Texas (Facebook, web). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_2086",
+        "detail": "ad_131 ran in Texas on 2026-08-18 ($516.88 spent, 41,460 impressions, 576 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4383",
+        "detail": "Texas qualifying outcome report for ad_131 (72)."
+      },
+      {
+        "source_id": "secondary-report_2137",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 192 (8.33%)."
+      },
+      {
+        "source_id": "delivery_2087",
+        "detail": "ad_132 ran in Texas on 2026-08-18 ($516.88 spent, 31,623 impressions, 743 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4385",
+        "detail": "Texas qualifying outcome report for ad_132 (56)."
+      },
+      {
+        "source_id": "secondary-report_2138",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 208 (7.69%)."
+      },
+      {
+        "source_id": "scope_1173",
+        "detail": "Ineligible placement in New York (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_2088",
+        "detail": "ad_132 ran in New York on 2026-07-21 ($608.76 spent, 43,215 impressions, 998 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4387",
+        "detail": "New York qualifying outcome report for ad_132 (112)."
+      },
+      {
+        "source_id": "secondary-report_2139",
+        "detail": "first_sandbox_publish_failure_rate was 32 of 400 (8.0%)."
+      }
+    ],
+    "rationale": "Fund ad_131 in Texas ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

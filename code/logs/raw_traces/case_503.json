@@ -1,0 +1,245 @@
+{
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "timestamp": "2026-12-13T08:50:34.631384+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_135",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_135",
+        "scope_id": "scope_246",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_186",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_186",
+        "scope_id": "scope_246",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_136",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_136",
+        "scope_id": "scope_247",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_135",
+          "ad_136",
+          "ad_186"
+        ],
+        "as_of": "2026-10-09"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_503",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "percent",
+          "numerator": 33,
+          "denominator": 309,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 11.46,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 384,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_247"
+        },
+        "spend_usd": 276.0,
+        "qualifying_outcomes": 124,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 11.2,
+          "unit": "percent",
+          "numerator": 56,
+          "denominator": 500,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Open the starter exercise” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-08-03."
+        ],
+        "finding": "arm_01: $324.68 spend, 48 outcomes ($6.76), first_exercise_test_failure_rate 10.68% (33/309); arm_02: $324.68 spend, 104 outcomes ($3.12), first_exercise_test_failure_rate 11.46% (44/384)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_503",
+        "detail": "cost_per_outcome objective, budget $125, guardrail first_exercise_test_failure_rate <= 12%, cutoff 2026-10-09."
+      },
+      {
+        "source_id": "scope_246",
+        "detail": "Eligible placement in Northeast (LinkedIn, web). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_704",
+        "detail": "ad_135 ran in Northeast on 2026-08-03 ($324.68 spent, 18,306 impressions, 684 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1464",
+        "detail": "Northeast qualifying outcome report for ad_135 (48)."
+      },
+      {
+        "source_id": "secondary-report_802",
+        "detail": "first_exercise_test_failure_rate was 33 of 309 (10.68%)."
+      },
+      {
+        "source_id": "delivery_705",
+        "detail": "ad_186 ran in Northeast on 2026-08-03 ($324.68 spent, 18,306 impressions, 915 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1466",
+        "detail": "Northeast qualifying outcome report for ad_186 (104)."
+      },
+      {
+        "source_id": "secondary-report_803",
+        "detail": "first_exercise_test_failure_rate was 44 of 384 (11.46%)."
+      },
+      {
+        "source_id": "scope_247",
+        "detail": "Ineligible placement in West Coast (LinkedIn, web)."
+      },
+      {
+        "source_id": "delivery_706",
+        "detail": "ad_136 ran in West Coast on 2026-08-03 ($276 spent, 19,648 impressions, 1377 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1468",
+        "detail": "West Coast qualifying outcome report for ad_136 (124)."
+      },
+      {
+        "source_id": "secondary-report_804",
+        "detail": "first_exercise_test_failure_rate was 56 of 500 (11.2%)."
+      },
+      {
+        "source_id": "ab-test_503",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-08-12: This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Open the starter exercise” to “Learn More”."
+      }
+    ],
+    "rationale": "Fund ad_186 in Northeast ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

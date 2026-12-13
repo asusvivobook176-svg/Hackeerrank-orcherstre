@@ -1,0 +1,261 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "timestamp": "2026-12-13T08:50:34.902430+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_188",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_188",
+        "scope_id": "scope_1455",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_71",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_1455",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_72",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_1456",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_188",
+          "ad_71",
+          "ad_72"
+        ],
+        "as_of": "2026-05-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_639",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 107,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "numerator": 10,
+          "denominator": 109,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1456"
+        },
+        "spend_usd": 98.27,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.87,
+          "unit": "percent",
+          "numerator": 11,
+          "denominator": 124,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language from English to Marathi. This is the Amul treatment in Nashik. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” The button reads “Learn more”."
+        ],
+        "held_fixed": [
+          "For the Amul treatment in Nashik, the matched conditions were audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The placement was Facebook feed."
+        ],
+        "finding": "arm_01: $115.62 spend, 16 outcomes ($7.23), invalid_campaign_code_rate 9.17% (10/109); arm_02: $115.62 spend, 27 outcomes ($4.28), invalid_campaign_code_rate 8.41% (9/107)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_639",
+        "detail": "cost_per_outcome objective, budget $150, guardrail invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+      },
+      {
+        "source_id": "scope_1455",
+        "detail": "Eligible placement in Nashik (Facebook, Android). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_2473",
+        "detail": "ad_188 ran in Nashik on 2026-05-11 ($69.37 spent, 8,874 impressions, 488 clicks)."
+      },
+      {
+        "source_id": "delivery_2475",
+        "detail": "ad_188 ran in Nashik on 2026-05-11 ($46.25 spent, 5,916 impressions, 407 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5182",
+        "detail": "Nashik qualifying outcome report for ad_188 (27)."
+      },
+      {
+        "source_id": "outcome-report_5186",
+        "detail": "Nashik qualifying outcome report for ad_188 (27)."
+      },
+      {
+        "source_id": "secondary-report_2484",
+        "detail": "invalid_campaign_code_rate was 9 of 107 (8.41%)."
+      },
+      {
+        "source_id": "secondary-report_2486",
+        "detail": "invalid_campaign_code_rate was 9 of 107 (8.41%)."
+      },
+      {
+        "source_id": "delivery_2472",
+        "detail": "ad_71 ran in Nashik on 2026-05-11 ($115.62 spent, 14,790 impressions, 689 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5180",
+        "detail": "Nashik qualifying outcome report for ad_71 (16)."
+      },
+      {
+        "source_id": "secondary-report_2483",
+        "detail": "invalid_campaign_code_rate was 10 of 109 (9.17%)."
+      },
+      {
+        "source_id": "scope_1456",
+        "detail": "Ineligible placement in Parbhani (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_2474",
+        "detail": "ad_72 ran in Parbhani on 2026-05-11 ($98.27 spent, 15,785 impressions, 812 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5184",
+        "detail": "Parbhani qualifying outcome report for ad_72 (32)."
+      },
+      {
+        "source_id": "secondary-report_2485",
+        "detail": "invalid_campaign_code_rate was 11 of 124 (8.87%)."
+      },
+      {
+        "source_id": "scope_1457",
+        "detail": "Ineligible placement in Nashik (Facebook, Android)."
+      },
+      {
+        "source_id": "ab-test_639",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-05-20: Primary ad copy language from English to Marathi. This is the Amul treatment in Nashik. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” The button reads “Learn more”."
+      }
+    ],
+    "rationale": "Fund ad_188 in Nashik ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

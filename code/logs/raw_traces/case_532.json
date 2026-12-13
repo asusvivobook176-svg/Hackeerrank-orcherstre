@@ -1,0 +1,168 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "timestamp": "2026-12-13T08:50:34.681753+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_09",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_09",
+        "scope_id": "scope_1441",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_11",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_11",
+        "scope_id": "scope_1441",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_09",
+          "ad_11"
+        ],
+        "as_of": "2026-12-16"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_532",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_value",
+          "value": 3058.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "numerator": 33,
+          "denominator": 913,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value",
+          "value": 3538.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 624,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_532",
+        "detail": "net_value objective, budget $125, guardrail late_gift_fulfillment_rate <= 6%, cutoff 2026-12-16."
+      },
+      {
+        "source_id": "scope_1441",
+        "detail": "Eligible placement in Twin Cities (Instagram, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_2449",
+        "detail": "ad_09 ran in Twin Cities on 2026-12-01 ($1261.56 spent, 100,093 impressions, 2542 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5134",
+        "detail": "Twin Cities qualifying outcome report for ad_09 (240)."
+      },
+      {
+        "source_id": "secondary-report_2460",
+        "detail": "late_gift_fulfillment_rate was 33 of 913 (3.61%)."
+      },
+      {
+        "source_id": "delivery_2450",
+        "detail": "ad_11 ran in Twin Cities on 2026-12-01 ($1261.56 spent, 65,364 impressions, 1934 clicks)."
+      },
+      {
+        "source_id": "outcome-report_5136",
+        "detail": "Twin Cities qualifying outcome report for ad_11 (192)."
+      },
+      {
+        "source_id": "secondary-report_2461",
+        "detail": "late_gift_fulfillment_rate was 24 of 624 (3.85%)."
+      }
+    ],
+    "rationale": "Fund ad_11 in Twin Cities ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

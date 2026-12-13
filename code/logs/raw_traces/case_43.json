@@ -1,0 +1,162 @@
+{
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "timestamp": "2026-12-13T08:50:33.744536+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_41",
+        "as_of": "2026-03-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_41",
+        "scope_id": "scope_333",
+        "as_of": "2026-03-24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_42",
+        "as_of": "2026-03-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_42",
+        "scope_id": "scope_333",
+        "as_of": "2026-03-24"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_43",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 4,
+          "denominator": 56,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 81,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_43",
+        "detail": "cost_per_outcome objective, budget $160, guardrail eligible_fold8_return_rate <= 10%, cutoff 2026-03-24."
+      },
+      {
+        "source_id": "scope_333",
+        "detail": "Eligible placement in California (Instagram, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_820",
+        "detail": "ad_41 ran in California on 2026-03-13 ($82.98 spent, 4,901 impressions, 146 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1642",
+        "detail": "California qualifying outcome report for ad_41 (pending)."
+      },
+      {
+        "source_id": "secondary-report_889",
+        "detail": "eligible_fold8_return_rate was 4 of 56 (7.14%)."
+      },
+      {
+        "source_id": "delivery_821",
+        "detail": "ad_42 ran in California on 2026-03-13 ($82.98 spent, 8,662 impressions, 252 clicks)."
+      },
+      {
+        "source_id": "ad-limit_71",
+        "detail": "ad_42 in scope_333 capped at $80.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_1641",
+        "detail": "California qualifying outcome report for ad_42 (11)."
+      },
+      {
+        "source_id": "secondary-report_890",
+        "detail": "eligible_fold8_return_rate was 6 of 81 (7.41%)."
+      }
+    ],
+    "rationale": "Fund ad_42 in California ($80). ad_41 in California remains pending at cutoff 2026-03-24. Leave $80 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

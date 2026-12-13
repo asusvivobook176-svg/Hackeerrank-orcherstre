@@ -1,0 +1,294 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "timestamp": "2026-12-13T08:50:34.076128+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_13",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_137",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_146",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_146",
+        "scope_id": "scope_137",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_12",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_12",
+        "scope_id": "scope_138",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_146",
+        "scope_id": "scope_139",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_12",
+          "ad_13",
+          "ad_146"
+        ],
+        "as_of": "2026-06-05"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_219",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "numerator": 88,
+          "denominator": 1008,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 528.08,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 400,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_138"
+        },
+        "spend_usd": 748.0,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "numerator": 88,
+          "denominator": 960,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_139"
+        },
+        "spend_usd": 352.08,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 320,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_219",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01: $880.16 spend, 104 outcomes ($8.46), seven_day_uninstall_rate 8.73% (88/1008); arm_02: $880.16 spend, 192 outcomes ($4.58), seven_day_uninstall_rate 8.89% (64/720)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_219",
+        "detail": "cost_per_outcome objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+      },
+      {
+        "source_id": "scope_137",
+        "detail": "Eligible placement in Seattle (Facebook, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_539",
+        "detail": "ad_13 ran in Seattle on 2025-12-04 ($880.16 spent, 65,041 impressions, 3190 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1134",
+        "detail": "Seattle qualifying outcome report for ad_13 (104)."
+      },
+      {
+        "source_id": "secondary-report_629",
+        "detail": "seven_day_uninstall_rate was 88 of 1008 (8.73%)."
+      },
+      {
+        "source_id": "delivery_540",
+        "detail": "ad_146 ran in Seattle on 2025-12-04 ($528.08 spent, 39,023 impressions, 2222 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1136",
+        "detail": "Seattle qualifying outcome report for ad_146 (48)."
+      },
+      {
+        "source_id": "secondary-report_630",
+        "detail": "seven_day_uninstall_rate was 32 of 400 (8.0%)."
+      },
+      {
+        "source_id": "scope_138",
+        "detail": "Ineligible placement in Boston (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_542",
+        "detail": "ad_12 ran in Boston on 2025-12-04 ($748 spent, 59,268 impressions, 2934 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1140",
+        "detail": "Boston qualifying outcome report for ad_12 (232)."
+      },
+      {
+        "source_id": "secondary-report_632",
+        "detail": "seven_day_uninstall_rate was 88 of 960 (9.17%)."
+      },
+      {
+        "source_id": "scope_139",
+        "detail": "Ineligible placement in Seattle (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_541",
+        "detail": "ad_146 ran in Seattle on 2025-12-04 ($352.08 spent, 26,018 impressions, 1935 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1138",
+        "detail": "Seattle qualifying outcome report for ad_146 (144)."
+      },
+      {
+        "source_id": "secondary-report_631",
+        "detail": "seven_day_uninstall_rate was 32 of 320 (10.0%)."
+      },
+      {
+        "source_id": "ab-test_219",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-06-05: The incumbent retains the original first sentence."
+      }
+    ],
+    "rationale": "Fund ad_13 in Seattle ($130).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

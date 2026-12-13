@@ -1,0 +1,245 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "timestamp": "2026-12-13T08:50:33.910753+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_148",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_148",
+        "scope_id": "scope_142",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_21",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_21",
+        "scope_id": "scope_142",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_23",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_23",
+        "scope_id": "scope_143",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_148",
+          "ad_21",
+          "ad_23"
+        ],
+        "as_of": "2026-12-12"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_134",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 642,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 660,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_143"
+        },
+        "spend_usd": 430.2,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 498,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-25."
+        ],
+        "finding": "arm_01: $506.16 spend, 66 outcomes ($7.67), rejected_eligible_area_claim_rate 7.27% (48/660); arm_02: $506.16 spend, 150 outcomes ($3.37), rejected_eligible_area_claim_rate 6.54% (42/642)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_134",
+        "detail": "cost_per_outcome objective, budget $135, guardrail rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+      },
+      {
+        "source_id": "scope_142",
+        "detail": "Eligible placement in Greater London (Facebook, iOS). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "ad_148 ran in Greater London on 2026-11-25 ($506.16 spent, 41,060 impressions, 1739 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1150",
+        "detail": "Greater London qualifying outcome report for ad_148 (150)."
+      },
+      {
+        "source_id": "secondary-report_637",
+        "detail": "rejected_eligible_area_claim_rate was 42 of 642 (6.54%)."
+      },
+      {
+        "source_id": "delivery_546",
+        "detail": "ad_21 ran in Greater London on 2026-11-25 ($506.16 spent, 41,060 impressions, 1626 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1148",
+        "detail": "Greater London qualifying outcome report for ad_21 (66)."
+      },
+      {
+        "source_id": "secondary-report_636",
+        "detail": "rejected_eligible_area_claim_rate was 48 of 660 (7.27%)."
+      },
+      {
+        "source_id": "scope_143",
+        "detail": "Ineligible placement in West Midlands (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_548",
+        "detail": "ad_23 ran in West Midlands on 2026-11-25 ($430.2 spent, 46,524 impressions, 2315 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1152",
+        "detail": "West Midlands qualifying outcome report for ad_23 (180)."
+      },
+      {
+        "source_id": "secondary-report_638",
+        "detail": "rejected_eligible_area_claim_rate was 36 of 498 (7.23%)."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-12-04: This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+      }
+    ],
+    "rationale": "Fund ad_148 in Greater London ($135).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

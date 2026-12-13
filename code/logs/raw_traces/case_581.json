@@ -1,0 +1,225 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "timestamp": "2026-12-13T08:50:34.780552+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_67",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_67",
+        "scope_id": "scope_1344",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_68",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_68",
+        "scope_id": "scope_1344",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_70",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_70",
+        "scope_id": "scope_1345",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_67",
+          "ad_68",
+          "ad_70"
+        ],
+        "as_of": "2026-12-18"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_581",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 480,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 400,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1345"
+        },
+        "spend_usd": 724.16,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.79,
+          "unit": "percent",
+          "numerator": 56,
+          "denominator": 968,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_581",
+        "detail": "cost_per_outcome objective, budget $145, guardrail stock_related_cancellation_rate <= 8%, cutoff 2026-12-18."
+      },
+      {
+        "source_id": "scope_1344",
+        "detail": "Eligible placement in Greater London (Facebook, iOS). Spend cap $145."
+      },
+      {
+        "source_id": "delivery_2325",
+        "detail": "ad_67 ran in Greater London on 2026-12-02 ($609.76 spent, 49,563 impressions, 1556 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4883",
+        "detail": "Greater London qualifying outcome report for ad_67 (136)."
+      },
+      {
+        "source_id": "secondary-report_2341",
+        "detail": "stock_related_cancellation_rate was 24 of 480 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2326",
+        "detail": "ad_68 ran in Greater London on 2026-12-02 ($609.76 spent, 61,406 impressions, 1305 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4885",
+        "detail": "Greater London qualifying outcome report for ad_68 (136)."
+      },
+      {
+        "source_id": "secondary-report_2342",
+        "detail": "stock_related_cancellation_rate was 24 of 400 (6.0%)."
+      },
+      {
+        "source_id": "scope_1345",
+        "detail": "Ineligible placement in West Midlands (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2327",
+        "detail": "ad_70 ran in West Midlands on 2026-11-18 ($724.16 spent, 66,229 impressions, 3714 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4887",
+        "detail": "West Midlands qualifying outcome report for ad_70 (184)."
+      },
+      {
+        "source_id": "secondary-report_2343",
+        "detail": "stock_related_cancellation_rate was 56 of 968 (5.79%)."
+      }
+    ],
+    "rationale": "Fund ad_67 in Greater London ($145).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

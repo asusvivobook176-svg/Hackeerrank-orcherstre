@@ -1,0 +1,225 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "timestamp": "2026-12-13T08:50:33.777772+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_63",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_63",
+        "scope_id": "scope_1087",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_64",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_64",
+        "scope_id": "scope_1087",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_164",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_164",
+        "scope_id": "scope_1088",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_164",
+          "ad_63",
+          "ad_64"
+        ],
+        "as_of": "2026-09-17"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_61",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.67,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 360,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.27,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 264,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1088"
+        },
+        "spend_usd": 773.58,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.24,
+          "unit": "percent",
+          "numerator": 18,
+          "denominator": 804,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_61",
+        "detail": "cost_per_outcome objective, budget $140, guardrail install_eligibility_rejection_rate <= 5%, cutoff 2026-09-17."
+      },
+      {
+        "source_id": "scope_1087",
+        "detail": "Eligible placement in designated area A (Facebook, iOS). Spend cap $140."
+      },
+      {
+        "source_id": "delivery_1968",
+        "detail": "ad_63 ran in designated area A on 2026-08-01 ($635.16 spent, 42,890 impressions, 1299 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4136",
+        "detail": "designated area A qualifying outcome report for ad_63 (78)."
+      },
+      {
+        "source_id": "secondary-report_2035",
+        "detail": "install_eligibility_rejection_rate was 6 of 360 (1.67%)."
+      },
+      {
+        "source_id": "delivery_1969",
+        "detail": "ad_64 ran in designated area A on 2026-08-01 ($635.16 spent, 37,632 impressions, 1017 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4138",
+        "detail": "designated area A qualifying outcome report for ad_64 (78)."
+      },
+      {
+        "source_id": "secondary-report_2036",
+        "detail": "install_eligibility_rejection_rate was 6 of 264 (2.27%)."
+      },
+      {
+        "source_id": "scope_1088",
+        "detail": "Ineligible placement in designated area B (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1970",
+        "detail": "ad_164 ran in designated area B on 2026-07-18 ($773.58 spent, 52,042 impressions, 2361 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4140",
+        "detail": "designated area B qualifying outcome report for ad_164 (114)."
+      },
+      {
+        "source_id": "secondary-report_2037",
+        "detail": "install_eligibility_rejection_rate was 18 of 804 (2.24%)."
+      }
+    ],
+    "rationale": "Fund ad_63 in designated area A ($140).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

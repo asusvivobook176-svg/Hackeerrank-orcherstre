@@ -1,0 +1,248 @@
+{
+  "case_id": "case_314",
+  "campaign_id": "campaign_30",
+  "timestamp": "2026-12-13T08:50:34.260575+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_139",
+        "as_of": "2026-11-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_139",
+        "scope_id": "scope_1234",
+        "as_of": "2026-11-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_139",
+        "scope_id": "scope_1235",
+        "as_of": "2026-11-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_140",
+        "as_of": "2026-11-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_140",
+        "scope_id": "scope_1235",
+        "as_of": "2026-11-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_140",
+        "scope_id": "scope_1236",
+        "as_of": "2026-11-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_314",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1234"
+        },
+        "spend_usd": 273.92,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "spend_usd": 290.04,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 152,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "spend_usd": 290.04,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "numerator": 21,
+          "denominator": 224,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1236"
+        },
+        "spend_usd": 341.64,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "numerator": 40,
+          "denominator": 436,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_314",
+        "detail": "cost_per_outcome objective, budget $130, guardrail workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+      },
+      {
+        "source_id": "scope_1234",
+        "detail": "Ineligible placement in Northeast (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_2176",
+        "detail": "ad_139 ran in Northeast on 2026-10-14 ($273.92 spent, 22,828 impressions, 752 clicks)."
+      },
+      {
+        "source_id": "scope_1235",
+        "detail": "Eligible placement in Northeast (Facebook, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_2173",
+        "detail": "ad_139 ran in Northeast on 2026-11-04 ($290.04 spent, 19,036 impressions, 536 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4564",
+        "detail": "Northeast qualifying outcome report for ad_139 (64)."
+      },
+      {
+        "source_id": "secondary-report_2212",
+        "detail": "workflow_verification_failure_rate was 16 of 152 (10.53%)."
+      },
+      {
+        "source_id": "delivery_2174",
+        "detail": "ad_140 ran in Northeast on 2026-11-04 ($290.04 spent, 21,943 impressions, 714 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4566",
+        "detail": "Northeast qualifying outcome report for ad_140 (48)."
+      },
+      {
+        "source_id": "secondary-report_2213",
+        "detail": "workflow_verification_failure_rate was 21 of 224 (9.38%)."
+      },
+      {
+        "source_id": "scope_1236",
+        "detail": "Ineligible placement in West Coast (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2175",
+        "detail": "ad_140 ran in West Coast on 2026-10-07 ($341.64 spent, 29,912 impressions, 1760 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4568",
+        "detail": "West Coast qualifying outcome report for ad_140 (104)."
+      },
+      {
+        "source_id": "secondary-report_2214",
+        "detail": "workflow_verification_failure_rate was 40 of 436 (9.17%)."
+      }
+    ],
+    "rationale": "Fund ad_139 in Northeast ($130).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

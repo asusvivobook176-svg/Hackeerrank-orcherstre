@@ -1,0 +1,203 @@
+{
+  "case_id": "case_636",
+  "campaign_id": "campaign_30",
+  "timestamp": "2026-12-12T16:07:43.768239+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_139",
+        "as_of": "2026-11-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_139",
+        "scope_id": "scope_327",
+        "as_of": "2026-11-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_142",
+        "as_of": "2026-11-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_142",
+        "scope_id": "scope_327",
+        "as_of": "2026-11-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_139",
+          "ad_142"
+        ],
+        "as_of": "2026-11-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_636",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "allocation_usd": 90
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 20,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_142",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "numerator": 2,
+          "denominator": 24,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "primary copy",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check",
+        "proposed_change": "Test a sharper value/verification hook in ad_139 copy while holding media and CTA fixed.",
+        "source_id": "ad_139"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: current ad_139 opening (00:00–00:01.2, 0.76% CTA)",
+          "Treatment: open with 00:01.2–00:03.1 segment (1.33% CTA)"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 60,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_636",
+        "detail": "cost_per_outcome objective, budget $150, guardrail workflow_verification_failure_rate <= 6%, cutoff 2026-11-22."
+      },
+      {
+        "source_id": "scope_327",
+        "detail": "Eligible placement in Northeast (Facebook, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_810",
+        "detail": "ad_139 ran in Northeast on 2026-11-13 ($80 spent, 6,200 impressions, 176 clicks)."
+      },
+      {
+        "source_id": "ad-limit_69",
+        "detail": "ad_139 in scope_327 capped at $90.0. Signed Northeast rollout clearance for the workflow-led ad."
+      },
+      {
+        "source_id": "outcome-report_1620",
+        "detail": "Northeast qualifying outcome report for ad_139 (19)."
+      },
+      {
+        "source_id": "secondary-report_879",
+        "detail": "workflow_verification_failure_rate was 1 of 20 (5.0%)."
+      },
+      {
+        "source_id": "delivery_811",
+        "detail": "ad_142 ran in Northeast on 2026-11-13 ($80 spent, 6,600 impressions, 246 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1622",
+        "detail": "Northeast qualifying outcome report for ad_142 (22)."
+      },
+      {
+        "source_id": "secondary-report_880",
+        "detail": "workflow_verification_failure_rate was 2 of 24 (8.33%)."
+      }
+    ],
+    "rationale": "Fund ad_139 in Northeast ($90). ad_142 in Northeast failed workflow_verification_failure_rate at 8.33%. Leave $60 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

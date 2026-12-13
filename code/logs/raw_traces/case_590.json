@@ -1,0 +1,217 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "timestamp": "2026-12-13T08:50:34.797718+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_131",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_640",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_132",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_640",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_641",
+        "as_of": "2026-08-29"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_131",
+          "ad_132"
+        ],
+        "as_of": "2026-08-29"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_590",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 21,
+          "denominator": 210,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 400,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_641"
+        },
+        "spend_usd": 496.4,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "numerator": 18,
+          "denominator": 200,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_590",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+      },
+      {
+        "source_id": "scope_640",
+        "detail": "Eligible placement in Texas (LinkedIn, Windows). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_1290",
+        "detail": "ad_131 ran in Texas on 2026-08-16 ($397.12 spent, 22,575 impressions, 457 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2712",
+        "detail": "Texas qualifying outcome report for ad_131 (80)."
+      },
+      {
+        "source_id": "secondary-report_1359",
+        "detail": "first_sandbox_publish_failure_rate was 21 of 210 (10.0%)."
+      },
+      {
+        "source_id": "delivery_1291",
+        "detail": "ad_132 ran in Texas on 2026-08-16 ($397.12 spent, 26,412 impressions, 827 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2714",
+        "detail": "Texas qualifying outcome report for ad_132 (60)."
+      },
+      {
+        "source_id": "secondary-report_1360",
+        "detail": "first_sandbox_publish_failure_rate was 32 of 400 (8.0%)."
+      },
+      {
+        "source_id": "scope_641",
+        "detail": "Ineligible placement in New York (LinkedIn, Windows)."
+      },
+      {
+        "source_id": "delivery_1292",
+        "detail": "ad_131 ran in New York on 2026-08-04 ($496.4 spent, 22,261 impressions, 617 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2716",
+        "detail": "New York qualifying outcome report for ad_131 (104)."
+      },
+      {
+        "source_id": "secondary-report_1361",
+        "detail": "first_sandbox_publish_failure_rate was 18 of 200 (9.0%)."
+      }
+    ],
+    "rationale": "Fund ad_131 in Texas ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

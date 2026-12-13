@@ -1,0 +1,232 @@
+{
+  "case_id": "case_586",
+  "campaign_id": "campaign_17",
+  "timestamp": "2026-12-13T08:50:34.791597+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_75",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_638",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_76",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_76",
+        "scope_id": "scope_638",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_639",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_75",
+          "ad_76"
+        ],
+        "as_of": "2026-04-24"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_586",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "allocation_usd": 139
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "allocation_usd": 16
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "numerator": 65,
+          "denominator": 415,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 120,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 392,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_639"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 186,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "numerator": 84,
+          "denominator": 546,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_586",
+        "detail": "max_confirmed_outcomes objective, budget $155, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+      },
+      {
+        "source_id": "scope_638",
+        "detail": "Eligible placement in Greater London (Instagram, iOS)."
+      },
+      {
+        "source_id": "delivery_1287",
+        "detail": "ad_75 ran in Greater London on 2025-10-01 ($454.8 spent, 41,694 impressions, 1922 clicks)."
+      },
+      {
+        "source_id": "ad-limit_728",
+        "detail": "ad_75 in scope_638 capped at $139.0. Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2705",
+        "detail": "Greater London qualifying outcome report for ad_75 (156)."
+      },
+      {
+        "source_id": "secondary-report_1356",
+        "detail": "dealer_no_show_rate was 65 of 415 (15.66%)."
+      },
+      {
+        "source_id": "delivery_1288",
+        "detail": "ad_76 ran in Greater London on 2025-10-01 ($454.8 spent, 55,548 impressions, 1541 clicks)."
+      },
+      {
+        "source_id": "ad-limit_730",
+        "detail": "ad_76 in scope_638 capped at $73.0. Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2707",
+        "detail": "Greater London qualifying outcome report for ad_76 (120)."
+      },
+      {
+        "source_id": "secondary-report_1357",
+        "detail": "dealer_no_show_rate was 60 of 392 (15.31%)."
+      },
+      {
+        "source_id": "scope_639",
+        "detail": "Ineligible placement in Lyon (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_1289",
+        "detail": "ad_75 ran in Lyon on 2025-10-01 ($454.8 spent, 51,195 impressions, 2471 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2710",
+        "detail": "Lyon qualifying outcome report for ad_75 (186)."
+      },
+      {
+        "source_id": "secondary-report_1358",
+        "detail": "dealer_no_show_rate was 84 of 546 (15.38%)."
+      }
+    ],
+    "rationale": "Fund ad_75 in Greater London ($139), ad_76 in Greater London ($16).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

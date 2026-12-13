@@ -1,0 +1,1021 @@
+{
+  "case_id": "case_20",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-12T16:07:43.702870+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_09",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_86",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_09",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_87",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_87",
+        "scope_id": "scope_09",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_89",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_89",
+        "scope_id": "scope_09",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_90",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_90",
+        "scope_id": "scope_09",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_18",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_18",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_87",
+        "scope_id": "scope_18",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_89",
+        "scope_id": "scope_18",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_90",
+        "scope_id": "scope_18",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_34",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_34",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_87",
+        "scope_id": "scope_34",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_89",
+        "scope_id": "scope_34",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_90",
+        "scope_id": "scope_34",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_78",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_78",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_87",
+        "scope_id": "scope_78",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_89",
+        "scope_id": "scope_78",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_90",
+        "scope_id": "scope_78",
+        "as_of": "2026-11-27"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_89",
+          "ad_90"
+        ],
+        "as_of": "2026-11-27"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_20",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "allocation_usd": 94
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "allocation_usd": 74
+      }
+    ],
+    "unallocated_budget_usd": 23,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 10,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 13,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_90",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 19.23,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_18"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_18"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_18"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "numerator": 8,
+          "denominator": 40,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope": {
+          "scope_id": "scope_18"
+        },
+        "spend_usd": 65.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_90",
+        "scope": {
+          "scope_id": "scope_18"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 10,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 15,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_90",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 17.86,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_78"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_78"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 27,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_78"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 24,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope": {
+          "scope_id": "scope_78"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "numerator": 7,
+          "denominator": 38,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_90",
+        "scope": {
+          "scope_id": "scope_78"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 3.23,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 31,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_20",
+        "detail": "cost_per_outcome objective, budget $191, guardrail first_delivery_failure_rate <= 11%, cutoff 2026-11-27."
+      },
+      {
+        "source_id": "scope_09",
+        "detail": "Eligible placement in Pune (Facebook, Android). Spend cap $74."
+      },
+      {
+        "source_id": "delivery_329",
+        "detail": "ad_85 ran in Pune on 2026-11-16 ($72 spent, 8,534 impressions, 98 clicks)."
+      },
+      {
+        "source_id": "outcome-report_658",
+        "detail": "Pune qualifying outcome report for ad_85 (16)."
+      },
+      {
+        "source_id": "secondary-report_367",
+        "detail": "first_delivery_failure_rate is pending (2026-11-28)."
+      },
+      {
+        "source_id": "delivery_331",
+        "detail": "ad_86 ran in Pune on 2026-11-15 ($70 spent, 5,311 impressions, 62 clicks)."
+      },
+      {
+        "source_id": "outcome-report_662",
+        "detail": "Pune qualifying outcome report for ad_86 (9)."
+      },
+      {
+        "source_id": "secondary-report_370",
+        "detail": "first_delivery_failure_rate was 1 of 10 (10.0%)."
+      },
+      {
+        "source_id": "delivery_328",
+        "detail": "ad_87 ran in Pune on 2026-11-15 ($64 spent, 3,468 impressions, 72 clicks)."
+      },
+      {
+        "source_id": "outcome-report_656",
+        "detail": "Pune qualifying outcome report for ad_87 (18)."
+      },
+      {
+        "source_id": "secondary-report_366",
+        "detail": "first_delivery_failure_rate was 1 of 19 (5.26%)."
+      },
+      {
+        "source_id": "delivery_330",
+        "detail": "ad_89 ran in Pune on 2026-11-15 ($56 spent, 4,745 impressions, 57 clicks)."
+      },
+      {
+        "source_id": "outcome-report_660",
+        "detail": "Pune qualifying outcome report for ad_89 (12)."
+      },
+      {
+        "source_id": "secondary-report_369",
+        "detail": "first_delivery_failure_rate was 1 of 13 (7.69%)."
+      },
+      {
+        "source_id": "delivery_327",
+        "detail": "ad_90 ran in Pune on 2026-11-14 ($62 spent, 7,257 impressions, 72 clicks)."
+      },
+      {
+        "source_id": "outcome-report_654",
+        "detail": "Pune qualifying outcome report for ad_90 (21)."
+      },
+      {
+        "source_id": "secondary-report_365",
+        "detail": "first_delivery_failure_rate was 5 of 26 (19.23%)."
+      },
+      {
+        "source_id": "scope_18",
+        "detail": "Ineligible placement in Hyderabad (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_324",
+        "detail": "ad_85 ran in Hyderabad on 2026-11-15 ($76 spent, 3,169 impressions, 186 clicks)."
+      },
+      {
+        "source_id": "outcome-report_648",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (25)."
+      },
+      {
+        "source_id": "secondary-report_362",
+        "detail": "first_delivery_failure_rate was 1 of 26 (3.85%)."
+      },
+      {
+        "source_id": "delivery_323",
+        "detail": "ad_86 ran in Hyderabad on 2026-11-14 ($73 spent, 7,164 impressions, 129 clicks)."
+      },
+      {
+        "source_id": "outcome-report_646",
+        "detail": "Hyderabad qualifying outcome report for ad_86 (28)."
+      },
+      {
+        "source_id": "secondary-report_361",
+        "detail": "first_delivery_failure_rate was 1 of 29 (3.45%)."
+      },
+      {
+        "source_id": "delivery_322",
+        "detail": "ad_87 ran in Hyderabad on 2026-11-14 ($81 spent, 3,690 impressions, 99 clicks)."
+      },
+      {
+        "source_id": "outcome-report_644",
+        "detail": "Hyderabad qualifying outcome report for ad_87 (32)."
+      },
+      {
+        "source_id": "secondary-report_360",
+        "detail": "first_delivery_failure_rate was 8 of 40 (20.0%)."
+      },
+      {
+        "source_id": "delivery_325",
+        "detail": "ad_89 ran in Hyderabad on 2026-11-15 ($65 spent, 5,935 impressions, 160 clicks)."
+      },
+      {
+        "source_id": "outcome-report_650",
+        "detail": "Hyderabad qualifying outcome report for ad_89 (24)."
+      },
+      {
+        "source_id": "secondary-report_363",
+        "detail": "first_delivery_failure_rate was 1 of 25 (4.0%)."
+      },
+      {
+        "source_id": "delivery_326",
+        "detail": "ad_90 ran in Hyderabad on 2026-11-16 ($70 spent, 4,014 impressions, 171 clicks)."
+      },
+      {
+        "source_id": "outcome-report_652",
+        "detail": "Hyderabad qualifying outcome report for ad_90 (20)."
+      },
+      {
+        "source_id": "secondary-report_364",
+        "detail": "first_delivery_failure_rate was 1 of 21 (4.76%)."
+      },
+      {
+        "source_id": "scope_34",
+        "detail": "Eligible placement in Hyderabad (Facebook, iOS). Spend cap $94."
+      },
+      {
+        "source_id": "delivery_319",
+        "detail": "ad_85 ran in Hyderabad on 2026-11-15 ($61 spent, 4,411 impressions, 95 clicks)."
+      },
+      {
+        "source_id": "outcome-report_638",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (17)."
+      },
+      {
+        "source_id": "secondary-report_356",
+        "detail": "first_delivery_failure_rate is pending (2026-11-28)."
+      },
+      {
+        "source_id": "delivery_321",
+        "detail": "ad_86 ran in Hyderabad on 2026-11-16 ($52 spent, 5,233 impressions, 124 clicks)."
+      },
+      {
+        "source_id": "outcome-report_642",
+        "detail": "Hyderabad qualifying outcome report for ad_86 (9)."
+      },
+      {
+        "source_id": "secondary-report_359",
+        "detail": "first_delivery_failure_rate was 1 of 10 (10.0%)."
+      },
+      {
+        "source_id": "delivery_318",
+        "detail": "ad_87 ran in Hyderabad on 2026-11-15 ($56 spent, 9,195 impressions, 97 clicks)."
+      },
+      {
+        "source_id": "outcome-report_636",
+        "detail": "Hyderabad qualifying outcome report for ad_87 (20)."
+      },
+      {
+        "source_id": "secondary-report_355",
+        "detail": "first_delivery_failure_rate was 1 of 21 (4.76%)."
+      },
+      {
+        "source_id": "delivery_320",
+        "detail": "ad_89 ran in Hyderabad on 2026-11-15 ($68 spent, 8,898 impressions, 126 clicks)."
+      },
+      {
+        "source_id": "outcome-report_640",
+        "detail": "Hyderabad qualifying outcome report for ad_89 (14)."
+      },
+      {
+        "source_id": "secondary-report_358",
+        "detail": "first_delivery_failure_rate was 1 of 15 (6.67%)."
+      },
+      {
+        "source_id": "delivery_317",
+        "detail": "ad_90 ran in Hyderabad on 2026-11-15 ($62 spent, 5,224 impressions, 58 clicks)."
+      },
+      {
+        "source_id": "outcome-report_634",
+        "detail": "Hyderabad qualifying outcome report for ad_90 (23)."
+      },
+      {
+        "source_id": "secondary-report_354",
+        "detail": "first_delivery_failure_rate was 5 of 28 (17.86%)."
+      },
+      {
+        "source_id": "scope_78",
+        "detail": "Ineligible placement in Pune (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_336",
+        "detail": "ad_85 ran in Pune on 2026-11-16 ($70 spent, 3,035 impressions, 138 clicks)."
+      },
+      {
+        "source_id": "outcome-report_672",
+        "detail": "Pune qualifying outcome report for ad_85 (20)."
+      },
+      {
+        "source_id": "secondary-report_375",
+        "detail": "first_delivery_failure_rate was 1 of 21 (4.76%)."
+      },
+      {
+        "source_id": "delivery_334",
+        "detail": "ad_86 ran in Pune on 2026-11-14 ($73 spent, 5,334 impressions, 119 clicks)."
+      },
+      {
+        "source_id": "outcome-report_668",
+        "detail": "Pune qualifying outcome report for ad_86 (26)."
+      },
+      {
+        "source_id": "secondary-report_373",
+        "detail": "first_delivery_failure_rate was 1 of 27 (3.7%)."
+      },
+      {
+        "source_id": "delivery_335",
+        "detail": "ad_87 ran in Pune on 2026-11-15 ($80 spent, 3,667 impressions, 143 clicks)."
+      },
+      {
+        "source_id": "outcome-report_670",
+        "detail": "Pune qualifying outcome report for ad_87 (23)."
+      },
+      {
+        "source_id": "secondary-report_374",
+        "detail": "first_delivery_failure_rate was 1 of 24 (4.17%)."
+      },
+      {
+        "source_id": "delivery_332",
+        "detail": "ad_89 ran in Pune on 2026-11-14 ($71 spent, 3,637 impressions, 170 clicks)."
+      },
+      {
+        "source_id": "outcome-report_664",
+        "detail": "Pune qualifying outcome report for ad_89 (31)."
+      },
+      {
+        "source_id": "secondary-report_371",
+        "detail": "first_delivery_failure_rate was 7 of 38 (18.42%)."
+      },
+      {
+        "source_id": "delivery_333",
+        "detail": "ad_90 ran in Pune on 2026-11-16 ($77 spent, 4,052 impressions, 172 clicks)."
+      },
+      {
+        "source_id": "outcome-report_666",
+        "detail": "Pune qualifying outcome report for ad_90 (30)."
+      },
+      {
+        "source_id": "secondary-report_372",
+        "detail": "first_delivery_failure_rate was 1 of 31 (3.23%)."
+      }
+    ],
+    "rationale": "Fund ad_87 in Hyderabad ($94), ad_87 in Pune ($74). ad_90 in Pune failed first_delivery_failure_rate at 19.23%. ad_85 in Pune remains pending at cutoff 2026-11-27. Leave $23 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

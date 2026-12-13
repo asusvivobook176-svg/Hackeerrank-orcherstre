@@ -1,0 +1,217 @@
+{
+  "case_id": "case_346",
+  "campaign_id": "campaign_20",
+  "timestamp": "2026-12-13T08:50:34.324136+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_92",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_92",
+        "scope_id": "scope_504",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_93",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_93",
+        "scope_id": "scope_504",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_92",
+        "scope_id": "scope_505",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_92",
+          "ad_93"
+        ],
+        "as_of": "2026-09-25"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_346",
+    "allocations_json": [],
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 207,
+        "primary": {
+          "name": "net_value",
+          "value": -1520.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 26,
+          "denominator": 364,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "net_value",
+          "value": -1358.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "numerator": 14,
+          "denominator": 200,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_505"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "net_value",
+          "value": -1655.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "numerator": 50,
+          "denominator": 655,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_346",
+        "detail": "net_value objective, budget $125, guardrail eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+      },
+      {
+        "source_id": "scope_504",
+        "detail": "Eligible placement in California (Google Ads, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_1081",
+        "detail": "ad_92 ran in California on 2026-09-10 ($899.19 spent, 75,353 impressions, 1753 clicks)."
+      },
+      {
+        "source_id": "ad-limit_752",
+        "detail": "ad_92 in scope_504 capped at $125.0. Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2244",
+        "detail": "California qualifying outcome report for ad_92 (207)."
+      },
+      {
+        "source_id": "secondary-report_1150",
+        "detail": "eligible_air_monarch_iv_return_rate was 26 of 364 (7.14%)."
+      },
+      {
+        "source_id": "delivery_1082",
+        "detail": "ad_93 ran in California on 2026-09-10 ($899.19 spent, 55,528 impressions, 1233 clicks)."
+      },
+      {
+        "source_id": "ad-limit_754",
+        "detail": "ad_93 in scope_504 capped at $125.0. Signed account finance terms for this full $125 booking. Contribution is $27.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2246",
+        "detail": "California qualifying outcome report for ad_93 (153)."
+      },
+      {
+        "source_id": "secondary-report_1151",
+        "detail": "eligible_air_monarch_iv_return_rate was 14 of 200 (7.0%)."
+      },
+      {
+        "source_id": "scope_505",
+        "detail": "Ineligible placement in São Paulo (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_1083",
+        "detail": "ad_92 ran in São Paulo on 2026-09-10 ($899.19 spent, 117,960 impressions, 3499 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2249",
+        "detail": "São Paulo qualifying outcome report for ad_92 (252)."
+      },
+      {
+        "source_id": "secondary-report_1152",
+        "detail": "eligible_air_monarch_iv_return_rate was 50 of 655 (7.63%)."
+      }
+    ],
+    "rationale": "No eligible placement met both confirmed net_value and eligible_air_monarch_iv_return_rate <= 10% by 2026-09-25; leave $125 unallocated.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

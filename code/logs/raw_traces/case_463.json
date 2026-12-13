@@ -1,0 +1,232 @@
+{
+  "case_id": "case_463",
+  "campaign_id": "campaign_20",
+  "timestamp": "2026-12-13T08:50:34.557968+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_92",
+        "as_of": "2026-09-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_92",
+        "scope_id": "scope_940",
+        "as_of": "2026-09-24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_93",
+        "as_of": "2026-09-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_93",
+        "scope_id": "scope_940",
+        "as_of": "2026-09-24"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_93",
+        "scope_id": "scope_941",
+        "as_of": "2026-09-24"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_92",
+          "ad_93"
+        ],
+        "as_of": "2026-09-24"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_463",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_940"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_941"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_940"
+        },
+        "spend_usd": 662.3,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 240,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_940"
+        },
+        "spend_usd": 662.3,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "numerator": 33,
+          "denominator": 440,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_941"
+        },
+        "spend_usd": 703.7,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 189,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_463",
+        "detail": "cost_per_outcome objective, budget $125, guardrail eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24."
+      },
+      {
+        "source_id": "scope_940",
+        "detail": "Eligible placement in California (Facebook, iOS). Spend cap $62."
+      },
+      {
+        "source_id": "delivery_1753",
+        "detail": "ad_92 ran in California on 2025-12-16 ($662.3 spent, 54,212 impressions, 1177 clicks)."
+      },
+      {
+        "source_id": "ad-limit_358",
+        "detail": "ad_92 in scope_940 capped at $62.0. Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3684",
+        "detail": "California qualifying outcome report for ad_92 (200)."
+      },
+      {
+        "source_id": "secondary-report_1822",
+        "detail": "eligible_air_monarch_iv_return_rate was 16 of 240 (6.67%)."
+      },
+      {
+        "source_id": "delivery_1754",
+        "detail": "ad_93 ran in California on 2025-12-16 ($662.3 spent, 59,823 impressions, 2027 clicks)."
+      },
+      {
+        "source_id": "ad-limit_359",
+        "detail": "ad_93 in scope_940 capped at $62.0. Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3686",
+        "detail": "California qualifying outcome report for ad_93 (140)."
+      },
+      {
+        "source_id": "secondary-report_1823",
+        "detail": "eligible_air_monarch_iv_return_rate was 33 of 440 (7.5%)."
+      },
+      {
+        "source_id": "scope_941",
+        "detail": "Eligible placement in New York (Facebook, Android). Spend cap $35."
+      },
+      {
+        "source_id": "delivery_1755",
+        "detail": "ad_93 ran in New York on 2025-12-16 ($703.7 spent, 55,711 impressions, 1030 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3688",
+        "detail": "New York qualifying outcome report for ad_93 (110)."
+      },
+      {
+        "source_id": "secondary-report_1824",
+        "detail": "eligible_air_monarch_iv_return_rate was 9 of 189 (4.76%)."
+      }
+    ],
+    "rationale": "Fund ad_92 in California ($62), ad_93 in New York ($35). Leave $28 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

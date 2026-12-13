@@ -1,0 +1,170 @@
+{
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "timestamp": "2026-12-13T08:50:34.763817+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_33",
+        "as_of": "2026-05-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_33",
+        "scope_id": "scope_1027",
+        "as_of": "2026-05-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_34",
+        "as_of": "2026-05-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_34",
+        "scope_id": "scope_1028",
+        "as_of": "2026-05-14"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_574",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 280,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1028"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 40,
+          "denominator": 560,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_574",
+        "detail": "cost_per_outcome objective, budget $150, guardrail eligible_case_return_rate <= 10%, cutoff 2026-05-14."
+      },
+      {
+        "source_id": "scope_1027",
+        "detail": "Eligible placement in Mumbai (Facebook, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_1875",
+        "detail": "ad_33 ran in Mumbai on 2026-02-22 ($618.48 spent, 111,717 impressions, 2000 clicks)."
+      },
+      {
+        "source_id": "ad-limit_447",
+        "detail": "ad_33 in scope_1027 capped at $150.0. Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3942",
+        "detail": "Mumbai qualifying outcome report for ad_33 (136)."
+      },
+      {
+        "source_id": "secondary-report_1944",
+        "detail": "eligible_case_return_rate was 16 of 280 (5.71%)."
+      },
+      {
+        "source_id": "scope_1028",
+        "detail": "Eligible placement in Delhi NCR (Facebook, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_1876",
+        "detail": "ad_34 ran in Delhi NCR on 2026-02-22 ($618.48 spent, 140,777 impressions, 2867 clicks)."
+      },
+      {
+        "source_id": "ad-limit_449",
+        "detail": "ad_34 in scope_1028 capped at $75.0. Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3944",
+        "detail": "Delhi NCR qualifying outcome report for ad_34 (88)."
+      },
+      {
+        "source_id": "secondary-report_1945",
+        "detail": "eligible_case_return_rate was 40 of 560 (7.14%)."
+      }
+    ],
+    "rationale": "Fund ad_33 in Mumbai ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

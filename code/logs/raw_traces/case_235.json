@@ -1,0 +1,221 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "timestamp": "2026-12-13T08:50:34.105705+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_54",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_54",
+        "scope_id": "scope_442",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_55",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_55",
+        "scope_id": "scope_442",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_54",
+        "scope_id": "scope_443",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_54",
+          "ad_55"
+        ],
+        "as_of": "2026-01-13"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_235",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 415.25,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 170,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 493.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "numerator": 52,
+          "denominator": 288,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_443"
+        },
+        "spend_usd": 207.6,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 159,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_235",
+        "detail": "cost_per_outcome objective, budget $130, guardrail qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+      },
+      {
+        "source_id": "scope_442",
+        "detail": "Eligible placement in Northeast (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_986",
+        "detail": "ad_54 ran in Northeast on 2025-12-30 ($415.25 spent, 31,153 impressions, 681 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2026",
+        "detail": "Northeast qualifying outcome report for ad_54 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1055",
+        "detail": "qualified_demo_no_show_rate was 30 of 170 (17.65%)."
+      },
+      {
+        "source_id": "delivery_987",
+        "detail": "ad_55 ran in Northeast on 2025-12-30 ($493.1 spent, 35,158 impressions, 1086 clicks)."
+      },
+      {
+        "source_id": "ad-limit_94",
+        "detail": "ad_55 in scope_442 capped at $65.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2025",
+        "detail": "Northeast qualifying outcome report for ad_55 (50)."
+      },
+      {
+        "source_id": "secondary-report_1056",
+        "detail": "qualified_demo_no_show_rate was 52 of 288 (18.06%)."
+      },
+      {
+        "source_id": "scope_443",
+        "detail": "Ineligible placement in West Coast (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_988",
+        "detail": "ad_54 ran in West Coast on 2025-12-21 ($207.6 spent, 22,536 impressions, 589 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2029",
+        "detail": "West Coast qualifying outcome report for ad_54 (10)."
+      },
+      {
+        "source_id": "secondary-report_1057",
+        "detail": "qualified_demo_no_show_rate was 27 of 159 (16.98%)."
+      }
+    ],
+    "rationale": "Fund ad_55 in Northeast ($65). ad_54 in Northeast remains pending at cutoff 2026-01-13. Leave $65 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "timestamp": "2026-12-13T08:50:33.982822+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_113",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_113",
+        "scope_id": "scope_223",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_179",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_179",
+        "scope_id": "scope_223",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_114",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_114",
+        "scope_id": "scope_224",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_113",
+          "ad_114",
+          "ad_179"
+        ],
+        "as_of": "2026-02-07"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_166",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "numerator": 99,
+          "denominator": 1125,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 738,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_224"
+        },
+        "spend_usd": 892.71,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.62,
+          "unit": "percent",
+          "numerator": 90,
+          "denominator": 1044,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Lovable control in Northeast. The caption opens with “Ready to share your first Lovable project? Verify that the required workflow works, then publish it and…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Lovable control ran on YouTube in feed in Northeast on 2025-12-03."
+        ],
+        "finding": "arm_01: $1050.3 spend, 99 outcomes ($10.61), post_publish_verification_failure_rate 8.8% (99/1125); arm_02: $1050.3 spend, 225 outcomes ($4.67), post_publish_verification_failure_rate 8.54% (63/738)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_166",
+        "detail": "cost_per_outcome objective, budget $145, guardrail post_publish_verification_failure_rate <= 10%, cutoff 2026-02-07."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible placement in Northeast (YouTube, iOS). Spend cap $145."
+      },
+      {
+        "source_id": "delivery_669",
+        "detail": "ad_113 ran in Northeast on 2025-12-03 ($1050.3 spent, 97,365 impressions, 3743 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1394",
+        "detail": "Northeast qualifying outcome report for ad_113 (99)."
+      },
+      {
+        "source_id": "secondary-report_764",
+        "detail": "post_publish_verification_failure_rate was 99 of 1125 (8.8%)."
+      },
+      {
+        "source_id": "delivery_670",
+        "detail": "ad_179 ran in Northeast on 2025-12-03 ($1050.3 spent, 97,365 impressions, 4198 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1396",
+        "detail": "Northeast qualifying outcome report for ad_179 (225)."
+      },
+      {
+        "source_id": "secondary-report_765",
+        "detail": "post_publish_verification_failure_rate was 63 of 738 (8.54%)."
+      },
+      {
+        "source_id": "scope_224",
+        "detail": "Ineligible placement in West Coast (YouTube, Android)."
+      },
+      {
+        "source_id": "delivery_671",
+        "detail": "ad_114 ran in West Coast on 2025-12-03 ($892.71 spent, 72,678 impressions, 3515 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1398",
+        "detail": "West Coast qualifying outcome report for ad_114 (270)."
+      },
+      {
+        "source_id": "secondary-report_766",
+        "detail": "post_publish_verification_failure_rate was 90 of 1044 (8.62%)."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2025-12-12: This is the Lovable control in Northeast. The caption opens with “Ready to share your first Lovable project? Verify that the required workflow works, then publish it and…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Fund ad_179 in Northeast ($145).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

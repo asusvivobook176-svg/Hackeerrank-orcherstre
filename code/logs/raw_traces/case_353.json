@@ -1,0 +1,232 @@
+{
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "timestamp": "2026-12-13T08:50:34.339625+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_107",
+        "as_of": "2026-10-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_107",
+        "scope_id": "scope_867",
+        "as_of": "2026-10-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_108",
+        "as_of": "2026-10-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_108",
+        "scope_id": "scope_867",
+        "as_of": "2026-10-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_108",
+        "scope_id": "scope_868",
+        "as_of": "2026-10-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_107",
+          "ad_108"
+        ],
+        "as_of": "2026-10-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_353",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 216,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 198,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "spend_usd": 324.12,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 198,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_353",
+        "detail": "cost_per_outcome objective, budget $140, guardrail live_mode_misrouting_rate <= 2%, cutoff 2026-10-22."
+      },
+      {
+        "source_id": "scope_867",
+        "detail": "Eligible placement in US Eastern (YouTube, Linux). Spend cap $70."
+      },
+      {
+        "source_id": "delivery_1645",
+        "detail": "ad_107 ran in US Eastern on 2026-08-25 ($305.07 spent, 29,572 impressions, 879 clicks)."
+      },
+      {
+        "source_id": "ad-limit_290",
+        "detail": "ad_107 in scope_867 capped at $70.0. Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3460",
+        "detail": "US Eastern qualifying outcome report for ad_107 (48)."
+      },
+      {
+        "source_id": "secondary-report_1714",
+        "detail": "live_mode_misrouting_rate was 0 of 216 (0.0%)."
+      },
+      {
+        "source_id": "delivery_1646",
+        "detail": "ad_108 ran in US Eastern on 2026-08-25 ($305.07 spent, 22,240 impressions, 594 clicks)."
+      },
+      {
+        "source_id": "ad-limit_291",
+        "detail": "ad_108 in scope_867 capped at $70.0. Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "outcome-report_3462",
+        "detail": "US Eastern qualifying outcome report for ad_108 (30)."
+      },
+      {
+        "source_id": "secondary-report_1715",
+        "detail": "live_mode_misrouting_rate was 0 of 198 (0.0%)."
+      },
+      {
+        "source_id": "scope_868",
+        "detail": "Eligible placement in US Pacific (YouTube, Linux). Spend cap $35."
+      },
+      {
+        "source_id": "delivery_1647",
+        "detail": "ad_108 ran in US Pacific on 2026-08-25 ($324.12 spent, 26,831 impressions, 540 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3464",
+        "detail": "US Pacific qualifying outcome report for ad_108 (21)."
+      },
+      {
+        "source_id": "secondary-report_1716",
+        "detail": "live_mode_misrouting_rate was 0 of 198 (0.0%)."
+      }
+    ],
+    "rationale": "Fund ad_107 in US Eastern ($70), ad_108 in US Pacific ($35). Leave $35 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-13T08:50:34.870815+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_648",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_86",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_648",
+        "as_of": "2026-11-17"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_621",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "spend_usd": 98.05,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "numerator": 8,
+          "denominator": 113,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "spend_usd": 98.05,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "numerator": 6,
+          "denominator": 73,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_621",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17."
+      },
+      {
+        "source_id": "scope_648",
+        "detail": "Eligible placement in Hyderabad (Facebook, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_1302",
+        "detail": "ad_85 ran in Hyderabad on 2026-11-06 ($98.05 spent, 22,198 impressions, 685 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2742",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1371",
+        "detail": "first_order_delivery_failure_rate was 8 of 113 (7.08%)."
+      },
+      {
+        "source_id": "delivery_1303",
+        "detail": "ad_86 ran in Hyderabad on 2026-11-06 ($98.05 spent, 12,269 impressions, 354 clicks)."
+      },
+      {
+        "source_id": "ad-limit_128",
+        "detail": "ad_86 in scope_648 capped at $60.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2741",
+        "detail": "Hyderabad qualifying outcome report for ad_86 (13)."
+      },
+      {
+        "source_id": "secondary-report_1372",
+        "detail": "first_order_delivery_failure_rate was 6 of 73 (8.22%)."
+      }
+    ],
+    "rationale": "Fund ad_86 in Hyderabad ($60). ad_85 in Hyderabad remains pending at cutoff 2026-11-17. Leave $60 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

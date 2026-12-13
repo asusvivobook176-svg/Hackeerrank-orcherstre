@@ -1,0 +1,228 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "timestamp": "2026-12-13T08:50:34.007117+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_54",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_54",
+        "scope_id": "scope_307",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_55",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_55",
+        "scope_id": "scope_307",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_55",
+        "scope_id": "scope_308",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_54",
+          "ad_55"
+        ],
+        "as_of": "2026-01-13"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_182",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "allocation_usd": 73
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 52,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 23.33,
+          "unit": "percent",
+          "numerator": 14,
+          "denominator": 60,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 50,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_182",
+        "detail": "cost_per_outcome objective, budget $196, guardrail qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+      },
+      {
+        "source_id": "scope_307",
+        "detail": "Eligible placement in Northeast (Facebook, web). Spend cap $98."
+      },
+      {
+        "source_id": "delivery_780",
+        "detail": "ad_54 ran in Northeast on 2026-01-02 ($102 spent, 7,730 impressions, 218 clicks)."
+      },
+      {
+        "source_id": "ad-limit_40",
+        "detail": "ad_54 in scope_307 capped at $60.0. Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "outcome-report_1559",
+        "detail": "Northeast qualifying outcome report for ad_54 (25)."
+      },
+      {
+        "source_id": "secondary-report_849",
+        "detail": "qualified_demo_no_show_rate was 9 of 52 (17.31%)."
+      },
+      {
+        "source_id": "delivery_782",
+        "detail": "ad_55 ran in Northeast on 2026-01-02 ($102 spent, 8,550 impressions, 296 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1563",
+        "detail": "Northeast qualifying outcome report for ad_55 (32)."
+      },
+      {
+        "source_id": "secondary-report_851",
+        "detail": "qualified_demo_no_show_rate was 14 of 60 (23.33%)."
+      },
+      {
+        "source_id": "scope_308",
+        "detail": "Eligible placement in West Coast (Facebook, web). Spend cap $73."
+      },
+      {
+        "source_id": "delivery_781",
+        "detail": "ad_55 ran in West Coast on 2026-01-02 ($102 spent, 8,140 impressions, 257 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1561",
+        "detail": "West Coast qualifying outcome report for ad_55 (20)."
+      },
+      {
+        "source_id": "secondary-report_850",
+        "detail": "qualified_demo_no_show_rate was 9 of 50 (18.0%)."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast ($60), ad_55 in West Coast ($73). ad_55 in Northeast failed qualified_demo_no_show_rate at 23.33%. Leave $63 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

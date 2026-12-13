@@ -1,0 +1,272 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "timestamp": "2026-12-13T08:50:34.589738+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_117",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_117",
+        "scope_id": "scope_227",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_181",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_181",
+        "scope_id": "scope_227",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_118",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_118",
+        "scope_id": "scope_228",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_117",
+          "ad_118",
+          "ad_181"
+        ],
+        "as_of": "2026-07-17"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_479",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "numerator": 44,
+          "denominator": 472,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "numerator": 54,
+          "denominator": 618,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_228"
+        },
+        "spend_usd": 943.38,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "numerator": 64,
+          "denominator": 704,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "element": "primary copy",
+        "reference": "See how the clip sits around your ear before choosing a pair.\nCurious what open-ear clips ",
+        "proposed_change": "Test a sharper value/verification hook in ad_181 copy while holding media and CTA fixed.",
+        "source_id": "ad_181"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the JBL control in California. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-05-10."
+        ],
+        "finding": "arm_01: $1109.88 spend, 108 outcomes ($10.28), eligible_soundgear_clips_return_rate 9.32% (44/472); arm_02: $1109.88 spend, 189 outcomes ($5.87), eligible_soundgear_clips_return_rate 8.74% (54/618)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: current ad_117 opening (00:00–00:02.4, 0.19% CTA)",
+          "Treatment: open with 00:02.4–00:04.4 segment (0.39% CTA)"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_479",
+        "detail": "cost_per_outcome objective, budget $150, guardrail eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17."
+      },
+      {
+        "source_id": "scope_227",
+        "detail": "Eligible placement in California (Instagram, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_675",
+        "detail": "ad_117 ran in California on 2026-05-10 ($1109.88 spent, 71,878 impressions, 2591 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1406",
+        "detail": "California qualifying outcome report for ad_117 (108)."
+      },
+      {
+        "source_id": "secondary-report_770",
+        "detail": "eligible_soundgear_clips_return_rate was 44 of 472 (9.32%)."
+      },
+      {
+        "source_id": "delivery_676",
+        "detail": "ad_181 ran in California on 2026-05-10 ($1109.88 spent, 71,878 impressions, 2895 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1408",
+        "detail": "California qualifying outcome report for ad_181 (189)."
+      },
+      {
+        "source_id": "secondary-report_771",
+        "detail": "eligible_soundgear_clips_return_rate was 54 of 618 (8.74%)."
+      },
+      {
+        "source_id": "scope_228",
+        "detail": "Ineligible placement in Florida (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_677",
+        "detail": "ad_118 ran in Florida on 2026-05-10 ($943.38 spent, 77,247 impressions, 2994 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1410",
+        "detail": "Florida qualifying outcome report for ad_118 (234)."
+      },
+      {
+        "source_id": "secondary-report_772",
+        "detail": "eligible_soundgear_clips_return_rate was 64 of 704 (9.09%)."
+      },
+      {
+        "source_id": "ab-test_479",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-05-19: This is the JBL control in California. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”."
+      }
+    ],
+    "rationale": "Fund ad_181 in California ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

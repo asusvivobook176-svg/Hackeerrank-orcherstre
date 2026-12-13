@@ -1,0 +1,222 @@
+{
+  "case_id": "case_247",
+  "campaign_id": "campaign_28",
+  "timestamp": "2026-12-13T08:50:34.130759+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_131",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_451",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_132",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_451",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_452",
+        "as_of": "2026-08-27"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_247",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "allocation_usd": 53
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "spend_usd": 590.1,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 140,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.92,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 202,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "spend_usd": 590.1,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 98,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.04,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 426,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_452"
+        },
+        "spend_usd": 590.1,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 175,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 280,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_247",
+        "detail": "max_confirmed_outcomes objective, budget $120, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27."
+      },
+      {
+        "source_id": "scope_451",
+        "detail": "Eligible placement in Texas (LinkedIn, Windows). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_1000",
+        "detail": "ad_131 ran in Texas on 2026-08-12 ($590.1 spent, 29,888 impressions, 707 clicks)."
+      },
+      {
+        "source_id": "ad-limit_731",
+        "detail": "ad_131 in scope_451 capped at $53.0. Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2056",
+        "detail": "Texas qualifying outcome report for ad_131 (140)."
+      },
+      {
+        "source_id": "secondary-report_1069",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 202 (7.92%)."
+      },
+      {
+        "source_id": "delivery_1001",
+        "detail": "ad_132 ran in Texas on 2026-08-12 ($590.1 spent, 34,984 impressions, 1146 clicks)."
+      },
+      {
+        "source_id": "ad-limit_733",
+        "detail": "ad_132 in scope_451 capped at $107.0. Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2058",
+        "detail": "Texas qualifying outcome report for ad_132 (98)."
+      },
+      {
+        "source_id": "secondary-report_1070",
+        "detail": "first_sandbox_publish_failure_rate was 30 of 426 (7.04%)."
+      },
+      {
+        "source_id": "scope_452",
+        "detail": "Ineligible placement in Sydney (LinkedIn, Windows)."
+      },
+      {
+        "source_id": "delivery_1002",
+        "detail": "ad_131 ran in Sydney on 2026-08-12 ($590.1 spent, 29,131 impressions, 730 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2061",
+        "detail": "Sydney qualifying outcome report for ad_131 (175)."
+      },
+      {
+        "source_id": "secondary-report_1071",
+        "detail": "first_sandbox_publish_failure_rate was 20 of 280 (7.14%)."
+      }
+    ],
+    "rationale": "Fund ad_131 in Texas ($53), ad_132 in Texas ($67).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

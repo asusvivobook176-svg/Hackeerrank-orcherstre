@@ -1,0 +1,217 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "timestamp": "2026-12-13T08:50:33.996786+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_41",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_41",
+        "scope_id": "scope_1154",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_42",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_42",
+        "scope_id": "scope_1154",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_42",
+        "scope_id": "scope_1155",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_41",
+          "ad_42"
+        ],
+        "as_of": "2026-03-28"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_176",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 39,
+          "denominator": 507,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "numerator": 55,
+          "denominator": 693,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1155"
+        },
+        "spend_usd": 1419.6,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 624,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_176",
+        "detail": "cost_per_outcome objective, budget $160, guardrail eligible_fold8_return_rate <= 10%, cutoff 2026-03-28."
+      },
+      {
+        "source_id": "scope_1154",
+        "detail": "Eligible placement in California (Facebook, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_2061",
+        "detail": "ad_41 ran in California on 2026-03-17 ($1205.36 spent, 91,429 impressions, 2574 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4331",
+        "detail": "California qualifying outcome report for ad_41 (195)."
+      },
+      {
+        "source_id": "secondary-report_2116",
+        "detail": "eligible_fold8_return_rate was 39 of 507 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2062",
+        "detail": "ad_42 ran in California on 2026-03-17 ($1205.36 spent, 97,165 impressions, 2763 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4333",
+        "detail": "California qualifying outcome report for ad_42 (143)."
+      },
+      {
+        "source_id": "secondary-report_2117",
+        "detail": "eligible_fold8_return_rate was 55 of 693 (7.94%)."
+      },
+      {
+        "source_id": "scope_1155",
+        "detail": "Ineligible placement in Texas (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2063",
+        "detail": "ad_42 ran in Texas on 2026-02-17 ($1419.6 spent, 92,012 impressions, 2304 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4335",
+        "detail": "Texas qualifying outcome report for ad_42 (325)."
+      },
+      {
+        "source_id": "secondary-report_2118",
+        "detail": "eligible_fold8_return_rate was 48 of 624 (7.69%)."
+      }
+    ],
+    "rationale": "Fund ad_41 in California ($160).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

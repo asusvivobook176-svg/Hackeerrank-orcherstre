@@ -1,0 +1,248 @@
+{
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "timestamp": "2026-12-13T08:50:33.851908+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_67",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_67",
+        "scope_id": "scope_1110",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_67",
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_68",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_68",
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_68",
+        "scope_id": "scope_1112",
+        "as_of": "2026-12-20"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_99",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1110"
+        },
+        "spend_usd": 1328.46,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 630,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 658,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1112"
+        },
+        "spend_usd": 1656.62,
+        "qualifying_outcomes": 392,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.38,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 1116,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_99",
+        "detail": "cost_per_outcome objective, budget $145, guardrail stock_related_cancellation_rate <= 8%, cutoff 2026-12-20."
+      },
+      {
+        "source_id": "scope_1110",
+        "detail": "Ineligible placement in Greater London (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_2004",
+        "detail": "ad_67 ran in Greater London on 2026-11-18 ($1328.46 spent, 112,336 impressions, 2338 clicks)."
+      },
+      {
+        "source_id": "scope_1111",
+        "detail": "Eligible placement in Greater London (Facebook, iOS). Spend cap $145."
+      },
+      {
+        "source_id": "delivery_2001",
+        "detail": "ad_67 ran in Greater London on 2026-12-09 ($1406.72 spent, 108,052 impressions, 1988 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4204",
+        "detail": "Greater London qualifying outcome report for ad_67 (252)."
+      },
+      {
+        "source_id": "secondary-report_2065",
+        "detail": "stock_related_cancellation_rate was 28 of 630 (4.44%)."
+      },
+      {
+        "source_id": "delivery_2002",
+        "detail": "ad_68 ran in Greater London on 2026-12-09 ($1406.72 spent, 102,842 impressions, 2688 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4206",
+        "detail": "Greater London qualifying outcome report for ad_68 (196)."
+      },
+      {
+        "source_id": "secondary-report_2066",
+        "detail": "stock_related_cancellation_rate was 42 of 658 (6.38%)."
+      },
+      {
+        "source_id": "scope_1112",
+        "detail": "Ineligible placement in West Midlands (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2003",
+        "detail": "ad_68 ran in West Midlands on 2026-11-11 ($1656.62 spent, 101,463 impressions, 2739 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4208",
+        "detail": "West Midlands qualifying outcome report for ad_68 (392)."
+      },
+      {
+        "source_id": "secondary-report_2067",
+        "detail": "stock_related_cancellation_rate was 60 of 1116 (5.38%)."
+      }
+    ],
+    "rationale": "Fund ad_67 in Greater London ($145).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

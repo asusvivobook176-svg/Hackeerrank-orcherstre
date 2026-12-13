@@ -1,0 +1,265 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "timestamp": "2026-12-13T08:50:34.107698+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_12",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_12",
+        "scope_id": "scope_1179",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_13",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_1179",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_146",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_146",
+        "scope_id": "scope_1180",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_12",
+          "ad_13",
+          "ad_146"
+        ],
+        "as_of": "2026-06-04"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_236",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 368,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "numerator": 32,
+          "denominator": 408,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_1180"
+        },
+        "spend_usd": 753.52,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.33,
+          "unit": "percent",
+          "numerator": 55,
+          "denominator": 750,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "reference": "00:04–00:07.8",
+        "proposed_change": "Open with the 00:04–00:07.8 segment (3.6% CTA rate, 244/6772 starts vs 0.9% opening).",
+        "source_id": "video-segment_451"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_13 opening",
+          "ad_13 opening at 00:04–00:07.8"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps seven_day_uninstall_rate <= 10% after both arms settle."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_236",
+        "detail": "cost_per_outcome objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+      },
+      {
+        "source_id": "scope_1179",
+        "detail": "Eligible placement in Seattle (Facebook, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_2098",
+        "detail": "ad_12 ran in Seattle on 2026-04-21 ($666.32 spent, 38,848 impressions, 1136 clicks)."
+      },
+      {
+        "source_id": "ad-limit_629",
+        "detail": "ad_12 in scope_1179 capped at $130.0. Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged."
+      },
+      {
+        "source_id": "outcome-report_4408",
+        "detail": "Seattle qualifying outcome report for ad_12 (104)."
+      },
+      {
+        "source_id": "secondary-report_2147",
+        "detail": "seven_day_uninstall_rate was 24 of 368 (6.52%)."
+      },
+      {
+        "source_id": "delivery_2097",
+        "detail": "ad_13 ran in Seattle on 2026-04-21 ($666.32 spent, 54,207 impressions, 1683 clicks)."
+      },
+      {
+        "source_id": "ad-limit_626",
+        "detail": "ad_13 in scope_1179 capped at $105.0. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged."
+      },
+      {
+        "source_id": "outcome-report_4406",
+        "detail": "Seattle qualifying outcome report for ad_13 (104)."
+      },
+      {
+        "source_id": "secondary-report_2146",
+        "detail": "seven_day_uninstall_rate was 32 of 408 (7.84%)."
+      },
+      {
+        "source_id": "scope_1180",
+        "detail": "Ineligible placement in Boston (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_2099",
+        "detail": "ad_146 ran in Boston on 2026-04-07 ($753.52 spent, 50,387 impressions, 1987 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4410",
+        "detail": "Boston qualifying outcome report for ad_146 (152)."
+      },
+      {
+        "source_id": "secondary-report_2148",
+        "detail": "seven_day_uninstall_rate was 55 of 750 (7.33%)."
+      },
+      {
+        "source_id": "video-segment_451",
+        "detail": "Segment 00:04–00:07.8 of ad_13 (delivery_2097) logged 244 CTA clicks on 6772 starts."
+      }
+    ],
+    "rationale": "Fund ad_12 in Seattle ($130).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

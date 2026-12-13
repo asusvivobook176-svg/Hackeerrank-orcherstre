@@ -1,0 +1,245 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "timestamp": "2026-12-13T08:50:34.496791+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_163",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_163",
+        "scope_id": "scope_179",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_58",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_58",
+        "scope_id": "scope_179",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_61",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_61",
+        "scope_id": "scope_180",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_163",
+          "ad_58",
+          "ad_61"
+        ],
+        "as_of": "2026-04-10"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_438",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.81,
+          "unit": "percent",
+          "numerator": 72,
+          "denominator": 666,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 534,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_180"
+        },
+        "spend_usd": 508.2,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "numerator": 66,
+          "denominator": 594,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Fanout treatment ran on workspace home prompt in US Eastern on 2025-09-29."
+        ],
+        "finding": "arm_01: $597.9 spend, 72 outcomes ($8.3), two_channel_publication_failure_rate 11.24% (60/534); arm_02: $597.9 spend, 156 outcomes ($3.83), two_channel_publication_failure_rate 10.81% (72/666)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_438",
+        "detail": "cost_per_outcome objective, budget $135, guardrail two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10."
+      },
+      {
+        "source_id": "scope_179",
+        "detail": "Eligible placement in US Eastern (Fanout, web). Spend cap $135."
+      },
+      {
+        "source_id": "delivery_603",
+        "detail": "ad_163 ran in US Eastern on 2025-09-29 ($597.9 spent, 46,173 impressions, 1552 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1262",
+        "detail": "US Eastern qualifying outcome report for ad_163 (156)."
+      },
+      {
+        "source_id": "secondary-report_695",
+        "detail": "two_channel_publication_failure_rate was 72 of 666 (10.81%)."
+      },
+      {
+        "source_id": "delivery_602",
+        "detail": "ad_58 ran in US Eastern on 2025-09-29 ($597.9 spent, 46,173 impressions, 1296 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1260",
+        "detail": "US Eastern qualifying outcome report for ad_58 (72)."
+      },
+      {
+        "source_id": "secondary-report_694",
+        "detail": "two_channel_publication_failure_rate was 60 of 534 (11.24%)."
+      },
+      {
+        "source_id": "scope_180",
+        "detail": "Ineligible placement in US Pacific (Fanout, web)."
+      },
+      {
+        "source_id": "delivery_604",
+        "detail": "ad_61 ran in US Pacific on 2025-09-29 ($508.2 spent, 43,352 impressions, 1889 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1264",
+        "detail": "US Pacific qualifying outcome report for ad_61 (186)."
+      },
+      {
+        "source_id": "secondary-report_696",
+        "detail": "two_channel_publication_failure_rate was 66 of 594 (11.11%)."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2025-10-08: This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”."
+      }
+    ],
+    "rationale": "Fund ad_163 in US Eastern ($135).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

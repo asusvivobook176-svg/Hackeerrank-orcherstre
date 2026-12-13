@@ -1,0 +1,225 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "timestamp": "2026-12-13T08:50:34.759196+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_131",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_1337",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_132",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_1337",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_134",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_134",
+        "scope_id": "scope_1338",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_131",
+          "ad_132",
+          "ad_134"
+        ],
+        "as_of": "2026-08-27"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_572",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 306,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 378,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_1338"
+        },
+        "spend_usd": 557.58,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "numerator": 66,
+          "denominator": 852,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_572",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-27."
+      },
+      {
+        "source_id": "scope_1337",
+        "detail": "Eligible placement in Texas (LinkedIn, macOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_2315",
+        "detail": "ad_131 ran in Texas on 2025-10-29 ($457.8 spent, 35,707 impressions, 1206 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4863",
+        "detail": "Texas qualifying outcome report for ad_131 (54)."
+      },
+      {
+        "source_id": "secondary-report_2332",
+        "detail": "first_sandbox_publish_failure_rate was 24 of 306 (7.84%)."
+      },
+      {
+        "source_id": "delivery_2316",
+        "detail": "ad_132 ran in Texas on 2025-10-29 ($457.8 spent, 31,059 impressions, 1218 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4865",
+        "detail": "Texas qualifying outcome report for ad_132 (54)."
+      },
+      {
+        "source_id": "secondary-report_2333",
+        "detail": "first_sandbox_publish_failure_rate was 24 of 378 (6.35%)."
+      },
+      {
+        "source_id": "scope_1338",
+        "detail": "Ineligible placement in New York (LinkedIn, macOS)."
+      },
+      {
+        "source_id": "delivery_2317",
+        "detail": "ad_134 ran in New York on 2025-10-15 ($557.58 spent, 37,372 impressions, 2346 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4867",
+        "detail": "New York qualifying outcome report for ad_134 (90)."
+      },
+      {
+        "source_id": "secondary-report_2334",
+        "detail": "first_sandbox_publish_failure_rate was 66 of 852 (7.75%)."
+      }
+    ],
+    "rationale": "Fund ad_131 in Texas ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

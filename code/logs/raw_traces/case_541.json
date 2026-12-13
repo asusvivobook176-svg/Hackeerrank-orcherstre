@@ -1,0 +1,321 @@
+{
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "timestamp": "2026-12-13T08:50:34.696191+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_139",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_139",
+        "scope_id": "scope_250",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_187",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_187",
+        "scope_id": "scope_250",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_140",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_140",
+        "scope_id": "scope_251",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_187",
+        "scope_id": "scope_252",
+        "as_of": "2026-11-14"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_139",
+          "ad_140",
+          "ad_187"
+        ],
+        "as_of": "2026-11-14"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_541",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 276,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 255.5,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 270,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_251"
+        },
+        "spend_usd": 362.05,
+        "qualifying_outcomes": 145,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.3,
+          "unit": "percent",
+          "numerator": 52,
+          "denominator": 460,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_252"
+        },
+        "spend_usd": 170.35,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "numerator": 25,
+          "denominator": 255,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "primary copy",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check",
+        "proposed_change": "Test a sharper value/verification hook in ad_139 copy while holding media and CTA fixed.",
+        "source_id": "ad_139"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_541",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01: $425.85 spend, 65 outcomes ($6.55), workflow_verification_failure_rate 10.87% (30/276); arm_02: $425.85 spend, 120 outcomes ($3.55), workflow_verification_failure_rate 10.48% (55/525)"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_139",
+          "Arm B: ad_140"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_541",
+        "detail": "cost_per_outcome objective, budget $130, guardrail workflow_verification_failure_rate <= 12%, cutoff 2026-11-14."
+      },
+      {
+        "source_id": "scope_250",
+        "detail": "Eligible placement in Northeast (YouTube, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_711",
+        "detail": "ad_139 ran in Northeast on 2026-10-27 ($425.85 spent, 32,123 impressions, 1000 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1478",
+        "detail": "Northeast qualifying outcome report for ad_139 (65)."
+      },
+      {
+        "source_id": "secondary-report_809",
+        "detail": "workflow_verification_failure_rate was 30 of 276 (10.87%)."
+      },
+      {
+        "source_id": "delivery_712",
+        "detail": "ad_187 ran in Northeast on 2026-10-27 ($255.5 spent, 19,271 impressions, 954 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1480",
+        "detail": "Northeast qualifying outcome report for ad_187 (30)."
+      },
+      {
+        "source_id": "secondary-report_810",
+        "detail": "workflow_verification_failure_rate was 30 of 270 (11.11%)."
+      },
+      {
+        "source_id": "scope_251",
+        "detail": "Ineligible placement in West Coast (YouTube, Android)."
+      },
+      {
+        "source_id": "delivery_714",
+        "detail": "ad_140 ran in West Coast on 2026-10-27 ($362.05 spent, 40,761 impressions, 1704 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1484",
+        "detail": "West Coast qualifying outcome report for ad_140 (145)."
+      },
+      {
+        "source_id": "secondary-report_812",
+        "detail": "workflow_verification_failure_rate was 52 of 460 (11.3%)."
+      },
+      {
+        "source_id": "scope_252",
+        "detail": "Ineligible placement in Northeast (YouTube, iOS)."
+      },
+      {
+        "source_id": "delivery_713",
+        "detail": "ad_187 ran in Northeast on 2026-10-27 ($170.35 spent, 12,852 impressions, 726 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1482",
+        "detail": "Northeast qualifying outcome report for ad_187 (90)."
+      },
+      {
+        "source_id": "secondary-report_811",
+        "detail": "workflow_verification_failure_rate was 25 of 255 (9.8%)."
+      },
+      {
+        "source_id": "ab-test_541",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-11-14: The incumbent retains the original first sentence."
+      }
+    ],
+    "rationale": "Fund ad_139 in Northeast ($130).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

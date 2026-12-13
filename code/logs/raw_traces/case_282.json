@@ -1,0 +1,217 @@
+{
+  "case_id": "case_282",
+  "campaign_id": "campaign_07",
+  "timestamp": "2026-12-13T08:50:34.195556+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_33",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_33",
+        "scope_id": "scope_471",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_34",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_34",
+        "scope_id": "scope_471",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_33",
+        "scope_id": "scope_472",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_33",
+          "ad_34"
+        ],
+        "as_of": "2026-05-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_282",
+    "allocations_json": [],
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "spend_usd": 904.12,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "net_value",
+          "value": -1031.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 826,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "spend_usd": 904.12,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": -1004.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 483,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_472"
+        },
+        "spend_usd": 904.12,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "net_value",
+          "value": -1054.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.09,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 889,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_282",
+        "detail": "net_value objective, budget $150, guardrail eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+      },
+      {
+        "source_id": "scope_471",
+        "detail": "Eligible placement in Mumbai (Facebook, iOS). Spend cap $150."
+      },
+      {
+        "source_id": "delivery_1031",
+        "detail": "ad_33 ran in Mumbai on 2026-05-04 ($904.12 spent, 119,743 impressions, 2400 clicks)."
+      },
+      {
+        "source_id": "ad-limit_746",
+        "detail": "ad_33 in scope_471 capped at $150.0. Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2130",
+        "detail": "Mumbai qualifying outcome report for ad_33 (196)."
+      },
+      {
+        "source_id": "secondary-report_1100",
+        "detail": "eligible_case_return_rate was 63 of 826 (7.63%)."
+      },
+      {
+        "source_id": "delivery_1032",
+        "detail": "ad_34 ran in Mumbai on 2026-05-04 ($904.12 spent, 128,939 impressions, 4128 clicks)."
+      },
+      {
+        "source_id": "ad-limit_748",
+        "detail": "ad_34 in scope_471 capped at $150.0. Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2132",
+        "detail": "Mumbai qualifying outcome report for ad_34 (154)."
+      },
+      {
+        "source_id": "secondary-report_1101",
+        "detail": "eligible_case_return_rate was 35 of 483 (7.25%)."
+      },
+      {
+        "source_id": "scope_472",
+        "detail": "Ineligible placement in Dubai (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1033",
+        "detail": "ad_33 ran in Dubai on 2026-05-04 ($904.12 spent, 79,102 impressions, 3337 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2135",
+        "detail": "Dubai qualifying outcome report for ad_33 (231)."
+      },
+      {
+        "source_id": "secondary-report_1102",
+        "detail": "eligible_case_return_rate was 63 of 889 (7.09%)."
+      }
+    ],
+    "rationale": "No eligible placement met both confirmed net_value and eligible_case_return_rate <= 10% by 2026-05-15; leave $150 unallocated.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "case_473",
+  "campaign_id": "campaign_08",
+  "timestamp": "2026-12-13T08:50:34.583166+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_37",
+        "as_of": "2026-11-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_37",
+        "scope_id": "scope_951",
+        "as_of": "2026-11-05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_38",
+        "as_of": "2026-11-05"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_38",
+        "scope_id": "scope_952",
+        "as_of": "2026-11-05"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_473",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_952"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_951"
+        },
+        "spend_usd": 789.53,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.6,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 609,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_952"
+        },
+        "spend_usd": 789.53,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "numerator": 34,
+          "denominator": 646,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_473",
+        "detail": "cost_per_outcome objective, budget $155, guardrail invalid_estimate_rate <= 8%, cutoff 2026-11-05."
+      },
+      {
+        "source_id": "scope_951",
+        "detail": "Eligible placement in California (Instagram, iOS). Spend cap $70."
+      },
+      {
+        "source_id": "delivery_1769",
+        "detail": "ad_37 ran in California on 2026-10-15 ($789.53 spent, 69,680 impressions, 2677 clicks)."
+      },
+      {
+        "source_id": "ad-limit_371",
+        "detail": "ad_37 in scope_951 capped at $0.0. Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3718",
+        "detail": "California qualifying outcome report for ad_37 (98)."
+      },
+      {
+        "source_id": "secondary-report_1838",
+        "detail": "invalid_estimate_rate was 28 of 609 (4.6%)."
+      },
+      {
+        "source_id": "scope_952",
+        "detail": "Eligible placement in New York (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_1770",
+        "detail": "ad_38 ran in New York on 2026-10-15 ($789.53 spent, 62,754 impressions, 2320 clicks)."
+      },
+      {
+        "source_id": "ad-limit_373",
+        "detail": "ad_38 in scope_952 capped at $77.0. Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3720",
+        "detail": "New York qualifying outcome report for ad_38 (56)."
+      },
+      {
+        "source_id": "secondary-report_1839",
+        "detail": "invalid_estimate_rate was 34 of 646 (5.26%)."
+      }
+    ],
+    "rationale": "Fund ad_38 in New York ($77). Leave $78 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Campaign Allocation Workbench",
+  "description": "Marketing campaign budget allocation agent, creative & A/B test analyzer, and whole-agent evaluator across 30 client campaigns and 500 scored requests.",
+  "requestFramePermissions": []
+}

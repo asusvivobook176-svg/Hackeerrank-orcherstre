@@ -1,0 +1,213 @@
+{
+  "case_id": "case_358",
+  "campaign_id": "campaign_30",
+  "timestamp": "2026-12-13T08:50:34.345048+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_139",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_139",
+        "scope_id": "scope_509",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_140",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_140",
+        "scope_id": "scope_509",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_139",
+        "scope_id": "scope_510",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_139",
+          "ad_140"
+        ],
+        "as_of": "2026-11-13"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_358",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 78.16,
+          "unit": "percent",
+          "numerator": 68,
+          "denominator": 87,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 84.44,
+          "unit": "percent",
+          "numerator": 76,
+          "denominator": 90,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_510"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 145,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_358",
+        "detail": "cost_per_outcome objective, budget $130, guardrail correct_practice_org_share_of_workflow_starts >= 82%, cutoff 2026-11-13."
+      },
+      {
+        "source_id": "scope_509",
+        "detail": "Eligible placement in Northeast (YouTube, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_1089",
+        "detail": "ad_139 ran in Northeast on 2026-10-29 ($496 spent, 55,073 impressions, 1754 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2263",
+        "detail": "Northeast qualifying outcome report for ad_139 (120)."
+      },
+      {
+        "source_id": "secondary-report_2520",
+        "detail": "correct_practice_org_share_of_workflow_starts was 68 of 87 (78.16%)."
+      },
+      {
+        "source_id": "delivery_1090",
+        "detail": "ad_140 ran in Northeast on 2026-10-29 ($496 spent, 34,139 impressions, 893 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2265",
+        "detail": "Northeast qualifying outcome report for ad_140 (90)."
+      },
+      {
+        "source_id": "secondary-report_2521",
+        "detail": "correct_practice_org_share_of_workflow_starts was 76 of 90 (84.44%)."
+      },
+      {
+        "source_id": "scope_510",
+        "detail": "Ineligible placement in Warsaw (YouTube, Android)."
+      },
+      {
+        "source_id": "delivery_1091",
+        "detail": "ad_139 ran in Warsaw on 2026-10-29 ($496 spent, 58,392 impressions, 2035 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2268",
+        "detail": "Warsaw qualifying outcome report for ad_139 (145)."
+      }
+    ],
+    "rationale": "Fund ad_140 in Northeast ($130). ad_139 in Northeast failed correct_practice_org_share_of_workflow_starts at 78.16%.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "timestamp": "2026-12-13T08:50:33.898001+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_09",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_09",
+        "scope_id": "scope_133",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_145",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_145",
+        "scope_id": "scope_133",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_11",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_11",
+        "scope_id": "scope_134",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_09",
+          "ad_11",
+          "ad_145"
+        ],
+        "as_of": "2026-12-19"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_128",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "numerator": 35,
+          "denominator": 637,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_134"
+        },
+        "spend_usd": 692.65,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 189,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "numerator": 42,
+          "denominator": 868,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "primary copy",
+        "reference": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See ",
+        "proposed_change": "Test a sharper value/verification hook in ad_09 copy while holding media and CTA fixed.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Target control in Twin Cities. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-05."
+        ],
+        "finding": "arm_01: $814.87 spend, 91 outcomes ($8.95), late_gift_fulfillment_rate 5.49% (35/637); arm_02: $814.87 spend, 154 outcomes ($5.29), late_gift_fulfillment_rate pending"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_09",
+          "Arm B: ad_11"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_128",
+        "detail": "max_confirmed_outcomes objective, budget $125, guardrail late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19."
+      },
+      {
+        "source_id": "scope_133",
+        "detail": "Eligible placement in Twin Cities (Facebook, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_532",
+        "detail": "ad_09 ran in Twin Cities on 2026-12-05 ($814.87 spent, 50,095 impressions, 1838 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1120",
+        "detail": "Twin Cities qualifying outcome report for ad_09 (91)."
+      },
+      {
+        "source_id": "secondary-report_621",
+        "detail": "late_gift_fulfillment_rate was 35 of 637 (5.49%)."
+      },
+      {
+        "source_id": "delivery_533",
+        "detail": "ad_145 ran in Twin Cities on 2026-12-05 ($814.87 spent, 50,095 impressions, 2129 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1122",
+        "detail": "Twin Cities qualifying outcome report for ad_145 (154)."
+      },
+      {
+        "source_id": "secondary-report_622",
+        "detail": "late_gift_fulfillment_rate is pending (2026-12-23)."
+      },
+      {
+        "source_id": "scope_134",
+        "detail": "Ineligible placement in Chicago (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_534",
+        "detail": "ad_11 ran in Chicago on 2026-12-05 ($692.65 spent, 53,901 impressions, 2510 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1124",
+        "detail": "Chicago qualifying outcome report for ad_11 (189)."
+      },
+      {
+        "source_id": "secondary-report_624",
+        "detail": "late_gift_fulfillment_rate was 42 of 868 (4.84%)."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-12-17: This is the Target control in Twin Cities. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Fund ad_09 in Twin Cities ($125). ad_145 in Twin Cities remains pending at cutoff 2026-12-19.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

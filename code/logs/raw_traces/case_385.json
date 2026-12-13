@@ -1,0 +1,170 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "timestamp": "2026-12-13T08:50:34.389434+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_97",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_97",
+        "scope_id": "scope_890",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_98",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_98",
+        "scope_id": "scope_891",
+        "as_of": "2026-10-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_385",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_890"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 588,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 744,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_385",
+        "detail": "cost_per_outcome objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+      },
+      {
+        "source_id": "scope_890",
+        "detail": "Eligible placement in Colorado (Google Ads, iOS)."
+      },
+      {
+        "source_id": "delivery_1679",
+        "detail": "ad_97 ran in Colorado on 2026-07-22 ($1435.56 spent, 98,061 impressions, 2428 clicks)."
+      },
+      {
+        "source_id": "ad-limit_315",
+        "detail": "ad_97 in scope_890 capped at $0.0. Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "outcome-report_3530",
+        "detail": "Colorado qualifying outcome report for ad_97 (252)."
+      },
+      {
+        "source_id": "secondary-report_1748",
+        "detail": "seven_day_uninstall_rate was 36 of 588 (6.12%)."
+      },
+      {
+        "source_id": "scope_891",
+        "detail": "Eligible placement in Texas (Google Ads, Android). Spend cap $115."
+      },
+      {
+        "source_id": "delivery_1680",
+        "detail": "ad_98 ran in Texas on 2026-07-22 ($1435.56 spent, 124,828 impressions, 3119 clicks)."
+      },
+      {
+        "source_id": "ad-limit_317",
+        "detail": "ad_98 in scope_891 capped at $65.0. Approved local backup capacity."
+      },
+      {
+        "source_id": "outcome-report_3532",
+        "detail": "Texas qualifying outcome report for ad_98 (180)."
+      },
+      {
+        "source_id": "secondary-report_1749",
+        "detail": "seven_day_uninstall_rate was 48 of 744 (6.45%)."
+      }
+    ],
+    "rationale": "Fund ad_98 in Texas ($65). Leave $65 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "timestamp": "2026-12-13T08:50:33.827635+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_174",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_174",
+        "scope_id": "scope_213",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_97",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_97",
+        "scope_id": "scope_213",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_98",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_98",
+        "scope_id": "scope_214",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_174",
+          "ad_97",
+          "ad_98"
+        ],
+        "as_of": "2026-10-17"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_85",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "numerator": 63,
+          "denominator": 665,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_214"
+        },
+        "spend_usd": 405.37,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "numerator": 70,
+          "denominator": 791,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "primary copy",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your",
+        "proposed_change": "Test a sharper value/verification hook in ad_97 copy while holding media and CTA fixed.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the PUMA treatment in Colorado. The caption opens with “Check the PUMA app for products you can order during the drop.” The button reads “Install Now”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA treatment ran on Instagram feed in Colorado on 2026-10-02."
+        ],
+        "finding": "arm_01: $476.84 spend, 84 outcomes ($5.68), seven_day_uninstall_rate 9.47% (63/665); arm_02: $476.84 spend, 147 outcomes ($3.24), seven_day_uninstall_rate pending"
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_174",
+          "Arm B: ad_97"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_85",
+        "detail": "cost_per_outcome objective, budget $130, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-10-17."
+      },
+      {
+        "source_id": "scope_213",
+        "detail": "Eligible placement in Colorado (Instagram, iOS). Spend cap $130."
+      },
+      {
+        "source_id": "delivery_655",
+        "detail": "ad_174 ran in Colorado on 2026-10-02 ($476.84 spent, 36,804 impressions, 2912 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1366",
+        "detail": "Colorado qualifying outcome report for ad_174 (147)."
+      },
+      {
+        "source_id": "secondary-report_749",
+        "detail": "seven_day_uninstall_rate is pending (2026-10-22)."
+      },
+      {
+        "source_id": "delivery_654",
+        "detail": "ad_97 ran in Colorado on 2026-10-02 ($476.84 spent, 36,804 impressions, 2520 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1364",
+        "detail": "Colorado qualifying outcome report for ad_97 (84)."
+      },
+      {
+        "source_id": "secondary-report_748",
+        "detail": "seven_day_uninstall_rate was 63 of 665 (9.47%)."
+      },
+      {
+        "source_id": "scope_214",
+        "detail": "Ineligible placement in Texas (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_656",
+        "detail": "ad_98 ran in Texas on 2026-10-02 ($405.37 spent, 32,284 impressions, 2520 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1368",
+        "detail": "Texas qualifying outcome report for ad_98 (182)."
+      },
+      {
+        "source_id": "secondary-report_751",
+        "detail": "seven_day_uninstall_rate was 70 of 791 (8.85%)."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-10-15: This is the PUMA treatment in Colorado. The caption opens with “Check the PUMA app for products you can order during the drop.” The button reads “Install Now”. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Fund ad_97 in Colorado ($130). ad_174 in Colorado remains pending at cutoff 2026-10-17.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

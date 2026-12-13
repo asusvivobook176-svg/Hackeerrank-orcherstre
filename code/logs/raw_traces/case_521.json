@@ -1,0 +1,217 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "timestamp": "2026-12-13T08:50:34.661624+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_75",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_598",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_76",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_76",
+        "scope_id": "scope_598",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_599",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_75",
+          "ad_76"
+        ],
+        "as_of": "2026-04-26"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_521",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "numerator": 90,
+          "denominator": 500,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "numerator": 68,
+          "denominator": 425,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_599"
+        },
+        "spend_usd": 605.15,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.0,
+          "unit": "percent",
+          "numerator": 85,
+          "denominator": 500,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_521",
+        "detail": "cost_per_outcome objective, budget $155, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-26."
+      },
+      {
+        "source_id": "scope_598",
+        "detail": "Eligible placement in Greater London (Google Ads, iOS). Spend cap $155."
+      },
+      {
+        "source_id": "delivery_1224",
+        "detail": "ad_75 ran in Greater London on 2026-04-05 ($484.15 spent, 47,252 impressions, 1778 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2562",
+        "detail": "Greater London qualifying outcome report for ad_75 (110)."
+      },
+      {
+        "source_id": "secondary-report_1293",
+        "detail": "dealer_no_show_rate was 90 of 500 (18.0%)."
+      },
+      {
+        "source_id": "delivery_1225",
+        "detail": "ad_76 ran in Greater London on 2026-04-05 ($484.15 spent, 63,376 impressions, 1671 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2564",
+        "detail": "Greater London qualifying outcome report for ad_76 (85)."
+      },
+      {
+        "source_id": "secondary-report_1294",
+        "detail": "dealer_no_show_rate was 68 of 425 (16.0%)."
+      },
+      {
+        "source_id": "scope_599",
+        "detail": "Ineligible placement in West Midlands (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_1226",
+        "detail": "ad_75 ran in West Midlands on 2026-03-24 ($605.15 spent, 66,419 impressions, 1836 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2566",
+        "detail": "West Midlands qualifying outcome report for ad_75 (140)."
+      },
+      {
+        "source_id": "secondary-report_1295",
+        "detail": "dealer_no_show_rate was 85 of 500 (17.0%)."
+      }
+    ],
+    "rationale": "Fund ad_75 in Greater London ($155).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

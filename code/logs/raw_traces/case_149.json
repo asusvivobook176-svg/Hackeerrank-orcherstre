@@ -1,0 +1,162 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "timestamp": "2026-12-13T08:50:33.937093+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_131",
+        "as_of": "2026-08-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_393",
+        "as_of": "2026-08-25"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_132",
+        "as_of": "2026-08-25"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_393",
+        "as_of": "2026-08-25"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_149",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "spend_usd": 110.51,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "numerator": 11,
+          "denominator": 151,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "spend_usd": 110.51,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "numerator": 7,
+          "denominator": 86,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_149",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25."
+      },
+      {
+        "source_id": "scope_393",
+        "detail": "Eligible placement in Texas (LinkedIn, web). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_912",
+        "detail": "ad_131 ran in Texas on 2026-08-14 ($110.51 spent, 6,752 impressions, 186 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1856",
+        "detail": "Texas qualifying outcome report for ad_131 (pending)."
+      },
+      {
+        "source_id": "secondary-report_981",
+        "detail": "first_sandbox_publish_failure_rate was 11 of 151 (7.28%)."
+      },
+      {
+        "source_id": "delivery_913",
+        "detail": "ad_132 ran in Texas on 2026-08-14 ($110.51 spent, 9,554 impressions, 272 clicks)."
+      },
+      {
+        "source_id": "ad-limit_86",
+        "detail": "ad_132 in scope_393 capped at $60.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_1855",
+        "detail": "Texas qualifying outcome report for ad_132 (10)."
+      },
+      {
+        "source_id": "secondary-report_982",
+        "detail": "first_sandbox_publish_failure_rate was 7 of 86 (8.14%)."
+      }
+    ],
+    "rationale": "Fund ad_132 in Texas ($60). ad_131 in Texas remains pending at cutoff 2026-08-25. Leave $60 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "case_535",
+  "campaign_id": "campaign_14",
+  "timestamp": "2026-12-13T08:50:34.686521+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_63",
+        "as_of": "2026-09-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_63",
+        "scope_id": "scope_605",
+        "as_of": "2026-09-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_64",
+        "as_of": "2026-09-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_64",
+        "scope_id": "scope_605",
+        "as_of": "2026-09-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_535",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "spend_usd": 99.16,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.31,
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 130,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "spend_usd": 99.16,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "numerator": 2,
+          "denominator": 100,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_535",
+        "detail": "cost_per_outcome objective, budget $140, guardrail install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+      },
+      {
+        "source_id": "scope_605",
+        "detail": "Eligible placement in designated area A (Facebook, iOS). Spend cap $140."
+      },
+      {
+        "source_id": "delivery_1235",
+        "detail": "ad_63 ran in designated area A on 2026-09-04 ($99.16 spent, 6,120 impressions, 178 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2590",
+        "detail": "designated area A qualifying outcome report for ad_63 (pending)."
+      },
+      {
+        "source_id": "secondary-report_1304",
+        "detail": "install_eligibility_rejection_rate was 3 of 130 (2.31%)."
+      },
+      {
+        "source_id": "delivery_1236",
+        "detail": "ad_64 ran in designated area A on 2026-09-04 ($99.16 spent, 8,724 impressions, 391 clicks)."
+      },
+      {
+        "source_id": "ad-limit_118",
+        "detail": "ad_64 in scope_605 capped at $70.0. Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "outcome-report_2589",
+        "detail": "designated area A qualifying outcome report for ad_64 (12)."
+      },
+      {
+        "source_id": "secondary-report_1305",
+        "detail": "install_eligibility_rejection_rate was 2 of 100 (2.0%)."
+      }
+    ],
+    "rationale": "Fund ad_64 in designated area A ($70). ad_63 in designated area A remains pending at cutoff 2026-09-15. Leave $70 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

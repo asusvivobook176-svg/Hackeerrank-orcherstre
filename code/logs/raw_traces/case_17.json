@@ -1,0 +1,845 @@
+{
+  "case_id": "case_17",
+  "campaign_id": "campaign_16",
+  "timestamp": "2026-12-12T16:07:43.690369+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_71",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_13",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_72",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_13",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_73",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_73",
+        "scope_id": "scope_13",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_74",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_74",
+        "scope_id": "scope_13",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_63",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_63",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_73",
+        "scope_id": "scope_63",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_74",
+        "scope_id": "scope_63",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_84",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_84",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_73",
+        "scope_id": "scope_84",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_74",
+        "scope_id": "scope_84",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_71",
+        "scope_id": "scope_114",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_72",
+        "scope_id": "scope_114",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_73",
+        "scope_id": "scope_114",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_74",
+        "scope_id": "scope_114",
+        "as_of": "2026-05-10"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-10"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_17",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "allocation_usd": 59
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_13"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_13"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_13"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 19.51,
+          "unit": "percent",
+          "numerator": 8,
+          "denominator": 41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_74",
+        "scope": {
+          "scope_id": "scope_13"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 17.86,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_74",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_84"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 24,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_84"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_84"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 3.23,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 31,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_74",
+        "scope": {
+          "scope_id": "scope_84"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 19.51,
+          "unit": "percent",
+          "numerator": 8,
+          "denominator": 41,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 18.52,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 27,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 19,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_74",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_17",
+        "detail": "cost_per_outcome objective, budget $128, guardrail parlour_code_rejection_rate <= 12%, cutoff 2026-05-10."
+      },
+      {
+        "source_id": "scope_13",
+        "detail": "Ineligible placement in Parbhani (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_276",
+        "detail": "ad_71 ran in Parbhani on 2026-04-27 ($61 spent, 7,699 impressions, 99 clicks)."
+      },
+      {
+        "source_id": "outcome-report_552",
+        "detail": "Parbhani qualifying outcome report for ad_71 (24)."
+      },
+      {
+        "source_id": "secondary-report_308",
+        "detail": "parlour_code_rejection_rate was 1 of 25 (4.0%)."
+      },
+      {
+        "source_id": "delivery_274",
+        "detail": "ad_72 ran in Parbhani on 2026-04-29 ($77 spent, 5,721 impressions, 174 clicks)."
+      },
+      {
+        "source_id": "outcome-report_548",
+        "detail": "Parbhani qualifying outcome report for ad_72 (28)."
+      },
+      {
+        "source_id": "secondary-report_306",
+        "detail": "parlour_code_rejection_rate was 1 of 29 (3.45%)."
+      },
+      {
+        "source_id": "delivery_273",
+        "detail": "ad_73 ran in Parbhani on 2026-04-29 ($62 spent, 6,323 impressions, 105 clicks)."
+      },
+      {
+        "source_id": "outcome-report_546",
+        "detail": "Parbhani qualifying outcome report for ad_73 (33)."
+      },
+      {
+        "source_id": "secondary-report_305",
+        "detail": "parlour_code_rejection_rate was 8 of 41 (19.51%)."
+      },
+      {
+        "source_id": "delivery_275",
+        "detail": "ad_74 ran in Parbhani on 2026-04-27 ($60 spent, 3,510 impressions, 121 clicks)."
+      },
+      {
+        "source_id": "outcome-report_550",
+        "detail": "Parbhani qualifying outcome report for ad_74 (25)."
+      },
+      {
+        "source_id": "secondary-report_307",
+        "detail": "parlour_code_rejection_rate was 1 of 26 (3.85%)."
+      },
+      {
+        "source_id": "scope_63",
+        "detail": "Eligible placement in Nashik (Facebook, Android). Spend cap $71."
+      },
+      {
+        "source_id": "delivery_278",
+        "detail": "ad_71 ran in Nashik on 2026-04-28 ($68 spent, 4,110 impressions, 63 clicks)."
+      },
+      {
+        "source_id": "outcome-report_556",
+        "detail": "Nashik qualifying outcome report for ad_71 (20)."
+      },
+      {
+        "source_id": "secondary-report_310",
+        "detail": "parlour_code_rejection_rate was 1 of 21 (4.76%)."
+      },
+      {
+        "source_id": "delivery_277",
+        "detail": "ad_72 ran in Nashik on 2026-04-29 ($69 spent, 4,031 impressions, 93 clicks)."
+      },
+      {
+        "source_id": "ad-limit_04",
+        "detail": "ad_72 in scope_63 capped at $0.0. The creative names the other market's parlour."
+      },
+      {
+        "source_id": "outcome-report_554",
+        "detail": "Nashik qualifying outcome report for ad_72 (23)."
+      },
+      {
+        "source_id": "secondary-report_309",
+        "detail": "parlour_code_rejection_rate was 5 of 28 (17.86%)."
+      },
+      {
+        "source_id": "delivery_280",
+        "detail": "ad_73 ran in Nashik on 2026-04-27 ($52 spent, 7,171 impressions, 74 clicks)."
+      },
+      {
+        "source_id": "outcome-report_560",
+        "detail": "Nashik qualifying outcome report for ad_73 (13)."
+      },
+      {
+        "source_id": "secondary-report_313",
+        "detail": "parlour_code_rejection_rate was 1 of 14 (7.14%)."
+      },
+      {
+        "source_id": "delivery_279",
+        "detail": "ad_74 ran in Nashik on 2026-04-28 ($63 spent, 5,832 impressions, 119 clicks)."
+      },
+      {
+        "source_id": "outcome-report_558",
+        "detail": "Nashik qualifying outcome report for ad_74 (16)."
+      },
+      {
+        "source_id": "secondary-report_311",
+        "detail": "parlour_code_rejection_rate is pending (2026-05-11)."
+      },
+      {
+        "source_id": "scope_84",
+        "detail": "Ineligible placement in Nashik (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_284",
+        "detail": "ad_71 ran in Nashik on 2026-04-28 ($75 spent, 8,646 impressions, 134 clicks)."
+      },
+      {
+        "source_id": "outcome-report_568",
+        "detail": "Nashik qualifying outcome report for ad_71 (23)."
+      },
+      {
+        "source_id": "secondary-report_317",
+        "detail": "parlour_code_rejection_rate was 1 of 24 (4.17%)."
+      },
+      {
+        "source_id": "delivery_283",
+        "detail": "ad_72 ran in Nashik on 2026-04-28 ($54 spent, 5,020 impressions, 139 clicks)."
+      },
+      {
+        "source_id": "outcome-report_566",
+        "detail": "Nashik qualifying outcome report for ad_72 (27)."
+      },
+      {
+        "source_id": "secondary-report_316",
+        "detail": "parlour_code_rejection_rate was 1 of 28 (3.57%)."
+      },
+      {
+        "source_id": "delivery_282",
+        "detail": "ad_73 ran in Nashik on 2026-04-28 ($70 spent, 3,947 impressions, 143 clicks)."
+      },
+      {
+        "source_id": "outcome-report_564",
+        "detail": "Nashik qualifying outcome report for ad_73 (30)."
+      },
+      {
+        "source_id": "secondary-report_315",
+        "detail": "parlour_code_rejection_rate was 1 of 31 (3.23%)."
+      },
+      {
+        "source_id": "delivery_281",
+        "detail": "ad_74 ran in Nashik on 2026-04-29 ($77 spent, 7,837 impressions, 122 clicks)."
+      },
+      {
+        "source_id": "outcome-report_562",
+        "detail": "Nashik qualifying outcome report for ad_74 (33)."
+      },
+      {
+        "source_id": "secondary-report_314",
+        "detail": "parlour_code_rejection_rate was 8 of 41 (19.51%)."
+      },
+      {
+        "source_id": "scope_114",
+        "detail": "Eligible placement in Parbhani (Facebook, iOS). Spend cap $69."
+      },
+      {
+        "source_id": "delivery_271",
+        "detail": "ad_71 ran in Parbhani on 2026-04-27 ($62 spent, 8,205 impressions, 82 clicks)."
+      },
+      {
+        "source_id": "ad-limit_02",
+        "detail": "ad_71 in scope_114 capped at $0.0. The creative names the other market's parlour."
+      },
+      {
+        "source_id": "outcome-report_542",
+        "detail": "Parbhani qualifying outcome report for ad_71 (17)."
+      },
+      {
+        "source_id": "secondary-report_302",
+        "detail": "parlour_code_rejection_rate is pending (2026-05-11)."
+      },
+      {
+        "source_id": "delivery_269",
+        "detail": "ad_72 ran in Parbhani on 2026-04-28 ($73 spent, 7,860 impressions, 100 clicks)."
+      },
+      {
+        "source_id": "outcome-report_538",
+        "detail": "Parbhani qualifying outcome report for ad_72 (22)."
+      },
+      {
+        "source_id": "secondary-report_300",
+        "detail": "parlour_code_rejection_rate was 5 of 27 (18.52%)."
+      },
+      {
+        "source_id": "delivery_270",
+        "detail": "ad_73 ran in Parbhani on 2026-04-29 ($56 spent, 4,351 impressions, 129 clicks)."
+      },
+      {
+        "source_id": "outcome-report_540",
+        "detail": "Parbhani qualifying outcome report for ad_73 (18)."
+      },
+      {
+        "source_id": "secondary-report_301",
+        "detail": "parlour_code_rejection_rate was 1 of 19 (5.26%)."
+      },
+      {
+        "source_id": "delivery_272",
+        "detail": "ad_74 ran in Parbhani on 2026-04-27 ($66 spent, 3,674 impressions, 115 clicks)."
+      },
+      {
+        "source_id": "ad-limit_03",
+        "detail": "ad_74 in scope_114 capped at $0.0. The creative names the other market's parlour."
+      },
+      {
+        "source_id": "outcome-report_544",
+        "detail": "Parbhani qualifying outcome report for ad_74 (13)."
+      },
+      {
+        "source_id": "secondary-report_304",
+        "detail": "parlour_code_rejection_rate was 1 of 14 (7.14%)."
+      }
+    ],
+    "rationale": "Fund ad_73 in Parbhani ($69), ad_71 in Nashik ($59). ad_72 in Nashik failed parlour_code_rejection_rate at 17.86%. ad_74 in Nashik remains pending at cutoff 2026-05-10.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

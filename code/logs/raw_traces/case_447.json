@@ -1,0 +1,346 @@
+{
+  "case_id": "case_447",
+  "campaign_id": "campaign_01",
+  "timestamp": "2026-12-13T08:50:34.514559+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_01",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_01",
+        "scope_id": "scope_929",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_05",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_05",
+        "scope_id": "scope_929",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_01",
+        "scope_id": "scope_930",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_05",
+        "scope_id": "scope_930",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_01",
+        "scope_id": "scope_931",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_05",
+        "scope_id": "scope_931",
+        "as_of": "2026-01-30"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_447",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_929"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.24,
+          "unit": "percent",
+          "numerator": 33,
+          "denominator": 357,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_929"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.59,
+          "unit": "percent",
+          "numerator": 28,
+          "denominator": 292,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "numerator": 51,
+          "denominator": 516,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 258,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_931"
+        },
+        "spend_usd": 693.0,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 168,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_931"
+        },
+        "spend_usd": 490.88,
+        "qualifying_outcomes": 116,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 200,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_447",
+        "detail": "cost_per_outcome objective, budget $120, guardrail kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30."
+      },
+      {
+        "source_id": "scope_929",
+        "detail": "Ineligible placement in New York City (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_1733",
+        "detail": "ad_01 ran in New York City on 2025-12-02 ($259.88 spent, 29,535 impressions, 805 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3644",
+        "detail": "New York City qualifying outcome report for ad_01 (68)."
+      },
+      {
+        "source_id": "secondary-report_1802",
+        "detail": "kit_eligibility_rejection_rate was 33 of 357 (9.24%)."
+      },
+      {
+        "source_id": "delivery_1734",
+        "detail": "ad_05 ran in New York City on 2025-12-02 ($259.88 spent, 25,276 impressions, 767 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3646",
+        "detail": "New York City qualifying outcome report for ad_05 (36)."
+      },
+      {
+        "source_id": "secondary-report_1803",
+        "detail": "kit_eligibility_rejection_rate was 28 of 292 (9.59%)."
+      },
+      {
+        "source_id": "scope_930",
+        "detail": "Eligible placement in New York City (Facebook, web). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_1735",
+        "detail": "ad_01 ran in New York City on 2025-12-02 ($259.88 spent, 33,481 impressions, 1456 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3648",
+        "detail": "New York City qualifying outcome report for ad_01 (32)."
+      },
+      {
+        "source_id": "secondary-report_1804",
+        "detail": "kit_eligibility_rejection_rate was 51 of 516 (9.88%)."
+      },
+      {
+        "source_id": "delivery_1736",
+        "detail": "ad_05 ran in New York City on 2025-12-02 ($259.88 spent, 24,180 impressions, 610 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3650",
+        "detail": "New York City qualifying outcome report for ad_05 (84)."
+      },
+      {
+        "source_id": "secondary-report_1805",
+        "detail": "kit_eligibility_rejection_rate was 27 of 258 (10.47%)."
+      },
+      {
+        "source_id": "scope_931",
+        "detail": "Ineligible placement in Chicago (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1737",
+        "detail": "ad_01 ran in Chicago on 2025-12-02 ($693 spent, 45,149 impressions, 590 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3652",
+        "detail": "Chicago qualifying outcome report for ad_01 (80)."
+      },
+      {
+        "source_id": "secondary-report_1806",
+        "detail": "kit_eligibility_rejection_rate was 16 of 168 (9.52%)."
+      },
+      {
+        "source_id": "delivery_1738",
+        "detail": "ad_05 ran in Chicago on 2025-12-02 ($490.88 spent, 29,640 impressions, 770 clicks)."
+      },
+      {
+        "source_id": "outcome-report_3654",
+        "detail": "Chicago qualifying outcome report for ad_05 (116)."
+      },
+      {
+        "source_id": "secondary-report_1807",
+        "detail": "kit_eligibility_rejection_rate was 20 of 200 (10.0%)."
+      }
+    ],
+    "rationale": "Fund ad_05 in New York City ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

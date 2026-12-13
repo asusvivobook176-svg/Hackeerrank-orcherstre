@@ -1,0 +1,217 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "timestamp": "2026-12-13T08:50:34.097070+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_24",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_24",
+        "scope_id": "scope_438",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_25",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_25",
+        "scope_id": "scope_438",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_24",
+        "scope_id": "scope_439",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_24",
+          "ad_25"
+        ],
+        "as_of": "2026-02-22"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_231",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "numerator": 18,
+          "denominator": 200,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "numerator": 12,
+          "denominator": 200,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_439"
+        },
+        "spend_usd": 313.98,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "numerator": 21,
+          "denominator": 300,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_231",
+        "detail": "cost_per_outcome objective, budget $140, guardrail failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+      },
+      {
+        "source_id": "scope_438",
+        "detail": "Eligible placement in United States (LinkedIn, iOS)."
+      },
+      {
+        "source_id": "delivery_980",
+        "detail": "ad_24 ran in United States on 2025-08-30 ($251.19 spent, 12,823 impressions, 561 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2010",
+        "detail": "United States qualifying outcome report for ad_24 (63)."
+      },
+      {
+        "source_id": "secondary-report_1049",
+        "detail": "failed_guide_delivery_rate was 18 of 200 (9.0%)."
+      },
+      {
+        "source_id": "delivery_981",
+        "detail": "ad_25 ran in United States on 2025-08-30 ($251.19 spent, 13,434 impressions, 433 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2012",
+        "detail": "United States qualifying outcome report for ad_25 (48)."
+      },
+      {
+        "source_id": "secondary-report_1050",
+        "detail": "failed_guide_delivery_rate was 12 of 200 (6.0%)."
+      },
+      {
+        "source_id": "scope_439",
+        "detail": "Ineligible placement in Canada (LinkedIn, Android)."
+      },
+      {
+        "source_id": "delivery_982",
+        "detail": "ad_24 ran in Canada on 2025-08-18 ($313.98 spent, 22,995 impressions, 725 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2014",
+        "detail": "Canada qualifying outcome report for ad_24 (81)."
+      },
+      {
+        "source_id": "secondary-report_1051",
+        "detail": "failed_guide_delivery_rate was 21 of 300 (7.0%)."
+      }
+    ],
+    "rationale": "Fund ad_25 in United States ($140). ad_24 in United States failed failed_guide_delivery_rate at 9.0%.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

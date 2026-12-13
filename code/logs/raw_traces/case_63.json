@@ -1,0 +1,232 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "timestamp": "2026-12-13T08:50:33.782925+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_28",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_345",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_29",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_29",
+        "scope_id": "scope_345",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_28",
+        "scope_id": "scope_346",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_28",
+          "ad_29"
+        ],
+        "as_of": "2026-03-13"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_63",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 131
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 14
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 468,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 268,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_346"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 372,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_63",
+        "detail": "max_confirmed_outcomes objective, budget $145, guardrail number_transfer_failure_rate <= 10%, cutoff 2026-03-13."
+      },
+      {
+        "source_id": "scope_345",
+        "detail": "Eligible placement in Dallas–Fort Worth (Instagram, iOS)."
+      },
+      {
+        "source_id": "delivery_837",
+        "detail": "ad_28 ran in Dallas–Fort Worth on 2026-02-13 ($414.16 spent, 31,024 impressions, 1242 clicks)."
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "ad_28 in scope_345 capped at $131.0. Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_1679",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_28 (88)."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "number_transfer_failure_rate was 36 of 468 (7.69%)."
+      },
+      {
+        "source_id": "delivery_838",
+        "detail": "ad_29 ran in Dallas–Fort Worth on 2026-02-13 ($414.16 spent, 28,937 impressions, 958 clicks)."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "ad_29 in scope_345 capped at $62.0. Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_29 (64)."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "number_transfer_failure_rate was 20 of 268 (7.46%)."
+      },
+      {
+        "source_id": "scope_346",
+        "detail": "Ineligible placement in Monterrey (Instagram, Android)."
+      },
+      {
+        "source_id": "delivery_839",
+        "detail": "ad_28 ran in Monterrey on 2026-02-13 ($414.16 spent, 34,935 impressions, 827 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1684",
+        "detail": "Monterrey qualifying outcome report for ad_28 (108)."
+      },
+      {
+        "source_id": "secondary-report_908",
+        "detail": "number_transfer_failure_rate was 27 of 372 (7.26%)."
+      }
+    ],
+    "rationale": "Fund ad_28 in Dallas–Fort Worth ($131), ad_29 in Dallas–Fort Worth ($14).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

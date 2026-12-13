@@ -1,0 +1,232 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "timestamp": "2026-12-13T08:50:34.249801+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_41",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_41",
+        "scope_id": "scope_480",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_42",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_42",
+        "scope_id": "scope_480",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_41",
+        "scope_id": "scope_481",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_41",
+          "ad_42"
+        ],
+        "as_of": "2026-03-26"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_307",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "allocation_usd": 85
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 190,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "numerator": 81,
+          "denominator": 1062,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "numerator": 60,
+          "denominator": 810,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_481"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 240,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "numerator": 52,
+          "denominator": 741,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_307",
+        "detail": "max_confirmed_outcomes objective, budget $160, guardrail eligible_fold8_return_rate <= 10%, cutoff 2026-03-26."
+      },
+      {
+        "source_id": "scope_480",
+        "detail": "Eligible placement in California (YouTube, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_1045",
+        "detail": "ad_41 ran in California on 2026-03-12 ($1041.5 spent, 98,907 impressions, 2633 clicks)."
+      },
+      {
+        "source_id": "ad-limit_716",
+        "detail": "ad_41 in scope_480 capped at $75.0. Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2161",
+        "detail": "California qualifying outcome report for ad_41 (190)."
+      },
+      {
+        "source_id": "secondary-report_1114",
+        "detail": "eligible_fold8_return_rate was 81 of 1062 (7.63%)."
+      },
+      {
+        "source_id": "delivery_1046",
+        "detail": "ad_42 ran in California on 2026-03-12 ($1041.5 spent, 94,006 impressions, 3290 clicks)."
+      },
+      {
+        "source_id": "ad-limit_718",
+        "detail": "ad_42 in scope_480 capped at $151.0. Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "outcome-report_2163",
+        "detail": "California qualifying outcome report for ad_42 (130)."
+      },
+      {
+        "source_id": "secondary-report_1115",
+        "detail": "eligible_fold8_return_rate was 60 of 810 (7.41%)."
+      },
+      {
+        "source_id": "scope_481",
+        "detail": "Ineligible placement in Seoul (YouTube, Android)."
+      },
+      {
+        "source_id": "delivery_1047",
+        "detail": "ad_41 ran in Seoul on 2026-03-12 ($1041.5 spent, 104,060 impressions, 1977 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2166",
+        "detail": "Seoul qualifying outcome report for ad_41 (240)."
+      },
+      {
+        "source_id": "secondary-report_1116",
+        "detail": "eligible_fold8_return_rate was 52 of 741 (7.02%)."
+      }
+    ],
+    "rationale": "Fund ad_41 in California ($75), ad_42 in California ($85).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

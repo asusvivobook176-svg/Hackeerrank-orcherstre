@@ -1,0 +1,245 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-13T08:50:33.868407+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_172",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_172",
+        "scope_id": "scope_204",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_204",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_86",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_86",
+        "scope_id": "scope_205",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_172",
+          "ad_85",
+          "ad_86"
+        ],
+        "as_of": "2026-11-20"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_112",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "numerator": 80,
+          "denominator": 904,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "numerator": 55,
+          "denominator": 605,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_205"
+        },
+        "spend_usd": 733.6,
+        "qualifying_outcomes": 264,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.28,
+          "unit": "percent",
+          "numerator": 72,
+          "denominator": 776,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Flipkart treatment in Hyderabad. The caption opens with “Check delivery for your PIN code before browsing the first-order offer.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Flipkart treatment ran on Google display in Hyderabad on 2026-07-25."
+        ],
+        "finding": "arm_01: $863.12 spend, 112 outcomes ($7.71), first_order_delivery_failure_rate 9.09% (55/605); arm_02: $863.12 spend, 224 outcomes ($3.85), first_order_delivery_failure_rate 8.85% (80/904)"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_112",
+        "detail": "cost_per_outcome objective, budget $120, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+      },
+      {
+        "source_id": "scope_204",
+        "detail": "Eligible placement in Hyderabad (Google Ads, iOS). Spend cap $120."
+      },
+      {
+        "source_id": "delivery_641",
+        "detail": "ad_172 ran in Hyderabad on 2026-07-25 ($863.12 spent, 135,908 impressions, 3629 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1338",
+        "detail": "Hyderabad qualifying outcome report for ad_172 (224)."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "first_order_delivery_failure_rate was 80 of 904 (8.85%)."
+      },
+      {
+        "source_id": "delivery_640",
+        "detail": "ad_85 ran in Hyderabad on 2026-07-25 ($863.12 spent, 135,908 impressions, 3267 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1336",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (112)."
+      },
+      {
+        "source_id": "secondary-report_734",
+        "detail": "first_order_delivery_failure_rate was 55 of 605 (9.09%)."
+      },
+      {
+        "source_id": "scope_205",
+        "detail": "Ineligible placement in Pune (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_642",
+        "detail": "ad_86 ran in Pune on 2026-07-25 ($733.6 spent, 157,678 impressions, 4072 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1340",
+        "detail": "Pune qualifying outcome report for ad_86 (264)."
+      },
+      {
+        "source_id": "secondary-report_736",
+        "detail": "first_order_delivery_failure_rate was 72 of 776 (9.28%)."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-08-03: This is the Flipkart treatment in Hyderabad. The caption opens with “Check delivery for your PIN code before browsing the first-order offer.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”."
+      }
+    ],
+    "rationale": "Fund ad_172 in Hyderabad ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

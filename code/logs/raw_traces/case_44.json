@@ -1,0 +1,168 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "timestamp": "2026-12-13T08:50:33.746725+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_50",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_50",
+        "scope_id": "scope_1380",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_51",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_51",
+        "scope_id": "scope_1380",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_50",
+          "ad_51"
+        ],
+        "as_of": "2026-12-16"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_44",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 3624.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.29,
+          "unit": "percent",
+          "numerator": 18,
+          "denominator": 420,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 3224.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 496,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_44",
+        "detail": "net_value objective, budget $125, guardrail late_gift_delivery_rate <= 8%, cutoff 2026-12-16."
+      },
+      {
+        "source_id": "scope_1380",
+        "detail": "Eligible placement in Northeast (Instagram, iOS). Spend cap $125."
+      },
+      {
+        "source_id": "delivery_2374",
+        "detail": "ad_50 ran in Northeast on 2026-12-02 ($775.1 spent, 61,271 impressions, 1947 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4984",
+        "detail": "Northeast qualifying outcome report for ad_50 (200)."
+      },
+      {
+        "source_id": "secondary-report_2385",
+        "detail": "late_gift_delivery_rate was 18 of 420 (4.29%)."
+      },
+      {
+        "source_id": "delivery_2375",
+        "detail": "ad_51 ran in Northeast on 2026-12-02 ($775.1 spent, 58,277 impressions, 1984 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4986",
+        "detail": "Northeast qualifying outcome report for ad_51 (160)."
+      },
+      {
+        "source_id": "secondary-report_2386",
+        "detail": "late_gift_delivery_rate was 24 of 496 (4.84%)."
+      }
+    ],
+    "rationale": "Fund ad_50 in Northeast ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

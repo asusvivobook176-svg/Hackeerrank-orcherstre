@@ -1,0 +1,814 @@
+{
+  "case_id": "case_29",
+  "campaign_id": "campaign_28",
+  "timestamp": "2026-12-12T16:07:43.751260+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_131",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_47",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_132",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_47",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_133",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_133",
+        "scope_id": "scope_47",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_134",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_134",
+        "scope_id": "scope_47",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_55",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_55",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_133",
+        "scope_id": "scope_55",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_134",
+        "scope_id": "scope_55",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_80",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_80",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_133",
+        "scope_id": "scope_80",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_134",
+        "scope_id": "scope_80",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_131",
+        "scope_id": "scope_95",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_132",
+        "scope_id": "scope_95",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_133",
+        "scope_id": "scope_95",
+        "as_of": "2026-09-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_134",
+        "scope_id": "scope_95",
+        "as_of": "2026-09-08"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_29",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "allocation_usd": 96
+      }
+    ],
+    "unallocated_budget_usd": 49,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_47"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 88.89,
+          "unit": "percent",
+          "numerator": 8,
+          "denominator": 9,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_47"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 93.75,
+          "unit": "percent",
+          "numerator": 15,
+          "denominator": 16,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_133",
+        "scope": {
+          "scope_id": "scope_47"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_47"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 80.0,
+          "unit": "percent",
+          "numerator": 16,
+          "denominator": 20,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 93.75,
+          "unit": "percent",
+          "numerator": 15,
+          "denominator": 16,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_133",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 80.95,
+          "unit": "percent",
+          "numerator": 17,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 87.5,
+          "unit": "percent",
+          "numerator": 7,
+          "denominator": 8,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_80"
+        },
+        "spend_usd": 79.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 95.24,
+          "unit": "percent",
+          "numerator": 20,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_80"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 81.25,
+          "unit": "percent",
+          "numerator": 26,
+          "denominator": 32,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_133",
+        "scope": {
+          "scope_id": "scope_80"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 94.44,
+          "unit": "percent",
+          "numerator": 17,
+          "denominator": 18,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_80"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 96.15,
+          "unit": "percent",
+          "numerator": 25,
+          "denominator": 26,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_95"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 95.0,
+          "unit": "percent",
+          "numerator": 19,
+          "denominator": 20,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_95"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 95.45,
+          "unit": "percent",
+          "numerator": 21,
+          "denominator": 22,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_133",
+        "scope": {
+          "scope_id": "scope_95"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 81.82,
+          "unit": "percent",
+          "numerator": 27,
+          "denominator": 33,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_95"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 96.0,
+          "unit": "percent",
+          "numerator": 24,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_29",
+        "detail": "cost_per_outcome objective, budget $145, guardrail sandbox_publish_verification_rate >= 90%, cutoff 2026-09-08."
+      },
+      {
+        "source_id": "scope_47",
+        "detail": "Eligible placement in New York (Facebook, web). Spend cap $0."
+      },
+      {
+        "source_id": "delivery_480",
+        "detail": "ad_131 ran in New York on 2026-08-27 ($61 spent, 8,615 impressions, 67 clicks)."
+      },
+      {
+        "source_id": "outcome-report_960",
+        "detail": "New York qualifying outcome report for ad_131 (8)."
+      },
+      {
+        "source_id": "secondary-report_537",
+        "detail": "sandbox_publish_verification_rate was 8 of 9 (88.89%)."
+      },
+      {
+        "source_id": "delivery_478",
+        "detail": "ad_132 ran in New York on 2026-08-26 ($51 spent, 3,925 impressions, 99 clicks)."
+      },
+      {
+        "source_id": "outcome-report_956",
+        "detail": "New York qualifying outcome report for ad_132 (15)."
+      },
+      {
+        "source_id": "secondary-report_534",
+        "detail": "sandbox_publish_verification_rate was 15 of 16 (93.75%)."
+      },
+      {
+        "source_id": "delivery_479",
+        "detail": "ad_133 ran in New York on 2026-08-26 ($56 spent, 5,028 impressions, 135 clicks)."
+      },
+      {
+        "source_id": "outcome-report_958",
+        "detail": "New York qualifying outcome report for ad_133 (11)."
+      },
+      {
+        "source_id": "secondary-report_535",
+        "detail": "sandbox_publish_verification_rate is pending (2026-09-09)."
+      },
+      {
+        "source_id": "delivery_477",
+        "detail": "ad_134 ran in New York on 2026-08-26 ($80 spent, 4,381 impressions, 95 clicks)."
+      },
+      {
+        "source_id": "outcome-report_954",
+        "detail": "New York qualifying outcome report for ad_134 (16)."
+      },
+      {
+        "source_id": "secondary-report_533",
+        "detail": "sandbox_publish_verification_rate was 16 of 20 (80.0%)."
+      },
+      {
+        "source_id": "scope_55",
+        "detail": "Eligible placement in Texas (Facebook, web). Spend cap $96."
+      },
+      {
+        "source_id": "delivery_471",
+        "detail": "ad_131 ran in Texas on 2026-08-26 ($52 spent, 8,634 impressions, 74 clicks)."
+      },
+      {
+        "source_id": "outcome-report_942",
+        "detail": "Texas qualifying outcome report for ad_131 (10)."
+      },
+      {
+        "source_id": "secondary-report_526",
+        "detail": "sandbox_publish_verification_rate is pending (2026-09-09)."
+      },
+      {
+        "source_id": "delivery_470",
+        "detail": "ad_132 ran in Texas on 2026-08-26 ($60 spent, 2,940 impressions, 139 clicks)."
+      },
+      {
+        "source_id": "outcome-report_940",
+        "detail": "Texas qualifying outcome report for ad_132 (15)."
+      },
+      {
+        "source_id": "secondary-report_525",
+        "detail": "sandbox_publish_verification_rate was 15 of 16 (93.75%)."
+      },
+      {
+        "source_id": "delivery_469",
+        "detail": "ad_133 ran in Texas on 2026-08-28 ($51 spent, 8,453 impressions, 57 clicks)."
+      },
+      {
+        "source_id": "outcome-report_938",
+        "detail": "Texas qualifying outcome report for ad_133 (17)."
+      },
+      {
+        "source_id": "secondary-report_524",
+        "detail": "sandbox_publish_verification_rate was 17 of 21 (80.95%)."
+      },
+      {
+        "source_id": "delivery_472",
+        "detail": "ad_134 ran in Texas on 2026-08-28 ($73 spent, 9,145 impressions, 128 clicks)."
+      },
+      {
+        "source_id": "outcome-report_944",
+        "detail": "Texas qualifying outcome report for ad_134 (7)."
+      },
+      {
+        "source_id": "secondary-report_528",
+        "detail": "sandbox_publish_verification_rate was 7 of 8 (87.5%)."
+      },
+      {
+        "source_id": "scope_80",
+        "detail": "Ineligible placement in Dublin (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_475",
+        "detail": "ad_131 ran in Dublin on 2026-08-26 ($79 spent, 6,921 impressions, 167 clicks)."
+      },
+      {
+        "source_id": "outcome-report_950",
+        "detail": "Dublin qualifying outcome report for ad_131 (20)."
+      },
+      {
+        "source_id": "secondary-report_531",
+        "detail": "sandbox_publish_verification_rate was 20 of 21 (95.24%)."
+      },
+      {
+        "source_id": "delivery_473",
+        "detail": "ad_132 ran in Dublin on 2026-08-28 ($69 spent, 6,258 impressions, 128 clicks)."
+      },
+      {
+        "source_id": "outcome-report_946",
+        "detail": "Dublin qualifying outcome report for ad_132 (26)."
+      },
+      {
+        "source_id": "secondary-report_529",
+        "detail": "sandbox_publish_verification_rate was 26 of 32 (81.25%)."
+      },
+      {
+        "source_id": "delivery_476",
+        "detail": "ad_133 ran in Dublin on 2026-08-26 ($58 spent, 5,820 impressions, 178 clicks)."
+      },
+      {
+        "source_id": "outcome-report_952",
+        "detail": "Dublin qualifying outcome report for ad_133 (17)."
+      },
+      {
+        "source_id": "secondary-report_532",
+        "detail": "sandbox_publish_verification_rate was 17 of 18 (94.44%)."
+      },
+      {
+        "source_id": "delivery_474",
+        "detail": "ad_134 ran in Dublin on 2026-08-28 ($59 spent, 4,056 impressions, 156 clicks)."
+      },
+      {
+        "source_id": "outcome-report_948",
+        "detail": "Dublin qualifying outcome report for ad_134 (25)."
+      },
+      {
+        "source_id": "secondary-report_530",
+        "detail": "sandbox_publish_verification_rate was 25 of 26 (96.15%)."
+      },
+      {
+        "source_id": "scope_95",
+        "detail": "Ineligible placement in Mexico City (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_484",
+        "detail": "ad_131 ran in Mexico City on 2026-08-26 ($77 spent, 8,298 impressions, 168 clicks)."
+      },
+      {
+        "source_id": "outcome-report_968",
+        "detail": "Mexico City qualifying outcome report for ad_131 (19)."
+      },
+      {
+        "source_id": "secondary-report_541",
+        "detail": "sandbox_publish_verification_rate was 19 of 20 (95.0%)."
+      },
+      {
+        "source_id": "delivery_483",
+        "detail": "ad_132 ran in Mexico City on 2026-08-26 ($75 spent, 4,334 impressions, 149 clicks)."
+      },
+      {
+        "source_id": "outcome-report_966",
+        "detail": "Mexico City qualifying outcome report for ad_132 (21)."
+      },
+      {
+        "source_id": "secondary-report_540",
+        "detail": "sandbox_publish_verification_rate was 21 of 22 (95.45%)."
+      },
+      {
+        "source_id": "delivery_481",
+        "detail": "ad_133 ran in Mexico City on 2026-08-26 ($55 spent, 3,973 impressions, 158 clicks)."
+      },
+      {
+        "source_id": "outcome-report_962",
+        "detail": "Mexico City qualifying outcome report for ad_133 (27)."
+      },
+      {
+        "source_id": "secondary-report_538",
+        "detail": "sandbox_publish_verification_rate was 27 of 33 (81.82%)."
+      },
+      {
+        "source_id": "delivery_482",
+        "detail": "ad_134 ran in Mexico City on 2026-08-27 ($56 spent, 4,952 impressions, 195 clicks)."
+      },
+      {
+        "source_id": "outcome-report_964",
+        "detail": "Mexico City qualifying outcome report for ad_134 (24)."
+      },
+      {
+        "source_id": "secondary-report_539",
+        "detail": "sandbox_publish_verification_rate was 24 of 25 (96.0%)."
+      }
+    ],
+    "rationale": "Fund ad_132 in Texas ($96). ad_131 in New York failed sandbox_publish_verification_rate at 88.89%. ad_133 in New York remains pending at cutoff 2026-09-08. Leave $49 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

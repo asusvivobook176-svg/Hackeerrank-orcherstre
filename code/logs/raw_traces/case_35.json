@@ -1,0 +1,166 @@
+{
+  "case_id": "case_35",
+  "campaign_id": "campaign_17",
+  "timestamp": "2026-12-12T16:07:43.766560+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_75",
+        "as_of": "2026-04-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_75",
+        "scope_id": "scope_126",
+        "as_of": "2026-04-15"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_76",
+        "as_of": "2026-04-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_76",
+        "scope_id": "scope_126",
+        "as_of": "2026-04-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_35",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 20,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 45.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 2,
+          "denominator": 20,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "numerator": 2,
+          "denominator": 20,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_35",
+        "detail": "cost_per_outcome objective, budget $70, guardrail dealer_no_show_rate <= 18%, cutoff 2026-04-15."
+      },
+      {
+        "source_id": "scope_126",
+        "detail": "Eligible placement in West Midlands (Facebook, Android). Spend cap $70."
+      },
+      {
+        "source_id": "delivery_521",
+        "detail": "ad_75 ran in West Midlands on 2026-04-05 ($45 spent, 6,000 impressions, 150 clicks)."
+      },
+      {
+        "source_id": "ad-limit_07",
+        "detail": "ad_75 in scope_126 capped at $0.0. The dealer on this route has no remaining eligible appointments."
+      },
+      {
+        "source_id": "outcome-report_1042",
+        "detail": "West Midlands qualifying outcome report for ad_75 (15)."
+      },
+      {
+        "source_id": "secondary-report_582",
+        "detail": "dealer_no_show_rate was 2 of 20 (10.0%)."
+      },
+      {
+        "source_id": "delivery_522",
+        "detail": "ad_76 ran in West Midlands on 2026-04-05 ($60 spent, 6,000 impressions, 150 clicks)."
+      },
+      {
+        "source_id": "ad-limit_08",
+        "detail": "ad_76 in scope_126 capped at $50.0. The dealer can support $50 of additional spend in this window."
+      },
+      {
+        "source_id": "outcome-report_1044",
+        "detail": "West Midlands qualifying outcome report for ad_76 (12)."
+      },
+      {
+        "source_id": "secondary-report_583",
+        "detail": "dealer_no_show_rate was 2 of 20 (10.0%)."
+      }
+    ],
+    "rationale": "Fund ad_76 in West Midlands ($50). Leave $20 unallocated due to spend caps or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

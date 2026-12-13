@@ -1,0 +1,217 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "timestamp": "2026-12-13T08:50:34.322598+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_81",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_81",
+        "scope_id": "scope_500",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_82",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_82",
+        "scope_id": "scope_500",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_81",
+        "scope_id": "scope_501",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_81",
+          "ad_82"
+        ],
+        "as_of": "2026-07-03"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_343",
+    "allocations_json": [],
+    "unallocated_budget_usd": 160,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": -823.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "numerator": 52,
+          "denominator": 650,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "value": -785.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "numerator": 48,
+          "denominator": 664,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_501"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "net_value",
+          "value": -855.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "numerator": 56,
+          "denominator": 768,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_343",
+        "detail": "net_value objective, budget $160, guardrail substitution_rate <= 10%, cutoff 2026-07-03."
+      },
+      {
+        "source_id": "scope_500",
+        "detail": "Eligible placement in Atlanta (Facebook, iOS). Spend cap $160."
+      },
+      {
+        "source_id": "delivery_1075",
+        "detail": "ad_81 ran in Atlanta on 2026-06-20 ($683.04 spent, 44,410 impressions, 1324 clicks)."
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "ad_81 in scope_500 capped at $160.0. Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2230",
+        "detail": "Atlanta qualifying outcome report for ad_81 (176)."
+      },
+      {
+        "source_id": "secondary-report_1144",
+        "detail": "substitution_rate was 52 of 650 (8.0%)."
+      },
+      {
+        "source_id": "delivery_1076",
+        "detail": "ad_82 ran in Atlanta on 2026-06-20 ($683.04 spent, 41,741 impressions, 1628 clicks)."
+      },
+      {
+        "source_id": "ad-limit_757",
+        "detail": "ad_82 in scope_500 capped at $160.0. Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "outcome-report_2232",
+        "detail": "Atlanta qualifying outcome report for ad_82 (128)."
+      },
+      {
+        "source_id": "secondary-report_1145",
+        "detail": "substitution_rate was 48 of 664 (7.23%)."
+      },
+      {
+        "source_id": "scope_501",
+        "detail": "Ineligible placement in Monterrey (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_1077",
+        "detail": "ad_81 ran in Monterrey on 2026-06-20 ($683.04 spent, 49,991 impressions, 2047 clicks)."
+      },
+      {
+        "source_id": "outcome-report_2235",
+        "detail": "Monterrey qualifying outcome report for ad_81 (216)."
+      },
+      {
+        "source_id": "secondary-report_1146",
+        "detail": "substitution_rate was 56 of 768 (7.29%)."
+      }
+    ],
+    "rationale": "No eligible placement met both confirmed net_value and substitution_rate <= 10% by 2026-07-03; leave $160 unallocated.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

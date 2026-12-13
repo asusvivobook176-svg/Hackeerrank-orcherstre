@@ -1,0 +1,139 @@
+{
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "timestamp": "2026-12-12T16:07:43.765504+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_13",
+        "as_of": "2026-06-15"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_13",
+        "scope_id": "scope_125",
+        "as_of": "2026-06-15"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_13"
+        ],
+        "as_of": "2026-06-15"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_34",
+    "allocations_json": [],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 42,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "reference": "00:04–00:07.8",
+        "proposed_change": "Open with the 00:04–00:07.8 segment (5.28% CTA rate, 29/549 starts vs 0.71% opening).",
+        "source_id": "video-segment_473"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_13 opening",
+          "ad_13 opening at 00:04–00:07.8"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps seven_day_uninstall_rate <= 10% after both arms settle."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_34",
+        "detail": "cost_per_outcome objective, budget $0, guardrail seven_day_uninstall_rate <= 10%, cutoff 2026-06-15."
+      },
+      {
+        "source_id": "scope_125",
+        "detail": "Eligible placement in Seattle (Facebook, iOS). Spend cap $0."
+      },
+      {
+        "source_id": "delivery_520",
+        "detail": "ad_13 ran in Seattle on 2026-06-05 ($54 spent, 6,000 impressions, 150 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1040",
+        "detail": "Seattle qualifying outcome report for ad_13 (9)."
+      },
+      {
+        "source_id": "secondary-report_581",
+        "detail": "seven_day_uninstall_rate was 3 of 42 (7.14%)."
+      },
+      {
+        "source_id": "video-segment_473",
+        "detail": "Segment 00:04–00:07.8 of ad_13 (delivery_520) logged 29 CTA clicks on 549 starts."
+      }
+    ],
+    "rationale": "Rollout budget is $0; hold spend and run the proposed test.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

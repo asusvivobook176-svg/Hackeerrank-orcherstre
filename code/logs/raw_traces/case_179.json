@@ -1,0 +1,217 @@
+{
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "timestamp": "2026-12-13T08:50:34.002658+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_09",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_09",
+        "scope_id": "scope_409",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_11",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_11",
+        "scope_id": "scope_409",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_09",
+        "scope_id": "scope_410",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_09",
+          "ad_11"
+        ],
+        "as_of": "2026-12-20"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_179",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "spend_usd": 870.39,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 600,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "spend_usd": 870.39,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 30,
+          "denominator": 750,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_410"
+        },
+        "spend_usd": 1088.01,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 252,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "numerator": 45,
+          "denominator": 900,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_179",
+        "detail": "max_confirmed_outcomes objective, budget $125, guardrail late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+      },
+      {
+        "source_id": "scope_409",
+        "detail": "Eligible placement in Twin Cities (Google Ads, iOS)."
+      },
+      {
+        "source_id": "delivery_937",
+        "detail": "ad_09 ran in Twin Cities on 2026-12-09 ($870.39 spent, 90,464 impressions, 1318 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1913",
+        "detail": "Twin Cities qualifying outcome report for ad_09 (198)."
+      },
+      {
+        "source_id": "secondary-report_1006",
+        "detail": "late_gift_fulfillment_rate was 36 of 600 (6.0%)."
+      },
+      {
+        "source_id": "delivery_938",
+        "detail": "ad_11 ran in Twin Cities on 2026-12-09 ($870.39 spent, 86,673 impressions, 2998 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1915",
+        "detail": "Twin Cities qualifying outcome report for ad_11 (153)."
+      },
+      {
+        "source_id": "secondary-report_1007",
+        "detail": "late_gift_fulfillment_rate was 30 of 750 (4.0%)."
+      },
+      {
+        "source_id": "scope_410",
+        "detail": "Ineligible placement in Chicago (Google Ads, Android)."
+      },
+      {
+        "source_id": "delivery_939",
+        "detail": "ad_09 ran in Chicago on 2026-11-27 ($1088.01 spent, 106,733 impressions, 2961 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1917",
+        "detail": "Chicago qualifying outcome report for ad_09 (252)."
+      },
+      {
+        "source_id": "secondary-report_1008",
+        "detail": "late_gift_fulfillment_rate was 45 of 900 (5.0%)."
+      }
+    ],
+    "rationale": "Fund ad_09 in Twin Cities ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

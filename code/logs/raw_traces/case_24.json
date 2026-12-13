@@ -1,0 +1,865 @@
+{
+  "case_id": "case_24",
+  "campaign_id": "campaign_23",
+  "timestamp": "2026-12-12T16:07:43.724360+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_107",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_107",
+        "scope_id": "scope_19",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_108",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_108",
+        "scope_id": "scope_19",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_111",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_111",
+        "scope_id": "scope_19",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_112",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_112",
+        "scope_id": "scope_19",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_107",
+        "scope_id": "scope_38",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_108",
+        "scope_id": "scope_38",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_111",
+        "scope_id": "scope_38",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_112",
+        "scope_id": "scope_38",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_107",
+        "scope_id": "scope_66",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_108",
+        "scope_id": "scope_66",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_111",
+        "scope_id": "scope_66",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_112",
+        "scope_id": "scope_66",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_107",
+        "scope_id": "scope_83",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_108",
+        "scope_id": "scope_83",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_111",
+        "scope_id": "scope_83",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_112",
+        "scope_id": "scope_83",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_107",
+          "ad_108",
+          "ad_111",
+          "ad_112"
+        ],
+        "as_of": "2026-10-08"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_24",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "allocation_usd": 84
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "allocation_usd": 93
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_19"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 29,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_19"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 26,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_111",
+        "scope": {
+          "scope_id": "scope_19"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_112",
+        "scope": {
+          "scope_id": "scope_19"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 29,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 19.44,
+          "unit": "percent",
+          "numerator": 7,
+          "denominator": 36,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 30,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 17.39,
+          "unit": "percent",
+          "numerator": 4,
+          "denominator": 23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_111",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 12,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_112",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_111",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "numerator": 5,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_112",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "spend_usd": 74.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 12,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_83"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 28,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_83"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 18.92,
+          "unit": "percent",
+          "numerator": 7,
+          "denominator": 37,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_111",
+        "scope": {
+          "scope_id": "scope_83"
+        },
+        "spend_usd": 78.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_112",
+        "scope": {
+          "scope_id": "scope_83"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 25,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_112",
+        "element": "video opening",
+        "reference": "00:04.0–00:06.3",
+        "proposed_change": "Open with the 00:04.0–00:06.3 segment (1.98% CTA rate, 7/354 starts vs 1.11% opening).",
+        "source_id": "video-segment_260"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_112 opening",
+          "ad_112 opening at 00:04.0–00:06.3"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps test_checkout_misrouting_rate <= 4% after both arms settle."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_24",
+        "detail": "cost_per_outcome objective, budget $177, guardrail test_checkout_misrouting_rate <= 4%, cutoff 2026-10-08."
+      },
+      {
+        "source_id": "scope_19",
+        "detail": "Ineligible placement in Dublin (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_402",
+        "detail": "ad_107 ran in Dublin on 2026-09-25 ($59 spent, 7,753 impressions, 194 clicks)."
+      },
+      {
+        "source_id": "outcome-report_804",
+        "detail": "Dublin qualifying outcome report for ad_107 (28)."
+      },
+      {
+        "source_id": "secondary-report_449",
+        "detail": "test_checkout_misrouting_rate was 1 of 29 (3.45%)."
+      },
+      {
+        "source_id": "delivery_403",
+        "detail": "ad_108 ran in Dublin on 2026-09-26 ($69 spent, 4,093 impressions, 163 clicks)."
+      },
+      {
+        "source_id": "outcome-report_806",
+        "detail": "Dublin qualifying outcome report for ad_108 (25)."
+      },
+      {
+        "source_id": "secondary-report_450",
+        "detail": "test_checkout_misrouting_rate was 1 of 26 (3.85%)."
+      },
+      {
+        "source_id": "delivery_404",
+        "detail": "ad_111 ran in Dublin on 2026-09-26 ($51 spent, 7,607 impressions, 97 clicks)."
+      },
+      {
+        "source_id": "outcome-report_808",
+        "detail": "Dublin qualifying outcome report for ad_111 (20)."
+      },
+      {
+        "source_id": "secondary-report_451",
+        "detail": "test_checkout_misrouting_rate was 1 of 21 (4.76%)."
+      },
+      {
+        "source_id": "delivery_401",
+        "detail": "ad_112 ran in Dublin on 2026-09-27 ($60 spent, 5,206 impressions, 114 clicks)."
+      },
+      {
+        "source_id": "outcome-report_802",
+        "detail": "Dublin qualifying outcome report for ad_112 (29)."
+      },
+      {
+        "source_id": "secondary-report_448",
+        "detail": "test_checkout_misrouting_rate was 7 of 36 (19.44%)."
+      },
+      {
+        "source_id": "scope_38",
+        "detail": "Eligible placement in US Eastern (Facebook, web). Spend cap $84."
+      },
+      {
+        "source_id": "delivery_390",
+        "detail": "ad_107 ran in US Eastern on 2026-09-26 ($51 spent, 2,953 impressions, 104 clicks)."
+      },
+      {
+        "source_id": "outcome-report_780",
+        "detail": "US Eastern qualifying outcome report for ad_107 (17)."
+      },
+      {
+        "source_id": "secondary-report_435",
+        "detail": "test_checkout_misrouting_rate was 0 of 30 (0.0%)."
+      },
+      {
+        "source_id": "delivery_389",
+        "detail": "ad_108 ran in US Eastern on 2026-09-26 ($80 spent, 3,794 impressions, 106 clicks)."
+      },
+      {
+        "source_id": "outcome-report_778",
+        "detail": "US Eastern qualifying outcome report for ad_108 (19)."
+      },
+      {
+        "source_id": "secondary-report_434",
+        "detail": "test_checkout_misrouting_rate was 4 of 23 (17.39%)."
+      },
+      {
+        "source_id": "delivery_392",
+        "detail": "ad_111 ran in US Eastern on 2026-09-25 ($73 spent, 5,164 impressions, 63 clicks)."
+      },
+      {
+        "source_id": "outcome-report_784",
+        "detail": "US Eastern qualifying outcome report for ad_111 (11)."
+      },
+      {
+        "source_id": "secondary-report_438",
+        "detail": "test_checkout_misrouting_rate was 1 of 12 (8.33%)."
+      },
+      {
+        "source_id": "delivery_391",
+        "detail": "ad_112 ran in US Eastern on 2026-09-25 ($82 spent, 4,559 impressions, 151 clicks)."
+      },
+      {
+        "source_id": "outcome-report_782",
+        "detail": "US Eastern qualifying outcome report for ad_112 (13)."
+      },
+      {
+        "source_id": "secondary-report_436",
+        "detail": "test_checkout_misrouting_rate is pending (2026-10-09)."
+      },
+      {
+        "source_id": "scope_66",
+        "detail": "Eligible placement in US Pacific (Facebook, web). Spend cap $98."
+      },
+      {
+        "source_id": "delivery_399",
+        "detail": "ad_107 ran in US Pacific on 2026-09-26 ($71 spent, 2,916 impressions, 83 clicks)."
+      },
+      {
+        "source_id": "outcome-report_798",
+        "detail": "US Pacific qualifying outcome report for ad_107 (14)."
+      },
+      {
+        "source_id": "secondary-report_445",
+        "detail": "test_checkout_misrouting_rate is pending (2026-10-09)."
+      },
+      {
+        "source_id": "delivery_398",
+        "detail": "ad_108 ran in US Pacific on 2026-09-26 ($82 spent, 5,254 impressions, 147 clicks)."
+      },
+      {
+        "source_id": "outcome-report_796",
+        "detail": "US Pacific qualifying outcome report for ad_108 (17)."
+      },
+      {
+        "source_id": "secondary-report_444",
+        "detail": "test_checkout_misrouting_rate was 1 of 28 (3.57%)."
+      },
+      {
+        "source_id": "delivery_397",
+        "detail": "ad_111 ran in US Pacific on 2026-09-27 ($52 spent, 6,339 impressions, 125 clicks)."
+      },
+      {
+        "source_id": "outcome-report_794",
+        "detail": "US Pacific qualifying outcome report for ad_111 (20)."
+      },
+      {
+        "source_id": "secondary-report_443",
+        "detail": "test_checkout_misrouting_rate was 5 of 25 (20.0%)."
+      },
+      {
+        "source_id": "delivery_400",
+        "detail": "ad_112 ran in US Pacific on 2026-09-25 ($74 spent, 8,893 impressions, 154 clicks)."
+      },
+      {
+        "source_id": "outcome-report_800",
+        "detail": "US Pacific qualifying outcome report for ad_112 (11)."
+      },
+      {
+        "source_id": "secondary-report_447",
+        "detail": "test_checkout_misrouting_rate was 1 of 12 (8.33%)."
+      },
+      {
+        "source_id": "scope_83",
+        "detail": "Ineligible placement in Amsterdam (Facebook, web)."
+      },
+      {
+        "source_id": "delivery_394",
+        "detail": "ad_107 ran in Amsterdam on 2026-09-26 ($67 spent, 4,760 impressions, 99 clicks)."
+      },
+      {
+        "source_id": "outcome-report_788",
+        "detail": "Amsterdam qualifying outcome report for ad_107 (27)."
+      },
+      {
+        "source_id": "secondary-report_440",
+        "detail": "test_checkout_misrouting_rate was 1 of 28 (3.57%)."
+      },
+      {
+        "source_id": "delivery_393",
+        "detail": "ad_108 ran in Amsterdam on 2026-09-25 ($80 spent, 4,745 impressions, 129 clicks)."
+      },
+      {
+        "source_id": "outcome-report_786",
+        "detail": "Amsterdam qualifying outcome report for ad_108 (30)."
+      },
+      {
+        "source_id": "secondary-report_439",
+        "detail": "test_checkout_misrouting_rate was 7 of 37 (18.92%)."
+      },
+      {
+        "source_id": "delivery_396",
+        "detail": "ad_111 ran in Amsterdam on 2026-09-26 ($78 spent, 6,558 impressions, 160 clicks)."
+      },
+      {
+        "source_id": "outcome-report_792",
+        "detail": "Amsterdam qualifying outcome report for ad_111 (22)."
+      },
+      {
+        "source_id": "secondary-report_442",
+        "detail": "test_checkout_misrouting_rate was 1 of 23 (4.35%)."
+      },
+      {
+        "source_id": "delivery_395",
+        "detail": "ad_112 ran in Amsterdam on 2026-09-27 ($66 spent, 3,767 impressions, 163 clicks)."
+      },
+      {
+        "source_id": "outcome-report_790",
+        "detail": "Amsterdam qualifying outcome report for ad_112 (24)."
+      },
+      {
+        "source_id": "secondary-report_441",
+        "detail": "test_checkout_misrouting_rate was 1 of 25 (4.0%)."
+      },
+      {
+        "source_id": "video-segment_260",
+        "detail": "Segment 00:04.0–00:06.3 of ad_112 (delivery_401) logged 7 CTA clicks on 354 starts."
+      }
+    ],
+    "rationale": "Fund ad_107 in US Eastern ($84), ad_108 in US Pacific ($93). ad_108 in US Eastern failed test_checkout_misrouting_rate at 17.39%. ad_112 in US Eastern remains pending at cutoff 2026-10-08.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "timestamp": "2026-12-13T08:50:34.311011+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_63",
+        "as_of": "2026-09-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_63",
+        "scope_id": "scope_1245",
+        "as_of": "2026-09-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_63",
+        "scope_id": "scope_1246",
+        "as_of": "2026-09-19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_64",
+        "as_of": "2026-09-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_64",
+        "scope_id": "scope_1246",
+        "as_of": "2026-09-19"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_64",
+        "scope_id": "scope_1247",
+        "as_of": "2026-09-19"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_336",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1245"
+        },
+        "spend_usd": 700.38,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "spend_usd": 741.6,
+        "qualifying_outcomes": 171,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 351,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "spend_usd": 741.6,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.08,
+          "unit": "percent",
+          "numerator": 9,
+          "denominator": 432,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1247"
+        },
+        "spend_usd": 873.45,
+        "qualifying_outcomes": 261,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.88,
+          "unit": "percent",
+          "numerator": 36,
+          "denominator": 1251,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_336",
+        "detail": "cost_per_outcome objective, budget $140, guardrail install_eligibility_rejection_rate <= 5%, cutoff 2026-09-19."
+      },
+      {
+        "source_id": "scope_1245",
+        "detail": "Ineligible placement in designated area A (Facebook, iOS)."
+      },
+      {
+        "source_id": "delivery_2191",
+        "detail": "ad_63 ran in designated area A on 2026-08-18 ($700.38 spent, 73,881 impressions, 1791 clicks)."
+      },
+      {
+        "source_id": "scope_1246",
+        "detail": "Eligible placement in designated area A (Facebook, iOS). Spend cap $140."
+      },
+      {
+        "source_id": "delivery_2188",
+        "detail": "ad_63 ran in designated area A on 2026-09-08 ($741.6 spent, 63,027 impressions, 1494 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4597",
+        "detail": "designated area A qualifying outcome report for ad_63 (171)."
+      },
+      {
+        "source_id": "secondary-report_2224",
+        "detail": "install_eligibility_rejection_rate was 9 of 351 (2.56%)."
+      },
+      {
+        "source_id": "delivery_2189",
+        "detail": "ad_64 ran in designated area A on 2026-09-08 ($741.6 spent, 65,626 impressions, 1606 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4599",
+        "detail": "designated area A qualifying outcome report for ad_64 (135)."
+      },
+      {
+        "source_id": "secondary-report_2225",
+        "detail": "install_eligibility_rejection_rate was 9 of 432 (2.08%)."
+      },
+      {
+        "source_id": "scope_1247",
+        "detail": "Ineligible placement in designated area B (Facebook, Android)."
+      },
+      {
+        "source_id": "delivery_2190",
+        "detail": "ad_64 ran in designated area B on 2026-08-11 ($873.45 spent, 92,768 impressions, 4466 clicks)."
+      },
+      {
+        "source_id": "outcome-report_4601",
+        "detail": "designated area B qualifying outcome report for ad_64 (261)."
+      },
+      {
+        "source_id": "secondary-report_2226",
+        "detail": "install_eligibility_rejection_rate was 36 of 1251 (2.88%)."
+      }
+    ],
+    "rationale": "Fund ad_63 in designated area A ($140).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}

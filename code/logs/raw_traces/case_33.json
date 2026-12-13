@@ -1,0 +1,143 @@
+{
+  "case_id": "case_33",
+  "campaign_id": "campaign_19",
+  "timestamp": "2026-12-12T16:07:43.764115+00:00",
+  "synthesis_mode": "deterministic_fallback",
+  "tool_calls": [
+    {
+      "tool": "get_client_brief",
+      "args": {
+        "client_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_version_id": "ad_85",
+        "as_of": "2026-11-18"
+      }
+    },
+    {
+      "tool": "query_performance",
+      "args": {
+        "ad_id": "ad_85",
+        "scope_id": "scope_124",
+        "as_of": "2026-11-18"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_85"
+        ],
+        "as_of": "2026-11-18"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "model_meta": {
+        "mode": "deterministic_fallback",
+        "note": "GEMINI_API_KEY/google-genai unavailable"
+      },
+      "guardrail_passed": true,
+      "guardrail_errors": []
+    }
+  ],
+  "final_plan": {
+    "case_id": "case_33",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_124"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_124"
+        },
+        "spend_usd": 40.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "numerator": 2,
+          "denominator": 50,
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "primary copy",
+        "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delive",
+        "proposed_change": "Test a sharper value/verification hook in ad_85 copy while holding media and CTA fixed.",
+        "source_id": "ad_85"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: current ad_85 copy",
+          "Arm B: ad_85 with explicit value/verification hook"
+        ],
+        "varied": [
+          "primary copy hook"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_33",
+        "detail": "cost_per_outcome objective, budget $50, guardrail first_order_delivery_failure_rate <= 10%, cutoff 2026-11-18."
+      },
+      {
+        "source_id": "scope_124",
+        "detail": "Eligible placement in Hyderabad (Facebook, iOS). Spend cap $50."
+      },
+      {
+        "source_id": "delivery_519",
+        "detail": "ad_85 ran in Hyderabad on 2026-11-06 ($40 spent, 6,000 impressions, 150 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1038",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (10)."
+      },
+      {
+        "source_id": "secondary-report_580",
+        "detail": "first_order_delivery_failure_rate was 2 of 50 (4.0%)."
+      }
+    ],
+    "rationale": "Fund ad_85 in Hyderabad ($50).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+  }
+}
