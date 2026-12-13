@@ -1,7 +1,7 @@
 {
   "case_id": "case_24",
   "campaign_id": "campaign_23",
-  "timestamp": "2026-12-12T16:07:43.724360+00:00",
+  "timestamp": "2026-12-13T09:11:23.964205+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -860,6 +860,6 @@
       }
     ],
     "rationale": "Fund ad_107 in US Eastern ($84), ad_108 in US Pacific ($93). ad_108 in US Eastern failed test_checkout_misrouting_rate at 17.39%. ad_112 in US Eastern remains pending at cutoff 2026-10-08.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

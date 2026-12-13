@@ -1,7 +1,7 @@
 {
   "case_id": "case_465",
   "campaign_id": "campaign_08",
-  "timestamp": "2026-12-13T08:50:34.563425+00:00",
+  "timestamp": "2026-12-13T09:14:43.800607+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -177,9 +177,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_37",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
-        "proposed_change": "Test a sharper value/verification hook in ad_37 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_37 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_37"
       }
     ],
@@ -201,7 +201,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps invalid_estimate_rate <= 8% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -262,7 +262,7 @@
         "detail": "invalid_estimate_rate was 72 of 1288 (5.59%)."
       }
     ],
-    "rationale": "Fund ad_37 in California ($57), ad_38 in New York ($88). ad_154 in California failed invalid_estimate_rate at 13.4%. Leave $10 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_37 in California ($57), ad_38 in New York ($88). ad_154 in California failed invalid_estimate_rate at 13.4%. Leave $10 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_71",
   "campaign_id": "campaign_25",
-  "timestamp": "2026-12-13T08:50:33.794999+00:00",
+  "timestamp": "2026-12-13T09:14:41.804114+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -82,7 +82,7 @@
     "case_id": "case_71",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_200",
+        "ad_variant_id": "ad_201",
         "scope": {
           "scope_id": "scope_1094"
         },
@@ -97,10 +97,10 @@
           "scope_id": "scope_1094"
         },
         "spend_usd": 685.71,
-        "qualifying_outcomes": 108,
+        "qualifying_outcomes": 51,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.35,
+          "value": 13.45,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -122,10 +122,10 @@
           "scope_id": "scope_1094"
         },
         "spend_usd": 685.71,
-        "qualifying_outcomes": 108,
+        "qualifying_outcomes": 69,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 6.35,
+          "value": 9.94,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -170,6 +170,20 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_200",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_819",
+        "proposed_change": "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+        "source_id": "ad-limit_819"
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_820",
+        "proposed_change": "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+        "source_id": "ad-limit_820"
+      },
+      {
+        "ad_variant_id": "ad_200",
         "element": "video opening",
         "reference": "00:03.2–00:04.4",
         "proposed_change": "Open with the 00:03.2–00:04.4 segment (0.79% CTA rate, 66/8404 starts vs 0.36% opening).",
@@ -190,7 +204,7 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "arm_01: $685.71 spend, 108 outcomes ($6.35), eligible_soundgear_clips_return_rate 6.67% (20/300); arm_02: $685.71 spend, 108 outcomes ($6.35), eligible_soundgear_clips_return_rate 6.35% (20/315)"
+        "finding": "arm_01: $685.71 spend, 51 outcomes ($13.45), eligible_soundgear_clips_return_rate 6.67% (20/300); arm_02: $685.71 spend, 69 outcomes ($9.94), eligible_soundgear_clips_return_rate 6.35% (20/315)"
       },
       {
         "status": "proposed",
@@ -230,8 +244,8 @@
         "detail": "ad_200 in scope_1094 capped at $150.0. Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
       },
       {
-        "source_id": "outcome-report_4157",
-        "detail": "California qualifying outcome report for ad_200 (108)."
+        "source_id": "outcome-report_5234",
+        "detail": "California qualifying outcome report for ad_200 (51)."
       },
       {
         "source_id": "secondary-report_2044",
@@ -246,8 +260,8 @@
         "detail": "ad_201 in scope_1094 capped at $150.0. Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
       },
       {
-        "source_id": "outcome-report_4159",
-        "detail": "California qualifying outcome report for ad_201 (108)."
+        "source_id": "outcome-report_5235",
+        "detail": "California qualifying outcome report for ad_201 (69)."
       },
       {
         "source_id": "secondary-report_2045",
@@ -278,7 +292,7 @@
         "detail": "Segment 00:03.2–00:04.4 of ad_200 (delivery_1978) logged 66 CTA clicks on 8404 starts."
       }
     ],
-    "rationale": "Fund ad_200 in California ($150).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_201 in California ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_513",
   "campaign_id": "campaign_22",
-  "timestamp": "2026-12-13T08:50:34.644901+00:00",
+  "timestamp": "2026-12-13T09:14:43.880851+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -82,7 +82,7 @@
     "case_id": "case_513",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_101",
+        "ad_variant_id": "ad_102",
         "scope": {
           "scope_id": "scope_1323"
         },
@@ -106,14 +106,14 @@
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
-          "value": 5.17,
+          "value": 8.91,
           "unit": "percent",
-          "numerator": 18,
+          "numerator": 31,
           "denominator": 348,
           "status": "confirmed",
           "operator": "<=",
           "limit": 8.0,
-          "meets_limit": true
+          "meets_limit": false
         }
       },
       {
@@ -167,7 +167,22 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_656",
+        "proposed_change": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+        "source_id": "ad-limit_656"
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_659",
+        "proposed_change": "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+        "source_id": "ad-limit_659"
+      }
+    ],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
@@ -191,8 +206,8 @@
         "detail": "Los Angeles qualifying outcome report for ad_101 (138)."
       },
       {
-        "source_id": "secondary-report_2315",
-        "detail": "paid_pickup_cancellation_rate was 18 of 348 (5.17%)."
+        "source_id": "secondary-report_2499",
+        "detail": "paid_pickup_cancellation_rate was 31 of 348 (8.91%)."
       },
       {
         "source_id": "delivery_2295",
@@ -227,7 +242,7 @@
         "detail": "paid_pickup_cancellation_rate was 42 of 768 (5.47%)."
       }
     ],
-    "rationale": "Fund ad_101 in Los Angeles ($135).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_102 in Los Angeles ($135). ad_101 in Los Angeles failed paid_pickup_cancellation_rate at 8.91%.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

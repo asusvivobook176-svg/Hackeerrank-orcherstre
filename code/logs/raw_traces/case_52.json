@@ -1,7 +1,7 @@
 {
   "case_id": "case_52",
   "campaign_id": "campaign_16",
-  "timestamp": "2026-12-13T08:50:33.761237+00:00",
+  "timestamp": "2026-12-13T09:14:41.730419+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -200,7 +200,22 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_704",
+        "proposed_change": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+        "source_id": "ad-limit_704"
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_703",
+        "proposed_change": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+        "source_id": "ad-limit_703"
+      }
+    ],
     "comparisons_json": [
       {
         "status": "analyzed",
@@ -297,6 +312,6 @@
       }
     ],
     "rationale": "Fund ad_71 in Nashik ($150).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

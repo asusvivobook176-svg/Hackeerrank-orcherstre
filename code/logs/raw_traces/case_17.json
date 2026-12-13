@@ -1,7 +1,7 @@
 {
   "case_id": "case_17",
   "campaign_id": "campaign_16",
-  "timestamp": "2026-12-12T16:07:43.690369+00:00",
+  "timestamp": "2026-12-13T09:11:23.939562+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -840,6 +840,6 @@
       }
     ],
     "rationale": "Fund ad_73 in Parbhani ($69), ad_71 in Nashik ($59). ad_72 in Nashik failed parlour_code_rejection_rate at 17.86%. ad_74 in Nashik remains pending at cutoff 2026-05-10.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

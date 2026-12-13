@@ -1,7 +1,7 @@
 {
   "case_id": "case_408",
   "campaign_id": "campaign_24",
-  "timestamp": "2026-12-13T08:50:34.439120+00:00",
+  "timestamp": "2026-12-13T09:14:43.656095+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -212,6 +212,6 @@
       }
     ],
     "rationale": "Fund ad_114 in Northeast ($145). ad_113 in Northeast failed post_publish_verification_failure_rate at 11.0%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

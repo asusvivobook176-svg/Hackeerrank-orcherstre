@@ -1,7 +1,7 @@
 {
   "case_id": "case_29",
   "campaign_id": "campaign_28",
-  "timestamp": "2026-12-12T16:07:43.751260+00:00",
+  "timestamp": "2026-12-13T09:11:23.983041+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -808,7 +808,7 @@
         "detail": "sandbox_publish_verification_rate was 24 of 25 (96.0%)."
       }
     ],
-    "rationale": "Fund ad_132 in Texas ($96). ad_131 in New York failed sandbox_publish_verification_rate at 88.89%. ad_133 in New York remains pending at cutoff 2026-09-08. Leave $49 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_132 in Texas ($96). ad_131 in New York failed sandbox_publish_verification_rate at 88.89%. ad_133 in New York remains pending at cutoff 2026-09-08. Leave $49 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

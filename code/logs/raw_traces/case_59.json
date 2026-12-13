@@ -1,7 +1,7 @@
 {
   "case_id": "case_59",
   "campaign_id": "campaign_22",
-  "timestamp": "2026-12-13T08:50:33.773620+00:00",
+  "timestamp": "2026-12-13T09:14:41.782383+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -62,8 +62,16 @@
   ],
   "final_plan": {
     "case_id": "case_59",
-    "allocations_json": [],
-    "unallocated_budget_usd": 135,
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_101",
@@ -74,9 +82,9 @@
         "qualifying_outcomes": 160,
         "primary": {
           "name": "net_value",
-          "value": -1112.2,
+          "value": 46.65,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -99,9 +107,9 @@
         "qualifying_outcomes": 220,
         "primary": {
           "name": "net_value",
-          "value": -1145.2,
+          "value": 26.0,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -124,9 +132,9 @@
         "qualifying_outcomes": 270,
         "primary": {
           "name": "net_value",
-          "value": -1172.7,
+          "value": -154.25,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -201,7 +209,7 @@
         "detail": "paid_pickup_cancellation_rate was 50 of 930 (5.38%)."
       }
     ],
-    "rationale": "No eligible placement met both confirmed net_value and paid_pickup_cancellation_rate <= 8% by 2026-07-24; leave $135 unallocated.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_101 in Los Angeles ($135).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

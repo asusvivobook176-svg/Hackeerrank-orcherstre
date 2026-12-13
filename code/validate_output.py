@@ -42,6 +42,11 @@ def validate_submission() -> Dict[str, Any]:
     if not OUTPUT_CSV.exists():
         return {"valid": False, "errors": [f"Missing {OUTPUT_CSV}"]}
 
+    raw_bytes = OUTPUT_CSV.read_bytes()
+    has_lf_only = b"\r\n" not in raw_bytes
+    if not has_lf_only:
+        errors.append("output.csv uses CRLF line endings; submission requires LF only.")
+
     with HEADER_TEMPLATE.open("r", encoding="utf-8", newline="") as f:
         template_header = next(csv.reader(f))
 
@@ -61,6 +66,7 @@ def validate_submission() -> Dict[str, Any]:
     total_budget = 0.0
     creative_rec_rows = 0
     comparison_rows = 0
+    zero_alloc_rows = 0
 
     for idx, row in enumerate(rows, start=1):
         cid = row.get("case_id", "")
@@ -99,6 +105,8 @@ def validate_submission() -> Dict[str, Any]:
                 parsed_cols[col] = []
 
         allocs = parsed_cols.get("allocations_json", [])
+        if not allocs:
+            zero_alloc_rows += 1
         alloc_sum = sum(float(a.get("allocation_usd", 0.0)) for a in allocs)
         total_allocated += alloc_sum
         if abs((alloc_sum + unalloc) - req.budget_usd) > 0.02:
@@ -122,7 +130,7 @@ def validate_submission() -> Dict[str, Any]:
 
     if seen_ids != expected_ids:
         missing = sorted(set(expected_ids) - set(seen_ids))
-        extra = sorted(set(seen_ids) - set(expected_ids))
+        extra = sorted(set(expected_ids) - set(seen_ids))
         if missing or extra:
             errors.append(f"Case ID coverage mismatch: missing={missing[:5]}, extra={extra[:5]}")
         else:
@@ -139,10 +147,12 @@ def validate_submission() -> Dict[str, Any]:
         "errors_sample": errors[:10],
         "rows_validated": len(rows),
         "header_matches": actual_header == template_header,
+        "lf_line_endings_only": has_lf_only,
         "case_id_exact_sequence_match": seen_ids == expected_ids,
         "total_budget_usd": round(total_budget, 2),
         "total_allocated_usd": round(total_allocated, 2),
         "total_unallocated_usd": round(total_unallocated, 2),
+        "zero_allocation_rows": zero_alloc_rows,
         "rows_with_creative_recommendations": creative_rec_rows,
         "rows_with_comparisons": comparison_rows,
     }

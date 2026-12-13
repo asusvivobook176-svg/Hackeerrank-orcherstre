@@ -1,7 +1,7 @@
 {
   "case_id": "case_08",
   "campaign_id": "campaign_07",
-  "timestamp": "2026-12-12T16:07:43.661145+00:00",
+  "timestamp": "2026-12-13T09:11:23.896569+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -1040,7 +1040,7 @@
         "detail": "Segment 00:02.1–00:05.4 of ad_32 (delivery_122) logged 9 CTA clicks on 616 starts."
       }
     ],
-    "rationale": "Fund ad_36 in Mumbai ($82). ad_32 in Delhi NCR failed compatible_case_return_rate at 9.09%. ad_34 in Delhi NCR remains pending at cutoff 2026-05-07. Leave $49 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_36 in Mumbai ($82). ad_32 in Delhi NCR failed compatible_case_return_rate at 9.09%. ad_34 in Delhi NCR remains pending at cutoff 2026-05-07. Leave $49 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

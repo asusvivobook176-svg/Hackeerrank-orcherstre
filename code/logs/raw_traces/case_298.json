@@ -1,7 +1,7 @@
 {
   "case_id": "case_298",
   "campaign_id": "campaign_07",
-  "timestamp": "2026-12-13T08:50:34.233188+00:00",
+  "timestamp": "2026-12-13T09:14:43.107165+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -156,7 +156,7 @@
         "detail": "eligible_case_return_rate was 8 of 100 (8.0%)."
       }
     ],
-    "rationale": "Fund ad_34 in Mumbai ($75). ad_33 in Mumbai remains pending at cutoff 2026-05-13. Leave $75 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_34 in Mumbai ($75). ad_33 in Mumbai remains pending at cutoff 2026-05-13. Leave $75 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_444",
   "campaign_id": "campaign_19",
-  "timestamp": "2026-12-13T08:50:34.509879+00:00",
+  "timestamp": "2026-12-13T09:14:43.754695+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "first_order_delivery_failure_rate was 42 of 567 (7.41%)."
       }
     ],
-    "rationale": "Fund ad_85 in Hyderabad ($60), ad_86 in Pune ($35). Leave $25 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_85 in Hyderabad ($60), ad_86 in Pune ($35). Leave $25 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

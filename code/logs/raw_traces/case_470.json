@@ -1,7 +1,7 @@
 {
   "case_id": "case_470",
   "campaign_id": "campaign_22",
-  "timestamp": "2026-12-13T08:50:34.573315+00:00",
+  "timestamp": "2026-12-13T09:14:43.810188+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -84,9 +84,9 @@
         "qualifying_outcomes": 144,
         "primary": {
           "name": "net_value",
-          "value": -1074.87,
+          "value": -35.25,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -106,12 +106,12 @@
           "scope_id": "scope_564"
         },
         "spend_usd": 988.47,
-        "qualifying_outcomes": 198,
+        "qualifying_outcomes": 108,
         "primary": {
           "name": "net_value",
-          "value": -1107.27,
+          "value": -44.0,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -134,9 +134,9 @@
         "qualifying_outcomes": 243,
         "primary": {
           "name": "net_value",
-          "value": -1134.27,
+          "value": -154.8,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "paid_pickup_cancellation_rate",
@@ -187,8 +187,8 @@
         "detail": "ad_102 in scope_564 capped at $135.0. Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
       },
       {
-        "source_id": "outcome-report_2449",
-        "detail": "Los Angeles qualifying outcome report for ad_102 (198)."
+        "source_id": "outcome-report_2452",
+        "detail": "Los Angeles qualifying outcome report for ad_102 (108)."
       },
       {
         "source_id": "secondary-report_1241",
@@ -211,7 +211,7 @@
         "detail": "paid_pickup_cancellation_rate was 45 of 837 (5.38%)."
       }
     ],
-    "rationale": "No eligible placement met both confirmed net_value and paid_pickup_cancellation_rate <= 8% by 2026-07-24; leave $135 unallocated.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Allocate $0 and leave the full $135 unallocated because projected or historical net_value was non-positive.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

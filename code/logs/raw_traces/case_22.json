@@ -1,7 +1,7 @@
 {
   "case_id": "case_22",
   "campaign_id": "campaign_21",
-  "timestamp": "2026-12-12T16:07:43.709761+00:00",
+  "timestamp": "2026-12-13T09:11:23.957176+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -815,7 +815,7 @@
         "detail": "seven_day_uninstall_rate was 1 of 45 (2.22%)."
       }
     ],
-    "rationale": "Fund ad_99 in Texas ($78), ad_100 in Colorado ($78). ad_100 in Texas failed seven_day_uninstall_rate at 18.37%. ad_97 in Texas remains pending at cutoff 2026-10-16. Leave $44 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_99 in Texas ($78), ad_100 in Colorado ($78). ad_100 in Texas failed seven_day_uninstall_rate at 18.37%. ad_97 in Texas remains pending at cutoff 2026-10-16. Leave $44 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

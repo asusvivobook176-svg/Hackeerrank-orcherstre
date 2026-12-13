@@ -1,7 +1,7 @@
 {
   "case_id": "case_406",
   "campaign_id": "campaign_24",
-  "timestamp": "2026-12-13T08:50:34.435136+00:00",
+  "timestamp": "2026-12-13T09:14:43.647950+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -159,8 +159,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "primary copy / opening hook",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter wor",
+        "proposed_change": "Test a focused creative variation on ad_114 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_113",
+          "Arm B: ad_114"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps post_publish_verification_failure_rate <= 10% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_406",
@@ -215,7 +243,7 @@
         "detail": "post_publish_verification_failure_rate was 16 of 220 (7.27%)."
       }
     ],
-    "rationale": "Fund ad_114 in Northeast ($72). ad_113 in Northeast remains pending at cutoff 2026-02-04. Leave $73 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_114 in Northeast ($72). ad_113 in Northeast remains pending at cutoff 2026-02-04. Leave $73 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

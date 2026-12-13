@@ -1,7 +1,7 @@
 {
   "case_id": "case_16",
   "campaign_id": "campaign_15",
-  "timestamp": "2026-12-12T16:07:43.686481+00:00",
+  "timestamp": "2026-12-13T09:11:23.935057+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -826,7 +826,7 @@
         "detail": "multipack_stock_cancellation_rate was 1 of 19 (5.26%)."
       }
     ],
-    "rationale": "Fund ad_69 in Greater London ($30), ad_70 in West Midlands ($89), ad_70 in Greater London ($45). ad_68 in Greater London failed multipack_stock_cancellation_rate at 20.0%. ad_67 in Greater London remains pending at cutoff 2026-12-17. Leave $36 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_69 in Greater London ($30), ad_70 in West Midlands ($89), ad_70 in Greater London ($45). ad_68 in Greater London failed multipack_stock_cancellation_rate at 20.0%. ad_67 in Greater London remains pending at cutoff 2026-12-17. Leave $36 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

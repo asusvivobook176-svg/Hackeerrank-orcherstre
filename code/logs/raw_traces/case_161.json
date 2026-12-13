@@ -1,7 +1,7 @@
 {
   "case_id": "case_161",
   "campaign_id": "campaign_20",
-  "timestamp": "2026-12-13T08:50:33.970234+00:00",
+  "timestamp": "2026-12-13T09:14:42.296090+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -82,7 +82,7 @@
     "case_id": "case_161",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_173",
+        "ad_variant_id": "ad_92",
         "scope": {
           "scope_id": "scope_208"
         },
@@ -97,23 +97,23 @@
           "scope_id": "scope_208"
         },
         "spend_usd": 638.85,
-        "qualifying_outcomes": 120,
+        "qualifying_outcomes": 113,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 5.32,
+          "value": 5.65,
           "unit": "USD",
           "status": "confirmed"
         },
         "secondary": {
           "name": "eligible_air_monarch_iv_return_rate",
-          "value": 9.17,
+          "value": 10.46,
           "unit": "percent",
-          "numerator": 50,
+          "numerator": 57,
           "denominator": 545,
           "status": "confirmed",
           "operator": "<=",
           "limit": 10.0,
-          "meets_limit": true
+          "meets_limit": false
         }
       },
       {
@@ -169,11 +169,11 @@
     ],
     "creative_recommendations_json": [
       {
-        "ad_variant_id": "ad_173",
-        "element": "primary copy",
-        "reference": "Check available Air Monarch IV sizes before ordering.\nA trainer for days on and off the fi",
-        "proposed_change": "Test a sharper value/verification hook in ad_173 copy while holding media and CTA fixed.",
-        "source_id": "ad_173"
+        "ad_variant_id": "ad_92",
+        "element": "primary copy / opening hook",
+        "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "proposed_change": "Test a focused creative variation on ad_92 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_92"
       }
     ],
     "comparisons_json": [
@@ -190,7 +190,7 @@
         "held_fixed": [
           "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
         ],
-        "finding": "arm_01: $638.85 spend, 65 outcomes ($9.83), eligible_air_monarch_iv_return_rate 9.35% (50/535); arm_02: $638.85 spend, 120 outcomes ($5.32), eligible_air_monarch_iv_return_rate 9.17% (50/545)"
+        "finding": "arm_01: $638.85 spend, 65 outcomes ($9.83), eligible_air_monarch_iv_return_rate 9.35% (50/535); arm_02: $638.85 spend, 113 outcomes ($5.65), eligible_air_monarch_iv_return_rate 10.46% (57/545)"
       },
       {
         "status": "proposed",
@@ -209,7 +209,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps eligible_air_monarch_iv_return_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -231,19 +231,19 @@
       },
       {
         "source_id": "outcome-report_1352",
-        "detail": "California qualifying outcome report for ad_173 (120)."
+        "detail": "California qualifying outcome report for ad_173 (113)."
       },
       {
-        "source_id": "outcome-report_1354",
-        "detail": "California qualifying outcome report for ad_173 (120)."
+        "source_id": "outcome-report_5217",
+        "detail": "California qualifying outcome report for ad_173 (113)."
       },
       {
         "source_id": "secondary-report_742",
-        "detail": "eligible_air_monarch_iv_return_rate was 50 of 545 (9.17%)."
+        "detail": "eligible_air_monarch_iv_return_rate was 57 of 545 (10.46%)."
       },
       {
-        "source_id": "secondary-report_743",
-        "detail": "eligible_air_monarch_iv_return_rate was 50 of 545 (9.17%)."
+        "source_id": "secondary-report_2500",
+        "detail": "eligible_air_monarch_iv_return_rate was 57 of 545 (10.46%)."
       },
       {
         "source_id": "delivery_647",
@@ -282,7 +282,7 @@
         "detail": "Completed A/B test (arm_01 vs arm_02) reported 2026-09-26: The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence."
       }
     ],
-    "rationale": "Fund ad_173 in California ($125).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_92 in California ($125). ad_173 in California failed eligible_air_monarch_iv_return_rate at 10.46%.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

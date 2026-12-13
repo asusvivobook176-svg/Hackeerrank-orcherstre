@@ -1,7 +1,7 @@
 {
   "case_id": "case_308",
   "campaign_id": "campaign_28",
-  "timestamp": "2026-12-13T08:50:34.251429+00:00",
+  "timestamp": "2026-12-13T09:14:43.187883+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -79,16 +79,9 @@
           "scope_id": "scope_482"
         },
         "allocation_usd": 112
-      },
-      {
-        "ad_variant_id": "ad_132",
-        "scope": {
-          "scope_id": "scope_482"
-        },
-        "allocation_usd": 8
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 8,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_131",
@@ -96,12 +89,12 @@
           "scope_id": "scope_482"
         },
         "spend_usd": 617.33,
-        "qualifying_outcomes": 140,
+        "qualifying_outcomes": 70,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 140,
+          "value": 12,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -124,9 +117,9 @@
         "qualifying_outcomes": 98,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 98,
+          "value": 8,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -149,9 +142,9 @@
         "qualifying_outcomes": 175,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 175,
+          "value": 34,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "first_sandbox_publish_failure_rate",
@@ -186,8 +179,8 @@
         "detail": "ad_131 in scope_482 capped at $112.0. Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
       },
       {
-        "source_id": "outcome-report_2168",
-        "detail": "Texas qualifying outcome report for ad_131 (140)."
+        "source_id": "outcome-report_2171",
+        "detail": "Texas qualifying outcome report for ad_131 (70)."
       },
       {
         "source_id": "secondary-report_1117",
@@ -226,7 +219,7 @@
         "detail": "first_sandbox_publish_failure_rate was 24 of 336 (7.14%)."
       }
     ],
-    "rationale": "Fund ad_131 in Texas ($112), ad_132 in Texas ($8).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_131 in Texas ($112). Leave $8 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

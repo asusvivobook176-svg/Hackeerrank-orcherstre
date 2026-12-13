@@ -1,7 +1,7 @@
 {
   "case_id": "case_358",
   "campaign_id": "campaign_30",
-  "timestamp": "2026-12-13T08:50:34.345048+00:00",
+  "timestamp": "2026-12-13T09:14:43.417742+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -208,6 +208,6 @@
       }
     ],
     "rationale": "Fund ad_140 in Northeast ($130). ad_139 in Northeast failed correct_practice_org_share_of_workflow_starts at 78.16%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

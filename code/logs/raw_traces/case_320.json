@@ -1,7 +1,7 @@
 {
   "case_id": "case_320",
   "campaign_id": "campaign_25",
-  "timestamp": "2026-12-13T08:50:34.272333+00:00",
+  "timestamp": "2026-12-13T09:14:43.218061+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -177,9 +177,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_117",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear C",
-        "proposed_change": "Test a sharper value/verification hook in ad_117 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_117 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_117"
       }
     ],
@@ -201,7 +201,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps eligible_soundgear_clips_return_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -262,7 +262,7 @@
         "detail": "eligible_soundgear_clips_return_rate was 15 of 225 (6.67%)."
       }
     ],
-    "rationale": "Fund ad_117 in California ($55), ad_118 in Florida ($85). ad_121 in California failed eligible_soundgear_clips_return_rate at 14.94%. Leave $10 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_117 in California ($55), ad_118 in Florida ($85). ad_121 in California failed eligible_soundgear_clips_return_rate at 14.94%. Leave $10 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

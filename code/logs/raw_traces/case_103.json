@@ -1,7 +1,7 @@
 {
   "case_id": "case_103",
   "campaign_id": "campaign_12",
-  "timestamp": "2026-12-13T08:50:33.859623+00:00",
+  "timestamp": "2026-12-13T09:14:41.924951+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -156,7 +156,22 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_647",
+        "proposed_change": "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+        "source_id": "ad-limit_647"
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_644",
+        "proposed_change": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+        "source_id": "ad-limit_644"
+      }
+    ],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
@@ -217,6 +232,6 @@
       }
     ],
     "rationale": "Fund ad_54 in Northeast ($130).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

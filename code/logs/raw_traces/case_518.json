@@ -1,7 +1,7 @@
 {
   "case_id": "case_518",
   "campaign_id": "campaign_27",
-  "timestamp": "2026-12-13T08:50:34.655529+00:00",
+  "timestamp": "2026-12-13T09:14:43.890897+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -72,8 +72,16 @@
   ],
   "final_plan": {
     "case_id": "case_518",
-    "allocations_json": [],
-    "unallocated_budget_usd": 160,
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_594"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_127",
@@ -81,12 +89,12 @@
           "scope_id": "scope_594"
         },
         "spend_usd": 630.14,
-        "qualifying_outcomes": 196,
+        "qualifying_outcomes": 126,
         "primary": {
           "name": "net_value",
-          "value": -767.34,
+          "value": 70.95,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -109,9 +117,9 @@
         "qualifying_outcomes": 154,
         "primary": {
           "name": "net_value",
-          "value": -737.94,
+          "value": 50.6,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -134,9 +142,9 @@
         "qualifying_outcomes": 231,
         "primary": {
           "name": "net_value",
-          "value": -791.84,
+          "value": -200.6,
           "unit": "USD",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "featured_bar_substitution_rate",
@@ -171,8 +179,8 @@
         "detail": "ad_127 in scope_594 capped at $160.0. Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
       },
       {
-        "source_id": "outcome-report_2548",
-        "detail": "Northeast qualifying outcome report for ad_127 (196)."
+        "source_id": "outcome-report_2551",
+        "detail": "Northeast qualifying outcome report for ad_127 (126)."
       },
       {
         "source_id": "secondary-report_1287",
@@ -211,7 +219,7 @@
         "detail": "featured_bar_substitution_rate was 56 of 798 (7.02%)."
       }
     ],
-    "rationale": "No eligible placement met both confirmed net_value and featured_bar_substitution_rate <= 10% by 2026-05-07; leave $160 unallocated.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_127 in Northeast ($160).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

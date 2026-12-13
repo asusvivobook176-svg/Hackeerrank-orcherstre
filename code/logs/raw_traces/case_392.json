@@ -1,7 +1,7 @@
 {
   "case_id": "case_392",
   "campaign_id": "campaign_05",
-  "timestamp": "2026-12-13T08:50:34.405981+00:00",
+  "timestamp": "2026-12-13T09:14:43.602429+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -77,10 +77,10 @@
         "scope": {
           "scope_id": "scope_1422"
         },
-        "allocation_usd": 60
+        "allocation_usd": 45
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 15,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_24",
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "primary copy / opening hook",
+        "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways ",
+        "proposed_change": "Test a focused creative variation on ad_24 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_24"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_24",
+          "Arm B: ad_25"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps failed_guide_delivery_rate <= 8% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_392",
@@ -181,7 +209,7 @@
         "detail": "failed_guide_delivery_rate was 30 of 528 (5.68%)."
       }
     ],
-    "rationale": "Fund ad_24 in United States ($80), ad_25 in Canada ($60).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_24 in United States ($80), ad_25 in Canada ($45). Applied effective shared cap ($125 across ad_24+ad_25). Leave $15 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

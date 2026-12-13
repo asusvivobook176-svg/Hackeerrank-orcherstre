@@ -1,7 +1,7 @@
 {
   "case_id": "case_150",
   "campaign_id": "campaign_11",
-  "timestamp": "2026-12-13T08:50:33.939885+00:00",
+  "timestamp": "2026-12-13T09:14:42.217636+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "late_gift_delivery_rate was 49 of 903 (5.43%)."
       }
     ],
-    "rationale": "Fund ad_50 in Northeast ($62), ad_51 in Midwest ($35). Leave $28 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_50 in Northeast ($62), ad_51 in Midwest ($35). Leave $28 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

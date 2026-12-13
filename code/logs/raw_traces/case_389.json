@@ -1,7 +1,7 @@
 {
   "case_id": "case_389",
   "campaign_id": "campaign_12",
-  "timestamp": "2026-12-13T08:50:34.397587+00:00",
+  "timestamp": "2026-12-13T09:14:43.594128+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -79,10 +79,10 @@
           "scope_id": "scope_527"
         },
         "spend_usd": 187.77,
-        "qualifying_outcomes": 75,
+        "qualifying_outcomes": 45,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.5,
+          "value": 4.17,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -165,8 +165,8 @@
         "detail": "ad_54 ran in Northeast on 2026-01-01 ($187.77 spent, 13,352 impressions, 381 clicks)."
       },
       {
-        "source_id": "outcome-report_2324",
-        "detail": "Northeast qualifying outcome report for ad_54 (75)."
+        "source_id": "outcome-report_2327",
+        "detail": "Northeast qualifying outcome report for ad_54 (45)."
       },
       {
         "source_id": "secondary-report_2509",
@@ -198,6 +198,6 @@
       }
     ],
     "rationale": "Fund ad_54 in Northeast ($130). ad_55 in Northeast failed target_company_share_of_booked_demos at 72.0%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

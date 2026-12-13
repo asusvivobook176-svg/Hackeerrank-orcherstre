@@ -1,7 +1,7 @@
 {
   "case_id": "case_20",
   "campaign_id": "campaign_19",
-  "timestamp": "2026-12-12T16:07:43.702870+00:00",
+  "timestamp": "2026-12-13T09:11:23.950553+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -1015,7 +1015,7 @@
         "detail": "first_delivery_failure_rate was 1 of 31 (3.23%)."
       }
     ],
-    "rationale": "Fund ad_87 in Hyderabad ($94), ad_87 in Pune ($74). ad_90 in Pune failed first_delivery_failure_rate at 19.23%. ad_85 in Pune remains pending at cutoff 2026-11-27. Leave $23 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_87 in Hyderabad ($94), ad_87 in Pune ($74). ad_90 in Pune failed first_delivery_failure_rate at 19.23%. ad_85 in Pune remains pending at cutoff 2026-11-27. Leave $23 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

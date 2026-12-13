@@ -1,7 +1,7 @@
 {
   "case_id": "case_604",
   "campaign_id": "campaign_16",
-  "timestamp": "2026-12-13T08:50:34.838982+00:00",
+  "timestamp": "2026-12-13T09:14:44.064471+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -64,9 +64,9 @@
     "case_id": "case_604",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_72",
+        "ad_variant_id": "ad_71",
         "scope": {
-          "scope_id": "scope_643"
+          "scope_id": "scope_644"
         },
         "allocation_usd": 150
       }
@@ -79,10 +79,10 @@
           "scope_id": "scope_643"
         },
         "spend_usd": 165.21,
-        "qualifying_outcomes": 60,
+        "qualifying_outcomes": 30,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 2.75,
+          "value": 5.51,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -165,8 +165,8 @@
         "detail": "ad_72 ran in Parbhani on 2026-01-14 ($165.21 spent, 32,633 impressions, 625 clicks)."
       },
       {
-        "source_id": "outcome-report_2723",
-        "detail": "Parbhani qualifying outcome report for ad_72 (60)."
+        "source_id": "outcome-report_2726",
+        "detail": "Parbhani qualifying outcome report for ad_72 (30)."
       },
       {
         "source_id": "secondary-report_1364",
@@ -205,7 +205,7 @@
         "detail": "invalid_campaign_code_rate was 21 of 297 (7.07%)."
       }
     ],
-    "rationale": "Fund ad_72 in Parbhani ($150).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_71 in Nashik ($150).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

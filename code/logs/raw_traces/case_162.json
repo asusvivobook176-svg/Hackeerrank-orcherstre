@@ -1,7 +1,7 @@
 {
   "case_id": "case_162",
   "campaign_id": "campaign_17",
-  "timestamp": "2026-12-13T08:50:33.973851+00:00",
+  "timestamp": "2026-12-13T09:14:42.298764+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -167,7 +167,22 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_686",
+        "proposed_change": "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.",
+        "source_id": "ad-limit_686"
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_689",
+        "proposed_change": "Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.",
+        "source_id": "ad-limit_689"
+      }
+    ],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
@@ -228,6 +243,6 @@
       }
     ],
     "rationale": "Fund ad_75 in Greater London ($155).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

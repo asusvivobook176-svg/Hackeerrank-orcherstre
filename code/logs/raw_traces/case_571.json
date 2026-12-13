@@ -1,7 +1,7 @@
 {
   "case_id": "case_571",
   "campaign_id": "campaign_04",
-  "timestamp": "2026-12-13T08:50:34.756054+00:00",
+  "timestamp": "2026-12-13T09:14:43.988927+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -89,12 +89,12 @@
           "scope_id": "scope_628"
         },
         "spend_usd": 444.6,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 0,
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "pending"
+          "status": "unavailable"
         },
         "secondary": {
           "name": "rejected_eligible_area_claim_rate",
@@ -159,8 +159,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "primary copy / opening hook",
+        "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster n",
+        "proposed_change": "Test a focused creative variation on ad_23 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_23"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: current ad_21 opening (00:00–00:00.6, 0.18% CTA)",
+          "Treatment: open with 00:00.6–00:04.7 segment (2.55% CTA)"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps rejected_eligible_area_claim_rate <= 8% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_571",
@@ -175,8 +203,8 @@
         "detail": "ad_21 ran in Greater London on 2026-11-25 ($444.6 spent, 35,403 impressions, 1181 clicks)."
       },
       {
-        "source_id": "outcome-report_2673",
-        "detail": "Greater London qualifying outcome report for ad_21 (pending)."
+        "source_id": "outcome-report_2674",
+        "detail": "Greater London qualifying outcome report for ad_21 (0)."
       },
       {
         "source_id": "secondary-report_1341",
@@ -215,7 +243,7 @@
         "detail": "rejected_eligible_area_claim_rate was 18 of 366 (4.92%)."
       }
     ],
-    "rationale": "Fund ad_23 in Greater London ($67). ad_21 in Greater London remains pending at cutoff 2026-12-09. Leave $68 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_23 in Greater London ($67). Leave $68 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

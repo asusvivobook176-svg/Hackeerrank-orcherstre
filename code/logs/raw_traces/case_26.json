@@ -1,7 +1,7 @@
 {
   "case_id": "case_26",
   "campaign_id": "campaign_25",
-  "timestamp": "2026-12-12T16:07:43.734104+00:00",
+  "timestamp": "2026-12-13T09:11:23.970874+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -827,6 +827,6 @@
       }
     ],
     "rationale": "Fund ad_120 in Florida ($25), ad_120 in California ($87), ad_117 in Florida ($50). ad_121 in Florida failed soundgear_clips_return_rate at 17.39%. ad_118 in Florida remains pending at cutoff 2026-07-23.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

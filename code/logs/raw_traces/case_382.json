@@ -1,7 +1,7 @@
 {
   "case_id": "case_382",
   "campaign_id": "campaign_23",
-  "timestamp": "2026-12-13T08:50:34.383940+00:00",
+  "timestamp": "2026-12-13T09:14:43.522923+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -89,10 +89,10 @@
           "scope_id": "scope_525"
         },
         "spend_usd": 632.03,
-        "qualifying_outcomes": 161,
+        "qualifying_outcomes": 91,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.93,
+          "value": 6.95,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -175,8 +175,12 @@
         "detail": "ad_107 ran in US Eastern on 2026-07-15 ($632.03 spent, 50,679 impressions, 788 clicks)."
       },
       {
-        "source_id": "outcome-report_2317",
-        "detail": "US Eastern qualifying outcome report for ad_107 (161)."
+        "source_id": "secondary-report_1182",
+        "detail": "live_mode_misrouting_rate for ad_107 in scope_525: 0/376."
+      },
+      {
+        "source_id": "outcome-report_2320",
+        "detail": "US Eastern qualifying outcome report for ad_107 (91)."
       },
       {
         "source_id": "secondary-report_2522",
@@ -185,6 +189,10 @@
       {
         "source_id": "delivery_1114",
         "detail": "ad_108 ran in US Eastern on 2026-07-15 ($632.03 spent, 45,404 impressions, 2022 clicks)."
+      },
+      {
+        "source_id": "secondary-report_1183",
+        "detail": "live_mode_misrouting_rate for ad_108 in scope_525: 0/609."
       },
       {
         "source_id": "outcome-report_2319",
@@ -203,11 +211,15 @@
         "detail": "ad_107 ran in São Paulo on 2026-07-15 ($632.03 spent, 87,679 impressions, 1750 clicks)."
       },
       {
+        "source_id": "secondary-report_1184",
+        "detail": "live_mode_misrouting_rate for ad_107 in scope_526: 0/805."
+      },
+      {
         "source_id": "outcome-report_2322",
         "detail": "São Paulo qualifying outcome report for ad_107 (196)."
       }
     ],
     "rationale": "Fund ad_107 in US Eastern ($140). ad_108 in US Eastern failed first_attempt_assigned_test_link_share at 91.0%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

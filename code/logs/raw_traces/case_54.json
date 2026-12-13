@@ -1,7 +1,7 @@
 {
   "case_id": "case_54",
   "campaign_id": "campaign_09",
-  "timestamp": "2026-12-13T08:50:33.763166+00:00",
+  "timestamp": "2026-12-13T09:14:41.732923+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -69,16 +69,9 @@
           "scope_id": "scope_336"
         },
         "allocation_usd": 150
-      },
-      {
-        "ad_variant_id": "ad_42",
-        "scope": {
-          "scope_id": "scope_336"
-        },
-        "allocation_usd": 10
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 10,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_41",
@@ -86,12 +79,12 @@
           "scope_id": "scope_336"
         },
         "spend_usd": 1453.08,
-        "qualifying_outcomes": 228,
+        "qualifying_outcomes": 108,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 228,
+          "value": 11,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
@@ -114,9 +107,9 @@
         "qualifying_outcomes": 156,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 156,
+          "value": 7,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
@@ -139,9 +132,9 @@
         "qualifying_outcomes": 288,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 288,
+          "value": 31,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
@@ -176,8 +169,8 @@
         "detail": "ad_41 in scope_336 capped at $150.0. Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
       },
       {
-        "source_id": "outcome-report_1651",
-        "detail": "California qualifying outcome report for ad_41 (228)."
+        "source_id": "outcome-report_1654",
+        "detail": "California qualifying outcome report for ad_41 (108)."
       },
       {
         "source_id": "secondary-report_894",
@@ -216,7 +209,7 @@
         "detail": "eligible_fold8_return_rate was 60 of 855 (7.02%)."
       }
     ],
-    "rationale": "Fund ad_41 in California ($150), ad_42 in California ($10).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_41 in California ($150). Leave $10 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

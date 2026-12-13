@@ -1,7 +1,7 @@
 {
   "case_id": "case_114",
   "campaign_id": "campaign_18",
-  "timestamp": "2026-12-13T08:50:33.871820+00:00",
+  "timestamp": "2026-12-13T09:14:41.990946+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -56,14 +56,14 @@
     "case_id": "case_114",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_82",
+        "ad_variant_id": "ad_81",
         "scope": {
           "scope_id": "scope_372"
         },
-        "allocation_usd": 80
+        "allocation_usd": 160
       }
     ],
-    "unallocated_budget_usd": 80,
+    "unallocated_budget_usd": 0,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_81",
@@ -71,12 +71,12 @@
           "scope_id": "scope_372"
         },
         "spend_usd": 114.08,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 21,
         "primary": {
           "name": "cost_per_outcome",
-          "value": null,
+          "value": 5.43,
           "unit": "USD",
-          "status": "pending"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "substitution_rate",
@@ -132,8 +132,8 @@
         "detail": "ad_81 ran in Atlanta on 2026-06-20 ($114.08 spent, 8,027 impressions, 139 clicks)."
       },
       {
-        "source_id": "outcome-report_1782",
-        "detail": "Atlanta qualifying outcome report for ad_81 (pending)."
+        "source_id": "outcome-report_1783",
+        "detail": "Atlanta qualifying outcome report for ad_81 (21)."
       },
       {
         "source_id": "secondary-report_949",
@@ -156,7 +156,7 @@
         "detail": "substitution_rate was 7 of 93 (7.53%)."
       }
     ],
-    "rationale": "Fund ad_82 in Atlanta ($80). ad_81 in Atlanta remains pending at cutoff 2026-07-01. Leave $80 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_81 in Atlanta ($160).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

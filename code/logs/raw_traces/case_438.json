@@ -1,7 +1,7 @@
 {
   "case_id": "case_438",
   "campaign_id": "campaign_13",
-  "timestamp": "2026-12-13T08:50:34.496791+00:00",
+  "timestamp": "2026-12-13T09:14:43.742471+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -167,7 +167,15 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "element": "This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”.",
+        "reference": "ab-test_438",
+        "proposed_change": "Credit isolated change (This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”.) from ab-test_438 and replicate in eligible markets.",
+        "source_id": "ab-test_438"
+      }
+    ],
     "comparisons_json": [
       {
         "status": "analyzed",
@@ -240,6 +248,6 @@
       }
     ],
     "rationale": "Fund ad_163 in US Eastern ($135).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

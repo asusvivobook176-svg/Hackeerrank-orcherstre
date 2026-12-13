@@ -1,7 +1,7 @@
 {
   "case_id": "case_495",
   "campaign_id": "campaign_28",
-  "timestamp": "2026-12-13T08:50:34.616930+00:00",
+  "timestamp": "2026-12-13T09:14:43.855875+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "primary copy / opening hook",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign fro",
+        "proposed_change": "Test a focused creative variation on ad_131 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_131",
+          "Arm B: ad_132"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps first_sandbox_publish_failure_rate <= 10% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_495",
@@ -181,7 +209,7 @@
         "detail": "first_sandbox_publish_failure_rate was 20 of 288 (6.94%)."
       }
     ],
-    "rationale": "Fund ad_131 in Texas ($70), ad_132 in New York ($50).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_131 in Texas ($70), ad_132 in New York ($50). Applied effective shared cap ($120 across ad_131+ad_132).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

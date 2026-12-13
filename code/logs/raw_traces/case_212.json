@@ -1,7 +1,7 @@
 {
   "case_id": "case_212",
   "campaign_id": "campaign_26",
-  "timestamp": "2026-12-13T08:50:34.060353+00:00",
+  "timestamp": "2026-12-13T09:14:42.594748+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "coastal_collection_return_rate was 33 of 726 (4.55%)."
       }
     ],
-    "rationale": "Fund ad_123 in New York ($77), ad_124 in Massachusetts ($35). Leave $43 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_123 in New York ($77), ad_124 in Massachusetts ($35). Leave $43 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

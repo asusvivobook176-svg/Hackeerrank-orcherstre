@@ -1,7 +1,7 @@
 {
   "case_id": "case_620",
   "campaign_id": "campaign_14",
-  "timestamp": "2026-12-13T08:50:34.869457+00:00",
+  "timestamp": "2026-12-13T09:14:44.098671+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "install_eligibility_rejection_rate was 8 of 424 (1.89%)."
       }
     ],
-    "rationale": "Fund ad_64 in designated area A ($70), ad_64 in designated area B ($35). Leave $35 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_64 in designated area A ($70), ad_64 in designated area B ($35). Leave $35 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

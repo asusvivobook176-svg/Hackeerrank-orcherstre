@@ -1,7 +1,7 @@
 {
   "case_id": "case_415",
   "campaign_id": "campaign_15",
-  "timestamp": "2026-12-13T08:50:34.453312+00:00",
+  "timestamp": "2026-12-13T09:14:43.691564+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -170,9 +170,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_166",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting toge",
-        "proposed_change": "Test a sharper value/verification hook in ad_166 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_166 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_166"
       }
     ],
@@ -209,7 +209,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps stock_related_cancellation_rate <= 8% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -267,6 +267,6 @@
       }
     ],
     "rationale": "Fund ad_166 in Greater London ($145).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

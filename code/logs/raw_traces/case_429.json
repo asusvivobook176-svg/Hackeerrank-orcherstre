@@ -1,7 +1,7 @@
 {
   "case_id": "case_429",
   "campaign_id": "campaign_23",
-  "timestamp": "2026-12-13T08:50:34.479246+00:00",
+  "timestamp": "2026-12-13T09:14:43.720474+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -167,6 +167,10 @@
         "detail": "ad_107 ran in US Eastern on 2026-10-07 ($479.85 spent, 26,842 impressions, 855 clicks)."
       },
       {
+        "source_id": "secondary-report_1217",
+        "detail": "live_mode_misrouting_rate for ad_107 in scope_548: 0/318."
+      },
+      {
         "source_id": "outcome-report_2395",
         "detail": "US Eastern qualifying outcome report for ad_107 (115)."
       },
@@ -177,6 +181,10 @@
       {
         "source_id": "delivery_1149",
         "detail": "ad_108 ran in US Eastern on 2026-10-07 ($479.85 spent, 37,940 impressions, 2158 clicks)."
+      },
+      {
+        "source_id": "secondary-report_1218",
+        "detail": "live_mode_misrouting_rate for ad_108 in scope_548: 0/435."
       },
       {
         "source_id": "outcome-report_2397",
@@ -195,11 +203,15 @@
         "detail": "ad_107 ran in São Paulo on 2026-10-07 ($479.85 spent, 57,971 impressions, 1909 clicks)."
       },
       {
+        "source_id": "secondary-report_1219",
+        "detail": "live_mode_misrouting_rate for ad_107 in scope_549: 0/575."
+      },
+      {
         "source_id": "outcome-report_2400",
         "detail": "São Paulo qualifying outcome report for ad_107 (140)."
       }
     ],
-    "rationale": "No eligible placement met both confirmed cost_per_outcome and first_attempt_assigned_test_link_share >= 94% by 2026-10-23; leave $140 unallocated.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Allocate $0 and leave the full $140 unallocated because 2 eligible placement(s) failed first_attempt_assigned_test_link_share (>= 94%).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

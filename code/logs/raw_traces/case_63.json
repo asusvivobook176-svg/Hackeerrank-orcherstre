@@ -1,7 +1,7 @@
 {
   "case_id": "case_63",
   "campaign_id": "campaign_06",
-  "timestamp": "2026-12-13T08:50:33.782925+00:00",
+  "timestamp": "2026-12-13T09:14:41.792417+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -79,16 +79,9 @@
           "scope_id": "scope_345"
         },
         "allocation_usd": 131
-      },
-      {
-        "ad_variant_id": "ad_29",
-        "scope": {
-          "scope_id": "scope_345"
-        },
-        "allocation_usd": 14
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 14,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_28",
@@ -96,12 +89,12 @@
           "scope_id": "scope_345"
         },
         "spend_usd": 414.16,
-        "qualifying_outcomes": 88,
+        "qualifying_outcomes": 48,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 88,
+          "value": 15,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
@@ -124,9 +117,9 @@
         "qualifying_outcomes": 64,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 64,
+          "value": 9,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
@@ -149,9 +142,9 @@
         "qualifying_outcomes": 108,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 108,
+          "value": 37,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
@@ -186,8 +179,8 @@
         "detail": "ad_28 in scope_345 capped at $131.0. Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
       },
       {
-        "source_id": "outcome-report_1679",
-        "detail": "Dallas–Fort Worth qualifying outcome report for ad_28 (88)."
+        "source_id": "outcome-report_1682",
+        "detail": "Dallas–Fort Worth qualifying outcome report for ad_28 (48)."
       },
       {
         "source_id": "secondary-report_906",
@@ -226,7 +219,7 @@
         "detail": "number_transfer_failure_rate was 27 of 372 (7.26%)."
       }
     ],
-    "rationale": "Fund ad_28 in Dallas–Fort Worth ($131), ad_29 in Dallas–Fort Worth ($14).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_28 in Dallas–Fort Worth ($131). Leave $14 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

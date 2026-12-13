@@ -1,7 +1,7 @@
 {
   "case_id": "case_33",
   "campaign_id": "campaign_19",
-  "timestamp": "2026-12-12T16:07:43.764115+00:00",
+  "timestamp": "2026-12-13T09:11:23.997418+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -88,9 +88,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_85",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delive",
-        "proposed_change": "Test a sharper value/verification hook in ad_85 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_85 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_85"
       }
     ],
@@ -112,7 +112,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps first_order_delivery_failure_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -138,6 +138,6 @@
       }
     ],
     "rationale": "Fund ad_85 in Hyderabad ($50).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_182",
   "campaign_id": "campaign_12",
-  "timestamp": "2026-12-13T08:50:34.007117+00:00",
+  "timestamp": "2026-12-13T09:14:42.398794+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -166,8 +166,39 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "primary copy / opening hook",
+        "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps fina",
+        "proposed_change": "Test a focused creative variation on ad_54 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_54",
+          "Arm B: ad_55"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps qualified_demo_no_show_rate <= 20% after both arms settle.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 63,
+        "fits_budget": true
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_182",
@@ -222,7 +253,7 @@
         "detail": "qualified_demo_no_show_rate was 9 of 50 (18.0%)."
       }
     ],
-    "rationale": "Fund ad_54 in Northeast ($60), ad_55 in West Coast ($73). ad_55 in Northeast failed qualified_demo_no_show_rate at 23.33%. Leave $63 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_54 in Northeast ($60), ad_55 in West Coast ($73). ad_55 in Northeast failed qualified_demo_no_show_rate at 23.33%. Leave $63 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

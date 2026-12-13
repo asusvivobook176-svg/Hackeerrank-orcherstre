@@ -1,7 +1,7 @@
 {
   "case_id": "case_02",
   "campaign_id": "campaign_01",
-  "timestamp": "2026-12-12T16:07:43.636969+00:00",
+  "timestamp": "2026-12-13T09:11:23.869468+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -1002,7 +1002,7 @@
         "detail": "kit_request_rejection_rate was 1 of 28 (3.57%)."
       }
     ],
-    "rationale": "Fund ad_05 in New York City ($77), ad_04 in Chicago ($77). ad_03 in Chicago failed kit_request_rejection_rate at 9.09%. ad_02 in Chicago remains pending at cutoff 2026-01-17. Leave $17 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_05 in New York City ($77), ad_04 in Chicago ($77). ad_03 in Chicago failed kit_request_rejection_rate at 9.09%. ad_02 in Chicago remains pending at cutoff 2026-01-17. Leave $17 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

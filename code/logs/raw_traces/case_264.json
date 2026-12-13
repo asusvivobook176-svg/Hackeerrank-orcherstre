@@ -1,7 +1,7 @@
 {
   "case_id": "case_264",
   "campaign_id": "campaign_05",
-  "timestamp": "2026-12-13T08:50:34.164020+00:00",
+  "timestamp": "2026-12-13T09:14:42.983987+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "primary copy / opening hook",
+        "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways ",
+        "proposed_change": "Test a focused creative variation on ad_24 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_24"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_24",
+          "Arm B: ad_25"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps failed_guide_delivery_rate <= 8% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_264",
@@ -181,7 +209,7 @@
         "detail": "failed_guide_delivery_rate was 15 of 264 (5.68%)."
       }
     ],
-    "rationale": "Fund ad_24 in United States ($80), ad_25 in Canada ($60).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_24 in United States ($80), ad_25 in Canada ($60). Applied effective shared cap ($140 across ad_24+ad_25).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

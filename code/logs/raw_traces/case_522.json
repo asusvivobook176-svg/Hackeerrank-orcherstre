@@ -1,7 +1,7 @@
 {
   "case_id": "case_522",
   "campaign_id": "campaign_20",
-  "timestamp": "2026-12-13T08:50:34.663071+00:00",
+  "timestamp": "2026-12-13T09:14:43.899359+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -156,7 +156,7 @@
         "detail": "eligible_air_monarch_iv_return_rate was 4 of 52 (7.69%)."
       }
     ],
-    "rationale": "Fund ad_93 in California ($62). ad_92 in California remains pending at cutoff 2026-09-23. Leave $63 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_93 in California ($62). ad_92 in California remains pending at cutoff 2026-09-23. Leave $63 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

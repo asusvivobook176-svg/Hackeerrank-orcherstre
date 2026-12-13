@@ -1,7 +1,7 @@
 {
   "case_id": "case_608",
   "campaign_id": "campaign_06",
-  "timestamp": "2026-12-13T08:50:34.850280+00:00",
+  "timestamp": "2026-12-13T09:14:44.075161+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -351,6 +351,6 @@
       }
     ],
     "rationale": "Fund ad_29 in Dallas–Fort Worth ($145).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

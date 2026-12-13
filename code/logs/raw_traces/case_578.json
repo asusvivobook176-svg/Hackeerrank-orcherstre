@@ -1,7 +1,7 @@
 {
   "case_id": "case_578",
   "campaign_id": "campaign_23",
-  "timestamp": "2026-12-13T08:50:34.772409+00:00",
+  "timestamp": "2026-12-13T09:14:44.003302+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -89,12 +89,12 @@
           "scope_id": "scope_632"
         },
         "spend_usd": 223.68,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 0,
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "pending"
+          "status": "unavailable"
         },
         "secondary": {
           "name": "live_mode_misrouting_rate",
@@ -159,8 +159,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "element": "primary copy / opening hook",
+        "reference": "Start with a Payment Link instead of building a checkout page. Create a link and try a pay",
+        "proposed_change": "Test a focused creative variation on ad_108 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_108"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_107",
+          "Arm B: ad_108"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps live_mode_misrouting_rate <= 2% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_578",
@@ -175,8 +203,8 @@
         "detail": "ad_107 ran in US Eastern on 2026-10-05 ($223.68 spent, 30,922 impressions, 1274 clicks)."
       },
       {
-        "source_id": "outcome-report_2687",
-        "detail": "US Eastern qualifying outcome report for ad_107 (pending)."
+        "source_id": "outcome-report_2688",
+        "detail": "US Eastern qualifying outcome report for ad_107 (0)."
       },
       {
         "source_id": "secondary-report_1347",
@@ -215,7 +243,7 @@
         "detail": "live_mode_misrouting_rate was 0 of 204 (0.0%)."
       }
     ],
-    "rationale": "Fund ad_108 in US Eastern ($70). ad_107 in US Eastern remains pending at cutoff 2026-10-21. Leave $70 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_108 in US Eastern ($70). Leave $70 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

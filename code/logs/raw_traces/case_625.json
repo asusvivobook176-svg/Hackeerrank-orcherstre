@@ -1,7 +1,7 @@
 {
   "case_id": "case_625",
   "campaign_id": "campaign_17",
-  "timestamp": "2026-12-13T08:50:34.875601+00:00",
+  "timestamp": "2026-12-13T09:14:44.106101+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -167,7 +167,22 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_695",
+        "proposed_change": "Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+        "source_id": "ad-limit_695"
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_692",
+        "proposed_change": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+        "source_id": "ad-limit_692"
+      }
+    ],
     "comparisons_json": [],
     "evidence_refs_json": [
       {
@@ -228,6 +243,6 @@
       }
     ],
     "rationale": "Fund ad_75 in Greater London ($155).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

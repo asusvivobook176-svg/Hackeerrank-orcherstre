@@ -1,7 +1,7 @@
 {
   "case_id": "case_440",
   "campaign_id": "campaign_06",
-  "timestamp": "2026-12-13T08:50:34.498470+00:00",
+  "timestamp": "2026-12-13T09:14:43.744096+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -64,21 +64,14 @@
     "case_id": "case_440",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_28",
-        "scope": {
-          "scope_id": "scope_556"
-        },
-        "allocation_usd": 65
-      },
-      {
         "ad_variant_id": "ad_29",
         "scope": {
           "scope_id": "scope_556"
         },
-        "allocation_usd": 80
+        "allocation_usd": 138
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 7,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_28",
@@ -89,9 +82,9 @@
         "qualifying_outcomes": 88,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 88,
+          "value": 12,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
@@ -114,9 +107,9 @@
         "qualifying_outcomes": 64,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 64,
+          "value": 19,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
@@ -139,9 +132,9 @@
         "qualifying_outcomes": 108,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 108,
+          "value": 35,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "number_transfer_failure_rate",
@@ -216,7 +209,7 @@
         "detail": "number_transfer_failure_rate was 27 of 372 (7.26%)."
       }
     ],
-    "rationale": "Fund ad_28 in Dallas–Fort Worth ($65), ad_29 in Dallas–Fort Worth ($80).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_29 in Dallas–Fort Worth ($138). Leave $7 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

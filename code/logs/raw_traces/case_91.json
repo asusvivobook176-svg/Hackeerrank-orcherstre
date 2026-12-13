@@ -1,7 +1,7 @@
 {
   "case_id": "case_91",
   "campaign_id": "campaign_13",
-  "timestamp": "2026-12-13T08:50:33.845342+00:00",
+  "timestamp": "2026-12-13T09:14:41.902033+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -166,8 +166,39 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "primary copy / opening hook",
+        "reference": "Schedule a test post\nOpen on the calendar",
+        "proposed_change": "Test a focused creative variation on ad_58 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_58"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_58",
+          "Arm B: ad_61"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps two_channel_publication_failure_rate <= 12% after both arms settle.",
+        "estimated_cost_usd": 48.0,
+        "available_for_test_usd": 27,
+        "fits_budget": false
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_91",
@@ -222,7 +253,7 @@
         "detail": "two_channel_publication_failure_rate was 5 of 50 (10.0%)."
       }
     ],
-    "rationale": "Fund ad_58 in US Eastern ($83), ad_61 in US Pacific ($64). ad_61 in US Eastern failed two_channel_publication_failure_rate at 14.75%. Leave $27 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_58 in US Eastern ($83), ad_61 in US Pacific ($64). ad_61 in US Eastern failed two_channel_publication_failure_rate at 14.75%. Leave $27 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

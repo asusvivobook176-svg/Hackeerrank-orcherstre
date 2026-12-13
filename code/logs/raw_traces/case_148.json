@@ -1,7 +1,7 @@
 {
   "case_id": "case_148",
   "campaign_id": "campaign_10",
-  "timestamp": "2026-12-13T08:50:33.935605+00:00",
+  "timestamp": "2026-12-13T09:14:42.208705+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -174,7 +174,7 @@
         "detail": "failed_guide_delivery_rate was 22 of 384 (5.73%)."
       }
     ],
-    "rationale": "Fund ad_47 in West Coast ($60). Leave $60 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_47 in West Coast ($60). Leave $60 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

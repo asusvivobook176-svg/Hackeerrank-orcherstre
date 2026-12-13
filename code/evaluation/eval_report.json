@@ -1,6 +1,6 @@
 {
   "dataset": "scored",
-  "generated_at": "2026-12-13T08:50:33.645933+00:00",
+  "generated_at": "2026-12-13T09:14:41.495736+00:00",
   "total_cases": 500,
   "passed": 500,
   "warned": 0,
@@ -9,13 +9,25 @@
   "aggregate_overall_score_pct": 100.0,
   "sample_decision_agreement_pct": null,
   "usage_stats": {
-    "provider": "deterministic-local",
-    "model": "none",
+    "planner": {
+      "provider": "deterministic-local",
+      "model": "none",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "vlm": {
+      "provider": "google-genai",
+      "model": "gemini-4-hydrogen",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
     "calls": 0,
     "input_tokens": 0,
     "output_tokens": 0
   },
-  "runtime_ms": 1323.08,
+  "runtime_ms": 2691.31,
   "cases": [
     {
       "case_id": "case_36",
@@ -3432,7 +3444,7 @@
           "dimension": "evidence",
           "name": "required_tools_called",
           "passed": true,
-          "detail": "Trace tools logged: ['get_client_brief', 'inspect_creative', 'query_performance']"
+          "detail": "Trace tools logged: ['get_client_brief', 'inspect_creative', 'propose_test', 'query_performance']"
         },
         {
           "dimension": "evidence",
@@ -4785,7 +4797,7 @@
           "dimension": "evidence",
           "name": "required_tools_called",
           "passed": true,
-          "detail": "Trace tools logged: ['get_client_brief', 'inspect_creative', 'query_performance']"
+          "detail": "Trace tools logged: ['get_client_brief', 'inspect_creative', 'propose_test', 'query_performance']"
         },
         {
           "dimension": "evidence",

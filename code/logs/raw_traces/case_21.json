@@ -1,7 +1,7 @@
 {
   "case_id": "case_21",
   "campaign_id": "campaign_20",
-  "timestamp": "2026-12-12T16:07:43.705847+00:00",
+  "timestamp": "2026-12-13T09:11:23.954313+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -163,6 +163,18 @@
       "args": {
         "ad_id": "ad_96",
         "scope_id": "scope_97",
+        "as_of": "2026-09-30"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_96"
+        ],
         "as_of": "2026-09-30"
       }
     }
@@ -816,6 +828,6 @@
       }
     ],
     "rationale": "Fund ad_92 in California ($99), ad_94 in New York ($55). ad_93 in New York failed air_monarch_return_rate at 17.39%. ad_96 in New York remains pending at cutoff 2026-09-30.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

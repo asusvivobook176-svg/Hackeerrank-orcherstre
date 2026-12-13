@@ -1,7 +1,7 @@
 # Whole-Agent Evaluation Report (Scored Run)
 
 - **Dataset**: `scored` (`dataset/marketing_requests.csv`, 500 cases)
-- **Generated At**: 2026-12-13T08:50:33.645933+00:00
+- **Generated At**: 2026-12-13T09:14:41.495736+00:00
 - **Verdicts**: 500 PASS · 0 WARN · 0 FAIL
 - **Aggregate Rule Score**: 100.0%
 - **Aggregate Overall Score**: 100.0%

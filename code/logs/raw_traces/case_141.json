@@ -1,7 +1,7 @@
 {
   "case_id": "case_141",
   "campaign_id": "campaign_22",
-  "timestamp": "2026-12-13T08:50:33.920696+00:00",
+  "timestamp": "2026-12-13T09:14:42.192980+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -212,6 +212,6 @@
       }
     ],
     "rationale": "Fund ad_101 in Los Angeles ($135). ad_102 in Los Angeles failed paid_pickup_cancellation_rate at 9.0%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

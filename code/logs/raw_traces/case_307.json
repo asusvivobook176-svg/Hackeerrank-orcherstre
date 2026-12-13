@@ -1,7 +1,7 @@
 {
   "case_id": "case_307",
   "campaign_id": "campaign_09",
-  "timestamp": "2026-12-13T08:50:34.249801+00:00",
+  "timestamp": "2026-12-13T09:14:43.184445+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -74,21 +74,14 @@
     "case_id": "case_307",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_41",
-        "scope": {
-          "scope_id": "scope_480"
-        },
-        "allocation_usd": 75
-      },
-      {
         "ad_variant_id": "ad_42",
         "scope": {
           "scope_id": "scope_480"
         },
-        "allocation_usd": 85
+        "allocation_usd": 151
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 9,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_41",
@@ -99,9 +92,9 @@
         "qualifying_outcomes": 190,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 190,
+          "value": 13,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
@@ -124,9 +117,9 @@
         "qualifying_outcomes": 130,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 130,
+          "value": 18,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
@@ -149,9 +142,9 @@
         "qualifying_outcomes": 240,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 240,
+          "value": 36,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "eligible_fold8_return_rate",
@@ -226,7 +219,7 @@
         "detail": "eligible_fold8_return_rate was 52 of 741 (7.02%)."
       }
     ],
-    "rationale": "Fund ad_41 in California ($75), ad_42 in California ($85).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_42 in California ($151). Leave $9 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

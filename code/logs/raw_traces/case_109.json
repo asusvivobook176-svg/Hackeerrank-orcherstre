@@ -1,7 +1,7 @@
 {
   "case_id": "case_109",
   "campaign_id": "campaign_13",
-  "timestamp": "2026-12-13T08:50:33.864607+00:00",
+  "timestamp": "2026-12-13T09:14:41.933591+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -89,12 +89,12 @@
           "scope_id": "scope_366"
         },
         "spend_usd": 271.52,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 0,
         "primary": {
           "name": "cost_per_outcome",
           "value": null,
           "unit": "USD",
-          "status": "pending"
+          "status": "unavailable"
         },
         "secondary": {
           "name": "two_channel_publication_failure_rate",
@@ -159,8 +159,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "primary copy / opening hook",
+        "reference": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+        "proposed_change": "Test a focused creative variation on ad_61 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_58",
+          "Arm B: ad_61"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps two_channel_publication_failure_rate <= 12% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_109",
@@ -175,8 +203,8 @@
         "detail": "ad_58 ran in US Eastern on 2026-03-24 ($271.52 spent, 30,946 impressions, 634 clicks)."
       },
       {
-        "source_id": "outcome-report_1761",
-        "detail": "US Eastern qualifying outcome report for ad_58 (pending)."
+        "source_id": "outcome-report_1762",
+        "detail": "US Eastern qualifying outcome report for ad_58 (0)."
       },
       {
         "source_id": "secondary-report_940",
@@ -215,7 +243,7 @@
         "detail": "two_channel_publication_failure_rate was 20 of 228 (8.77%)."
       }
     ],
-    "rationale": "Fund ad_61 in US Eastern ($67). ad_58 in US Eastern remains pending at cutoff 2026-04-07. Leave $68 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_61 in US Eastern ($67). Leave $68 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

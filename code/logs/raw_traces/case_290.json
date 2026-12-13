@@ -1,7 +1,7 @@
 {
   "case_id": "case_290",
   "campaign_id": "campaign_27",
-  "timestamp": "2026-12-13T08:50:34.208799+00:00",
+  "timestamp": "2026-12-13T09:14:43.085762+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -164,7 +164,7 @@
         "detail": "featured_bar_substitution_rate was 88 of 1160 (7.59%)."
       }
     ],
-    "rationale": "Fund ad_128 in Midwest ($80). Leave $80 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_128 in Midwest ($80). Leave $80 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

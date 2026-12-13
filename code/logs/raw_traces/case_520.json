@@ -1,7 +1,7 @@
 {
   "case_id": "case_520",
   "campaign_id": "campaign_03",
-  "timestamp": "2026-12-13T08:50:34.659188+00:00",
+  "timestamp": "2026-12-13T09:14:43.894803+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -69,16 +69,9 @@
           "scope_id": "scope_596"
         },
         "allocation_usd": 123
-      },
-      {
-        "ad_variant_id": "ad_12",
-        "scope": {
-          "scope_id": "scope_596"
-        },
-        "allocation_usd": 7
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 7,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_12",
@@ -89,9 +82,9 @@
         "qualifying_outcomes": 119,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 119,
+          "value": 8,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "seven_day_uninstall_rate",
@@ -111,12 +104,12 @@
           "scope_id": "scope_596"
         },
         "spend_usd": 811.3,
-        "qualifying_outcomes": 161,
+        "qualifying_outcomes": 91,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 161,
+          "value": 13,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "seven_day_uninstall_rate",
@@ -139,9 +132,9 @@
         "qualifying_outcomes": 196,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 196,
+          "value": 31,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "seven_day_uninstall_rate",
@@ -192,8 +185,8 @@
         "detail": "ad_13 in scope_596 capped at $123.0. Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
       },
       {
-        "source_id": "outcome-report_2555",
-        "detail": "Seattle qualifying outcome report for ad_13 (161)."
+        "source_id": "outcome-report_2558",
+        "detail": "Seattle qualifying outcome report for ad_13 (91)."
       },
       {
         "source_id": "secondary-report_1290",
@@ -216,7 +209,7 @@
         "detail": "seven_day_uninstall_rate was 42 of 616 (6.82%)."
       }
     ],
-    "rationale": "Fund ad_13 in Seattle ($123), ad_12 in Seattle ($7).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_13 in Seattle ($123). Leave $7 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

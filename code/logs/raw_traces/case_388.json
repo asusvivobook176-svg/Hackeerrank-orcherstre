@@ -1,7 +1,7 @@
 {
   "case_id": "case_388",
   "campaign_id": "campaign_19",
-  "timestamp": "2026-12-13T08:50:34.395812+00:00",
+  "timestamp": "2026-12-13T09:14:43.590235+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -97,10 +97,10 @@
           "scope_id": "scope_1273"
         },
         "spend_usd": 509.04,
-        "qualifying_outcomes": 112,
+        "qualifying_outcomes": 93,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.54,
+          "value": 5.47,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -122,10 +122,10 @@
           "scope_id": "scope_1273"
         },
         "spend_usd": 509.04,
-        "qualifying_outcomes": 112,
+        "qualifying_outcomes": 69,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.54,
+          "value": 7.38,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -170,9 +170,23 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_216",
-        "element": "primary copy",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_915",
+        "proposed_change": "Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+        "source_id": "ad-limit_915"
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_916",
+        "proposed_change": "Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+        "source_id": "ad-limit_916"
+      },
+      {
+        "ad_variant_id": "ad_216",
+        "element": "primary copy / opening hook",
         "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delive",
-        "proposed_change": "Test a sharper value/verification hook in ad_216 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_216 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_216"
       }
     ],
@@ -190,7 +204,7 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "arm_01: $509.04 spend, 112 outcomes ($4.54), first_order_delivery_failure_rate 7.81% (35/448); arm_02: $509.04 spend, 112 outcomes ($4.54), first_order_delivery_failure_rate 7.46% (35/469)"
+        "finding": "arm_01: $509.04 spend, 69 outcomes ($7.38), first_order_delivery_failure_rate 7.81% (35/448); arm_02: $509.04 spend, 93 outcomes ($5.47), first_order_delivery_failure_rate 7.46% (35/469)"
       },
       {
         "status": "proposed",
@@ -209,7 +223,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps first_order_delivery_failure_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -230,8 +244,8 @@
         "detail": "ad_216 in scope_1273 capped at $120.0. Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
       },
       {
-        "source_id": "outcome-report_4679",
-        "detail": "Hyderabad qualifying outcome report for ad_216 (112)."
+        "source_id": "outcome-report_5266",
+        "detail": "Hyderabad qualifying outcome report for ad_216 (93)."
       },
       {
         "source_id": "secondary-report_2254",
@@ -246,8 +260,8 @@
         "detail": "ad_217 in scope_1273 capped at $120.0. Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
       },
       {
-        "source_id": "outcome-report_4681",
-        "detail": "Hyderabad qualifying outcome report for ad_217 (112)."
+        "source_id": "outcome-report_5267",
+        "detail": "Hyderabad qualifying outcome report for ad_217 (69)."
       },
       {
         "source_id": "secondary-report_2255",
@@ -275,6 +289,6 @@
       }
     ],
     "rationale": "Fund ad_216 in Hyderabad ($120).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_474",
   "campaign_id": "campaign_26",
-  "timestamp": "2026-12-13T08:50:34.585805+00:00",
+  "timestamp": "2026-12-13T09:14:43.820426+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -170,9 +170,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_182",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear",
-        "proposed_change": "Test a sharper value/verification hook in ad_182 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_182 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_182"
       }
     ],
@@ -209,7 +209,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves net_value and keeps coastal_collection_return_rate <= 8% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -267,6 +267,6 @@
       }
     ],
     "rationale": "Fund ad_182 in New York ($155).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

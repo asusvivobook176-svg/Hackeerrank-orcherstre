@@ -1,7 +1,7 @@
 {
   "case_id": "case_30",
   "campaign_id": "campaign_29",
-  "timestamp": "2026-12-12T16:07:43.755853+00:00",
+  "timestamp": "2026-12-13T09:11:23.988123+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -859,7 +859,7 @@
         "detail": "Segment 00:03.2–00:07.1 of ad_135 (delivery_498) logged 7 CTA clicks on 568 starts."
       }
     ],
-    "rationale": "Fund ad_135 in West Coast ($71), ad_137 in Northeast ($81). ad_135 in Northeast failed starter_review_test_failure_rate at 19.05%. ad_136 in Northeast remains pending at cutoff 2026-10-21. Leave $36 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_135 in West Coast ($71), ad_137 in Northeast ($81). ad_135 in Northeast failed starter_review_test_failure_rate at 19.05%. ad_136 in Northeast remains pending at cutoff 2026-10-21. Leave $36 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

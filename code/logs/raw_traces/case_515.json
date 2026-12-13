@@ -1,7 +1,7 @@
 {
   "case_id": "case_515",
   "campaign_id": "campaign_16",
-  "timestamp": "2026-12-13T08:50:34.648376+00:00",
+  "timestamp": "2026-12-13T09:14:43.884623+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "primary copy / opening hook",
+        "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats availa",
+        "proposed_change": "Test a focused creative variation on ad_72 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_71",
+          "Arm B: ad_72"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps invalid_campaign_code_rate <= 10% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_515",
@@ -181,7 +209,7 @@
         "detail": "invalid_campaign_code_rate was 12 of 132 (9.09%)."
       }
     ],
-    "rationale": "Fund ad_72 in Parbhani ($85), ad_71 in Nashik ($65).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_72 in Parbhani ($85), ad_71 in Nashik ($65). Applied effective shared cap ($150 across ad_71+ad_72).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

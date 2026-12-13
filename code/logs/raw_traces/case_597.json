@@ -1,7 +1,7 @@
 {
   "case_id": "case_597",
   "campaign_id": "campaign_02",
-  "timestamp": "2026-12-13T08:50:34.817252+00:00",
+  "timestamp": "2026-12-13T09:14:44.045318+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -156,7 +156,7 @@
         "detail": "late_gift_fulfillment_rate was 4 of 113 (3.54%)."
       }
     ],
-    "rationale": "Fund ad_11 in Twin Cities ($62). ad_09 in Twin Cities remains pending at cutoff 2026-12-16. Leave $63 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_11 in Twin Cities ($62). ad_09 in Twin Cities remains pending at cutoff 2026-12-16. Leave $63 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

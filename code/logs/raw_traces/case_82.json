@@ -1,7 +1,7 @@
 {
   "case_id": "case_82",
   "campaign_id": "campaign_29",
-  "timestamp": "2026-12-13T08:50:33.822275+00:00",
+  "timestamp": "2026-12-13T09:14:41.836993+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -77,10 +77,10 @@
         "scope": {
           "scope_id": "scope_1382"
         },
-        "allocation_usd": 53
+        "allocation_usd": 38
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 15,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_135",
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "primary copy / opening hook",
+        "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’",
+        "proposed_change": "Test a focused creative variation on ad_135 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_135",
+          "Arm B: ad_136"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps first_exercise_test_failure_rate <= 12% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_82",
@@ -181,7 +209,7 @@
         "detail": "first_exercise_test_failure_rate was 36 of 344 (10.47%)."
       }
     ],
-    "rationale": "Fund ad_135 in Northeast ($72), ad_136 in West Coast ($53).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_135 in Northeast ($72), ad_136 in West Coast ($38). Applied effective shared cap ($110 across ad_135+ad_136). Leave $15 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_15",
   "campaign_id": "campaign_14",
-  "timestamp": "2026-12-12T16:07:43.683399+00:00",
+  "timestamp": "2026-12-13T09:11:23.931978+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -163,6 +163,18 @@
       "args": {
         "ad_id": "ad_66",
         "scope_id": "scope_99",
+        "as_of": "2026-09-20"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
         "as_of": "2026-09-20"
       }
     }
@@ -808,7 +820,7 @@
         "detail": "first_session_eligibility_rejection_rate was 5 of 27 (18.52%)."
       }
     ],
-    "rationale": "Fund ad_63 in designated area B ($70). ad_63 in designated area A failed first_session_eligibility_rejection_rate at 7.69%. ad_66 in designated area A remains pending at cutoff 2026-09-20. Leave $101 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_63 in designated area B ($70). ad_63 in designated area A failed first_session_eligibility_rejection_rate at 7.69%. ad_66 in designated area A remains pending at cutoff 2026-09-20. Leave $101 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

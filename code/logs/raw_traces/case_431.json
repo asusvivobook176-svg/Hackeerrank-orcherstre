@@ -1,7 +1,7 @@
 {
   "case_id": "case_431",
   "campaign_id": "campaign_05",
-  "timestamp": "2026-12-13T08:50:34.482891+00:00",
+  "timestamp": "2026-12-13T09:14:43.724631+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -79,10 +79,10 @@
           "scope_id": "scope_550"
         },
         "spend_usd": 518.95,
-        "qualifying_outcomes": 105,
+        "qualifying_outcomes": 55,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.94,
+          "value": 9.44,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -165,8 +165,8 @@
         "detail": "ad_24 ran in United States on 2026-01-08 ($518.95 spent, 33,863 impressions, 1661 clicks)."
       },
       {
-        "source_id": "outcome-report_2402",
-        "detail": "United States qualifying outcome report for ad_24 (105)."
+        "source_id": "outcome-report_2405",
+        "detail": "United States qualifying outcome report for ad_24 (55)."
       },
       {
         "source_id": "secondary-report_2503",
@@ -198,6 +198,6 @@
       }
     ],
     "rationale": "Fund ad_24 in United States ($140). ad_25 in United States failed intended_audience_share_of_delivered_guides at 78.69%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

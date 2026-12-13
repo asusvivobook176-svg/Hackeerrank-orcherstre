@@ -1,7 +1,7 @@
 {
   "case_id": "case_416",
   "campaign_id": "campaign_23",
-  "timestamp": "2026-12-13T08:50:34.456605+00:00",
+  "timestamp": "2026-12-13T09:14:43.694655+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -77,10 +77,10 @@
         "scope": {
           "scope_id": "scope_1430"
         },
-        "allocation_usd": 60
+        "allocation_usd": 45
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 15,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_107",
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "primary copy / opening hook",
+        "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and co",
+        "proposed_change": "Test a focused creative variation on ad_107 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_107"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_107",
+          "Arm B: ad_108"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps live_mode_misrouting_rate <= 2% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_416",
@@ -181,7 +209,7 @@
         "detail": "live_mode_misrouting_rate was 0 of 416 (0.0%)."
       }
     ],
-    "rationale": "Fund ad_107 in US Eastern ($80), ad_108 in US Pacific ($60).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_107 in US Eastern ($80), ad_108 in US Pacific ($45). Applied effective shared cap ($125 across ad_107+ad_108). Leave $15 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

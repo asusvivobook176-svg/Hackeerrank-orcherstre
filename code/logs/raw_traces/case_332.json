@@ -1,7 +1,7 @@
 {
   "case_id": "case_332",
   "campaign_id": "campaign_10",
-  "timestamp": "2026-12-13T08:50:34.301688+00:00",
+  "timestamp": "2026-12-13T09:14:43.298081+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -77,10 +77,10 @@
         "scope": {
           "scope_id": "scope_1412"
         },
-        "allocation_usd": 50
+        "allocation_usd": 35
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 15,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_46",
@@ -133,8 +133,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "primary copy / opening hook",
+        "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infra",
+        "proposed_change": "Test a focused creative variation on ad_46 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_46"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_46",
+          "Arm B: ad_47"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps failed_guide_delivery_rate <= 8% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_332",
@@ -181,7 +209,7 @@
         "detail": "failed_guide_delivery_rate was 20 of 380 (5.26%)."
       }
     ],
-    "rationale": "Fund ad_46 in Northeast ($70), ad_47 in West Coast ($50).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_46 in Northeast ($70), ad_47 in West Coast ($35). Applied effective shared cap ($105 across ad_46+ad_47). Leave $15 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

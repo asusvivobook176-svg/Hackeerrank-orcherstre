@@ -60,6 +60,13 @@ class CampaignToolbox:
         self.cache_path = cache_path or DEFAULT_CACHE_PATH
         self.seed = seed
         self._creative_cache: Dict[str, Dict[str, Any]] = self._load_creative_cache()
+        self.vlm_usage_stats: Dict[str, Any] = {
+            "provider": "google-genai",
+            "model": DEFAULT_VLM_MODEL,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
 
     def _load_creative_cache(self) -> Dict[str, Dict[str, Any]]:
         if self.cache_path.exists():
@@ -157,10 +164,14 @@ class CampaignToolbox:
         sec_report_ids: List[str] = []
         pending_sec_dates: List[str] = []
         observed_sec_metrics: set[str] = set()
+        sec_by_metric_acc: Dict[str, Dict[str, Any]] = {}
 
         for d in filtered:
             did = d["delivery_id"]
-            all_out = self.store.outcomes_by_delivery.get(did, [])
+            all_out = sorted(
+                self.store.outcomes_by_delivery.get(did, []),
+                key=lambda o: (o["reported_on"], o["report_id"]),
+            )
             visible_out = [
                 o
                 for o in all_out
@@ -191,16 +202,36 @@ class CampaignToolbox:
                 else:
                     outcome_status = "unavailable"
             else:
-                row = visible_out[0]
+                row = visible_out[-1]
                 outcome_report_ids.append(row["report_id"])
                 settled = not row.get("settles_on") or not as_of or row["settles_on"] <= as_of
                 if row["count"] is None or not settled:
                     outcome_status = "pending"
                     pending_outcome_dates.append(row.get("settles_on") or row["reported_on"])
-                else:
+                elif outcome_status == "confirmed":
                     outcomes_total += int(row["count"])
 
-            all_sec = self.store.secondary_by_delivery.get(did, [])
+            all_sec = sorted(
+                self.store.secondary_by_delivery.get(did, []),
+                key=lambda s: (s["reported_on"], s["report_id"]),
+            )
+            # Collect latest visible snapshot for every secondary metric on this delivery
+            latest_visible_by_m: Dict[str, Dict[str, Any]] = {}
+            for s in all_sec:
+                if not as_of or s["reported_on"] <= as_of:
+                    latest_visible_by_m[s["metric"]] = s
+            for m_name, s_item in latest_visible_by_m.items():
+                acc = sec_by_metric_acc.setdefault(
+                    m_name, {"numerator": 0, "denominator": 0, "status": "confirmed", "report_ids": []}
+                )
+                acc["report_ids"].append(s_item["report_id"])
+                s_settled = not s_item.get("settles_on") or not as_of or s_item["settles_on"] <= as_of
+                if s_item["numerator"] is None or s_item["denominator"] is None or not s_settled:
+                    acc["status"] = "pending"
+                elif acc["status"] == "confirmed":
+                    acc["numerator"] += int(s_item["numerator"])
+                    acc["denominator"] += int(s_item["denominator"])
+
             visible_sec = [
                 s
                 for s in all_sec
@@ -221,7 +252,7 @@ class CampaignToolbox:
                 else:
                     sec_status = "unavailable"
             else:
-                srow = visible_sec[0]
+                srow = visible_sec[-1]
                 observed_sec_metrics.add(srow["metric"])
                 sec_report_ids.append(srow["report_id"])
                 settled = not srow.get("settles_on") or not as_of or srow["settles_on"] <= as_of
@@ -287,6 +318,15 @@ class CampaignToolbox:
                 "secondary_denominator": sec_den if sec_status == "confirmed" else None,
             },
             "metrics": all_metrics,
+            "secondary_by_metric": {
+                m_name: {
+                    **acc,
+                    "rate_pct": _round2((acc["numerator"] / acc["denominator"]) * 100.0)
+                    if acc["status"] == "confirmed" and acc["denominator"] > 0
+                    else None,
+                }
+                for m_name, acc in sec_by_metric_acc.items()
+            },
             "pending_settlement_dates": sorted(set(pending_outcome_dates + pending_sec_dates)),
             "evidence_ids": [d["delivery_id"] for d in filtered]
             + outcome_report_ids
@@ -434,6 +474,10 @@ class CampaignToolbox:
                     seed=self.seed,
                 ),
             )
+            usage = getattr(resp, "usage_metadata", None)
+            self.vlm_usage_stats["calls"] += 1
+            self.vlm_usage_stats["input_tokens"] += int(getattr(usage, "prompt_token_count", 0) or 0)
+            self.vlm_usage_stats["output_tokens"] += int(getattr(usage, "candidates_token_count", 0) or 0)
             parsed = json.loads(resp.text or "{}")
             return parsed, f"gemini:{DEFAULT_VLM_MODEL}"
         except Exception as exc:

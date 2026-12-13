@@ -1,7 +1,7 @@
 {
   "case_id": "case_330",
   "campaign_id": "campaign_04",
-  "timestamp": "2026-12-13T08:50:34.288650+00:00",
+  "timestamp": "2026-12-13T09:14:43.292748+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "rejected_eligible_area_claim_rate was 30 of 490 (6.12%)."
       }
     ],
-    "rationale": "Fund ad_21 in Greater London ($67), ad_23 in West Midlands ($35). Leave $33 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_21 in Greater London ($67), ad_23 in West Midlands ($35). Leave $33 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

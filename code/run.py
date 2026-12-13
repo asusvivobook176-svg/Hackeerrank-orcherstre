@@ -104,9 +104,9 @@ def run_full_pipeline(use_llm: bool = True) -> Dict[str, Any]:
             }
         )
 
-    # 1. Write /output.csv
+    # 1. Write /output.csv with strict LF line endings
     with OUTPUT_CSV_PATH.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
+        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, lineterminator="\n")
         writer.writeheader()
         for row in csv_rows:
             writer.writerow(row)
@@ -118,6 +118,19 @@ def run_full_pipeline(use_llm: bool = True) -> Dict[str, Any]:
     failed = sum(1 for c in case_evals if c["verdict"] == "FAIL")
     avg_rule_score = round(sum(c["rule_score_pct"] for c in case_evals) / max(1, total), 2)
     avg_overall_score = round(sum(c["overall_score_pct"] for c in case_evals) / max(1, total), 2)
+
+    u_plan = planner.usage_stats
+    u_vlm = planner.toolbox.vlm_usage_stats
+    total_calls = int(u_plan.get("calls", 0)) + int(u_vlm.get("calls", 0))
+    total_in = int(u_plan.get("input_tokens", 0)) + int(u_vlm.get("input_tokens", 0))
+    total_out = int(u_plan.get("output_tokens", 0)) + int(u_vlm.get("output_tokens", 0))
+    combined_usage = {
+        "planner": u_plan,
+        "vlm": u_vlm,
+        "calls": total_calls,
+        "input_tokens": total_in,
+        "output_tokens": total_out,
+    }
 
     # 2. Write /code/evaluation/eval_report.json and /code/evaluation/evaluation.md
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
@@ -131,7 +144,7 @@ def run_full_pipeline(use_llm: bool = True) -> Dict[str, Any]:
         "aggregate_rule_score_pct": avg_rule_score,
         "aggregate_overall_score_pct": avg_overall_score,
         "sample_decision_agreement_pct": None,
-        "usage_stats": planner.usage_stats,
+        "usage_stats": combined_usage,
         "runtime_ms": round(elapsed_ms, 2),
         "cases": case_evals,
     }
@@ -164,25 +177,33 @@ def run_full_pipeline(use_llm: bool = True) -> Dict[str, Any]:
     (EVAL_DIR / "evaluation.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     # 3. Write /code/evaluation/usage_report.md
-    u = planner.usage_stats
-    calls = int(u.get("calls", 0))
-    in_tok = int(u.get("input_tokens", 0))
-    out_tok = int(u.get("output_tokens", 0))
-    tot_tok = in_tok + out_tok
+    tot_tok = total_in + total_out
     avg_tok = round(tot_tok / max(1, total), 2)
-    avg_in = round(in_tok / max(1, total), 2)
-    avg_out = round(out_tok / max(1, total), 2)
-    est_cost = (in_tok / 1_000_000.0) * GEMINI_INPUT_PRICE_PER_1M + (
-        out_tok / 1_000_000.0
+    avg_in = round(total_in / max(1, total), 2)
+    avg_out = round(total_out / max(1, total), 2)
+    est_cost = (total_in / 1_000_000.0) * GEMINI_INPUT_PRICE_PER_1M + (
+        total_out / 1_000_000.0
     ) * GEMINI_OUTPUT_PRICE_PER_1M
     cost_per_req = est_cost / max(1, total)
 
     provider_desc = (
         "Google Gemini (`google-genai`)"
-        if calls > 0
+        if total_calls > 0
         else "None invoked in this run (deterministic Python fallback; `GEMINI_API_KEY` / `google-genai` not active)"
     )
-    model_name = u.get("model", "none") if calls > 0 else f"none (configured: `{DEFAULT_PLANNER_MODEL}`)"
+    model_name = DEFAULT_PLANNER_MODEL if total_calls > 0 else f"none (configured: `{DEFAULT_PLANNER_MODEL}`)"
+
+    p_calls = int(u_plan.get("calls", 0))
+    p_in = int(u_plan.get("input_tokens", 0))
+    p_out = int(u_plan.get("output_tokens", 0))
+    p_tot = p_in + p_out
+    p_cost = (p_in / 1_000_000.0) * GEMINI_INPUT_PRICE_PER_1M + (p_out / 1_000_000.0) * GEMINI_OUTPUT_PRICE_PER_1M
+
+    v_calls = int(u_vlm.get("calls", 0))
+    v_in = int(u_vlm.get("input_tokens", 0))
+    v_out = int(u_vlm.get("output_tokens", 0))
+    v_tot = v_in + v_out
+    v_cost = (v_in / 1_000_000.0) * GEMINI_INPUT_PRICE_PER_1M + (v_out / 1_000_000.0) * GEMINI_OUTPUT_PRICE_PER_1M
 
     usage_md = [
         "# Token Usage and Cost Report",
@@ -191,19 +212,20 @@ def run_full_pipeline(use_llm: bool = True) -> Dict[str, Any]:
         f"- **Requests Processed**: {total}",
         f"- **Model Providers Used**: {provider_desc}",
         f"- **Model Name(s)**: {model_name}",
-        f"- **Model Calls**: {calls}",
-        f"- **Input Tokens**: {in_tok:,} ({avg_in:.2f} per request)",
-        f"- **Output Tokens**: {out_tok:,} ({avg_out:.2f} per request)",
+        f"- **Model Calls**: {total_calls}",
+        f"- **Input Tokens**: {total_in:,} ({avg_in:.2f} per request)",
+        f"- **Output Tokens**: {total_out:,} ({avg_out:.2f} per request)",
         f"- **Total Tokens**: {tot_tok:,} ({avg_tok:.2f} per request)",
         f"- **Estimated Total Cost**: ${est_cost:.4f} USD (${cost_per_req:.6f} per request)",
         f"- **Runtime Latency**: {elapsed_ms:.1f} ms total ({elapsed_ms / max(1, total):.2f} ms/request)",
         "",
         "## Per-Model Breakdown",
         "",
-        "| Provider | Model | Calls | Input Tokens | Output Tokens | Total Tokens | Avg Tokens/Req | Est. Cost (USD) |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-        f"| {u.get('provider', 'deterministic-local')} | {u.get('model', 'none')} | {calls} | {in_tok:,} | {out_tok:,} | {tot_tok:,} | {avg_tok:.2f} | ${est_cost:.4f} |",
-        f"| **Overall Total** | — | **{calls}** | **{in_tok:,}** | **{out_tok:,}** | **{tot_tok:,}** | **{avg_tok:.2f}** | **${est_cost:.4f}** |",
+        "| Component | Provider | Model | Calls | Input Tokens | Output Tokens | Total Tokens | Avg Tokens/Req | Est. Cost (USD) |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        f"| Planner Synthesis | {u_plan.get('provider', 'deterministic-local')} | {u_plan.get('model', 'none')} | {p_calls} | {p_in:,} | {p_out:,} | {p_tot:,} | {p_tot / max(1, total):.2f} | ${p_cost:.4f} |",
+        f"| VLM Creative Inspection | {u_vlm.get('provider', 'google-genai')} | {u_vlm.get('model', DEFAULT_PLANNER_MODEL) if v_calls > 0 else 'none (cached/fallback)'} | {v_calls} | {v_in:,} | {v_out:,} | {v_tot:,} | {v_tot / max(1, total):.2f} | ${v_cost:.4f} |",
+        f"| **Overall Total** | — | — | **{total_calls}** | **{total_in:,}** | **{total_out:,}** | **{tot_tok:,}** | **{avg_tok:.2f}** | **${est_cost:.4f}** |",
     ]
     (EVAL_DIR / "usage_report.md").write_text("\n".join(usage_md) + "\n", encoding="utf-8")
 
@@ -215,7 +237,7 @@ def run_full_pipeline(use_llm: bool = True) -> Dict[str, Any]:
         "failed": failed,
         "aggregate_rule_score_pct": avg_rule_score,
         "runtime_ms": round(elapsed_ms, 2),
-        "usage_stats": u,
+        "usage_stats": combined_usage,
     }
 
 

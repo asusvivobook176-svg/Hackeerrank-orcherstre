@@ -1,7 +1,7 @@
 {
   "case_id": "case_03",
   "campaign_id": "campaign_02",
-  "timestamp": "2026-12-12T16:07:43.640842+00:00",
+  "timestamp": "2026-12-13T09:11:23.874994+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -1008,7 +1008,7 @@
         "detail": "late_gift_fulfillment_rate is pending (2026-12-12)."
       }
     ],
-    "rationale": "Fund ad_06 in Chicago ($73). ad_07 in Chicago failed late_gift_fulfillment_rate at 16.67%. ad_11 in Chicago remains pending at cutoff 2026-12-11. Leave $112 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_06 in Chicago ($73). ad_07 in Chicago failed late_gift_fulfillment_rate at 16.67%. ad_11 in Chicago remains pending at cutoff 2026-12-11. Leave $112 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

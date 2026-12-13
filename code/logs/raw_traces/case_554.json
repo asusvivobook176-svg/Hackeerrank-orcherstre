@@ -1,7 +1,7 @@
 {
   "case_id": "case_554",
   "campaign_id": "campaign_24",
-  "timestamp": "2026-12-13T08:50:34.720705+00:00",
+  "timestamp": "2026-12-13T09:14:43.964846+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -64,7 +64,7 @@
     "case_id": "case_554",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_113",
+        "ad_variant_id": "ad_114",
         "scope": {
           "scope_id": "scope_617"
         },
@@ -79,10 +79,10 @@
           "scope_id": "scope_617"
         },
         "spend_usd": 689.76,
-        "qualifying_outcomes": 216,
+        "qualifying_outcomes": 96,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.19,
+          "value": 7.18,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -165,8 +165,8 @@
         "detail": "ad_113 ran in Northeast on 2025-05-31 ($689.76 spent, 52,715 impressions, 1371 clicks)."
       },
       {
-        "source_id": "outcome-report_2630",
-        "detail": "Northeast qualifying outcome report for ad_113 (216)."
+        "source_id": "outcome-report_2633",
+        "detail": "Northeast qualifying outcome report for ad_113 (96)."
       },
       {
         "source_id": "secondary-report_1323",
@@ -201,7 +201,7 @@
         "detail": "post_publish_verification_failure_rate was 120 of 1584 (7.58%)."
       }
     ],
-    "rationale": "Fund ad_113 in Northeast ($145).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_114 in Northeast ($145).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

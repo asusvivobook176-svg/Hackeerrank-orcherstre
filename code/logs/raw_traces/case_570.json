@@ -1,7 +1,7 @@
 {
   "case_id": "case_570",
   "campaign_id": "campaign_03",
-  "timestamp": "2026-12-13T08:50:34.749246+00:00",
+  "timestamp": "2026-12-13T09:14:43.986193+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -169,6 +169,20 @@
     ],
     "creative_recommendations_json": [
       {
+        "ad_variant_id": "ad_12",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_632",
+        "proposed_change": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.",
+        "source_id": "ad-limit_632"
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_635",
+        "proposed_change": "Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.",
+        "source_id": "ad-limit_635"
+      },
+      {
         "ad_variant_id": "ad_13",
         "element": "video opening",
         "reference": "00:04–00:07.8",
@@ -260,6 +274,6 @@
       }
     ],
     "rationale": "Fund ad_12 in Seattle ($130).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

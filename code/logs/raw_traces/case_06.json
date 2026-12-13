@@ -1,7 +1,7 @@
 {
   "case_id": "case_06",
   "campaign_id": "campaign_05",
-  "timestamp": "2026-12-12T16:07:43.650628+00:00",
+  "timestamp": "2026-12-13T09:11:23.886489+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -828,6 +828,6 @@
       }
     ],
     "rationale": "Fund ad_27 in United States ($74), ad_27 in Canada ($86). ad_24 in United States failed guide_delivery_failure_rate at 20.0%. ad_25 in United States remains pending at cutoff 2026-02-04.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

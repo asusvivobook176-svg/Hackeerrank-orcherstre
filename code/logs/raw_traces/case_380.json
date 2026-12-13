@@ -1,7 +1,7 @@
 {
   "case_id": "case_380",
   "campaign_id": "campaign_04",
-  "timestamp": "2026-12-13T08:50:34.382221+00:00",
+  "timestamp": "2026-12-13T09:14:43.519591+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -79,10 +79,10 @@
           "scope_id": "scope_521"
         },
         "spend_usd": 538.79,
-        "qualifying_outcomes": 126,
+        "qualifying_outcomes": 56,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 4.28,
+          "value": 9.62,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -165,8 +165,8 @@
         "detail": "ad_21 ran in Greater London on 2026-11-25 ($538.79 spent, 52,718 impressions, 1710 clicks)."
       },
       {
-        "source_id": "outcome-report_2303",
-        "detail": "Greater London qualifying outcome report for ad_21 (126)."
+        "source_id": "outcome-report_2306",
+        "detail": "Greater London qualifying outcome report for ad_21 (56)."
       },
       {
         "source_id": "secondary-report_2513",
@@ -198,6 +198,6 @@
       }
     ],
     "rationale": "Fund ad_21 in Greater London ($135). ad_23 in Greater London failed approved_poster_share_of_qr_entries at 81.67%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

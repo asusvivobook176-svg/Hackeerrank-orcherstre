@@ -1,7 +1,7 @@
 {
   "case_id": "case_306",
   "campaign_id": "campaign_14",
-  "timestamp": "2026-12-13T08:50:34.247885+00:00",
+  "timestamp": "2026-12-13T09:14:43.181222+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -243,6 +243,6 @@
       }
     ],
     "rationale": "Fund ad_63 in designated area A ($140).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

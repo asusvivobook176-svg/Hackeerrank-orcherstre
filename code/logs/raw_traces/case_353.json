@@ -1,7 +1,7 @@
 {
   "case_id": "case_353",
   "campaign_id": "campaign_23",
-  "timestamp": "2026-12-13T08:50:34.339625+00:00",
+  "timestamp": "2026-12-13T09:14:43.410850+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "live_mode_misrouting_rate was 0 of 198 (0.0%)."
       }
     ],
-    "rationale": "Fund ad_107 in US Eastern ($70), ad_108 in US Pacific ($35). Leave $35 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_107 in US Eastern ($70), ad_108 in US Pacific ($35). Leave $35 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_349",
   "campaign_id": "campaign_05",
-  "timestamp": "2026-12-13T08:50:34.331815+00:00",
+  "timestamp": "2026-12-13T09:14:43.393443+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -208,6 +208,6 @@
       }
     ],
     "rationale": "Fund ad_25 in United States ($140). ad_24 in United States failed intended_audience_share_of_delivered_guides at 77.5%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_533",
   "campaign_id": "campaign_09",
-  "timestamp": "2026-12-13T08:50:34.683643+00:00",
+  "timestamp": "2026-12-13T09:14:43.922969+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -177,9 +177,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_41",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Curious what happens to your group chats when you switch? See how conversations carry over",
-        "proposed_change": "Test a sharper value/verification hook in ad_41 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_41 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_41"
       }
     ],
@@ -201,7 +201,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps eligible_fold8_return_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -262,7 +262,7 @@
         "detail": "eligible_fold8_return_rate was 39 of 585 (6.67%)."
       }
     ],
-    "rationale": "Fund ad_41 in California ($60), ad_42 in Texas ($90). ad_45 in California failed eligible_fold8_return_rate at 15.0%. Leave $10 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_41 in California ($60), ad_42 in Texas ($90). ad_45 in California failed eligible_fold8_return_rate at 15.0%. Leave $10 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

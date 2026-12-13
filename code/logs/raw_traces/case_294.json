@@ -1,7 +1,7 @@
 {
   "case_id": "case_294",
   "campaign_id": "campaign_06",
-  "timestamp": "2026-12-13T08:50:34.219891+00:00",
+  "timestamp": "2026-12-13T09:14:43.096705+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -167,7 +167,15 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_152",
+        "element": "This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.",
+        "reference": "ab-test_294",
+        "proposed_change": "Credit isolated change (This is the AT&T treatment in Dallas–Fort Worth. The caption opens with “Check all four devices before you start switching your household.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.) from ab-test_294 and replicate in eligible markets.",
+        "source_id": "ab-test_294"
+      }
+    ],
     "comparisons_json": [
       {
         "status": "analyzed",
@@ -240,6 +248,6 @@
       }
     ],
     "rationale": "Fund ad_152 in Dallas–Fort Worth ($145).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

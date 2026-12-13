@@ -1,7 +1,7 @@
 {
   "case_id": "case_619",
   "campaign_id": "campaign_18",
-  "timestamp": "2026-12-13T08:50:34.867713+00:00",
+  "timestamp": "2026-12-13T09:14:44.096776+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -156,7 +156,7 @@
         "detail": "substitution_rate was 7 of 93 (7.53%)."
       }
     ],
-    "rationale": "Fund ad_82 in Atlanta ($80). ad_81 in Atlanta remains pending at cutoff 2026-07-01. Leave $80 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_82 in Atlanta ($80). ad_81 in Atlanta remains pending at cutoff 2026-07-01. Leave $80 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

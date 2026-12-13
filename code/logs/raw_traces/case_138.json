@@ -1,7 +1,7 @@
 {
   "case_id": "case_138",
   "campaign_id": "campaign_04",
-  "timestamp": "2026-12-13T08:50:33.913841+00:00",
+  "timestamp": "2026-12-13T09:14:42.185153+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -169,9 +169,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_21",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster n",
-        "proposed_change": "Test a sharper value/verification hook in ad_21 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_21 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_21"
       }
     ],
@@ -193,7 +193,10 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps rejected_eligible_area_claim_rate <= 8% after both arms settle.",
+        "estimated_cost_usd": 46.0,
+        "available_for_test_usd": 46,
+        "fits_budget": true
       }
     ],
     "evidence_refs_json": [
@@ -250,7 +253,7 @@
         "detail": "rejected_eligible_area_claim_rate was 3 of 48 (6.25%)."
       }
     ],
-    "rationale": "Fund ad_21 in Greater London ($58), ad_23 in West Midlands ($77). ad_23 in Greater London failed rejected_eligible_area_claim_rate at 10.17%. Leave $46 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_21 in Greater London ($58), ad_23 in West Midlands ($77). ad_23 in Greater London failed rejected_eligible_area_claim_rate at 10.17%. Leave $46 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_25",
   "campaign_id": "campaign_24",
-  "timestamp": "2026-12-12T16:07:43.728687+00:00",
+  "timestamp": "2026-12-13T09:11:23.967779+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -808,7 +808,7 @@
         "detail": "published_workflow_verification_rate was 9 of 10 (90.0%)."
       }
     ],
-    "rationale": "Fund ad_113 in West Coast ($65). ad_113 in Northeast failed published_workflow_verification_rate at 82.61%. ad_116 in Northeast remains pending at cutoff 2026-02-15. Leave $106 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_113 in West Coast ($65). ad_113 in Northeast failed published_workflow_verification_rate at 82.61%. ad_116 in Northeast remains pending at cutoff 2026-02-15. Leave $106 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

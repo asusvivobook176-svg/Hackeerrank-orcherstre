@@ -1,7 +1,7 @@
 {
   "case_id": "case_197",
   "campaign_id": "campaign_17",
-  "timestamp": "2026-12-13T08:50:34.038737+00:00",
+  "timestamp": "2026-12-13T09:14:42.490319+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -64,21 +64,14 @@
     "case_id": "case_197",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_75",
-        "scope": {
-          "scope_id": "scope_417"
-        },
-        "allocation_usd": 69
-      },
-      {
         "ad_variant_id": "ad_76",
         "scope": {
           "scope_id": "scope_417"
         },
-        "allocation_usd": 86
+        "allocation_usd": 142
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 13,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_75",
@@ -89,9 +82,9 @@
         "qualifying_outcomes": 130,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 130,
+          "value": 20,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -114,9 +107,9 @@
         "qualifying_outcomes": 100,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 100,
+          "value": 32,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -139,9 +132,9 @@
         "qualifying_outcomes": 155,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 155,
+          "value": 55,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -216,7 +209,7 @@
         "detail": "dealer_no_show_rate was 48 of 312 (15.38%)."
       }
     ],
-    "rationale": "Fund ad_75 in Greater London ($69), ad_76 in Greater London ($86).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_76 in Greater London ($142). Leave $13 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

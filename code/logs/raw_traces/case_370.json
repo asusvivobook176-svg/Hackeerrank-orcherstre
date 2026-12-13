@@ -1,7 +1,7 @@
 {
   "case_id": "case_370",
   "campaign_id": "campaign_09",
-  "timestamp": "2026-12-13T08:50:34.361917+00:00",
+  "timestamp": "2026-12-13T09:14:43.489582+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -164,7 +164,7 @@
         "detail": "eligible_fold8_return_rate was 16 of 328 (4.88%)."
       }
     ],
-    "rationale": "Fund ad_42 in Texas ($80). Leave $80 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_42 in Texas ($80). Leave $80 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

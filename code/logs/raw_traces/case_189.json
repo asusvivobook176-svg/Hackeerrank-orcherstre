@@ -1,7 +1,7 @@
 {
   "case_id": "case_189",
   "campaign_id": "campaign_30",
-  "timestamp": "2026-12-13T08:50:34.017349+00:00",
+  "timestamp": "2026-12-13T09:14:42.415340+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -89,10 +89,10 @@
           "scope_id": "scope_415"
         },
         "spend_usd": 559.38,
-        "qualifying_outcomes": 144,
+        "qualifying_outcomes": 84,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 3.88,
+          "value": 6.66,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -175,8 +175,8 @@
         "detail": "ad_139 ran in Northeast on 2026-10-30 ($559.38 spent, 68,719 impressions, 2056 clicks)."
       },
       {
-        "source_id": "outcome-report_1931",
-        "detail": "Northeast qualifying outcome report for ad_139 (144)."
+        "source_id": "outcome-report_1934",
+        "detail": "Northeast qualifying outcome report for ad_139 (84)."
       },
       {
         "source_id": "secondary-report_2516",
@@ -208,6 +208,6 @@
       }
     ],
     "rationale": "Fund ad_139 in Northeast ($130). ad_140 in Northeast remains pending at cutoff 2026-11-13.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

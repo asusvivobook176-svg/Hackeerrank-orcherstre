@@ -1,7 +1,7 @@
 {
   "case_id": "case_505",
   "campaign_id": "campaign_25",
-  "timestamp": "2026-12-13T08:50:34.634565+00:00",
+  "timestamp": "2026-12-13T09:14:43.871937+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -226,7 +226,7 @@
         "detail": "eligible_soundgear_clips_return_rate was 44 of 604 (7.28%)."
       }
     ],
-    "rationale": "Fund ad_117 in California ($75), ad_118 in Florida ($35). Leave $40 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_117 in California ($75), ad_118 in Florida ($35). Leave $40 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_635",
   "campaign_id": "campaign_30",
-  "timestamp": "2026-12-13T08:50:34.897834+00:00",
+  "timestamp": "2026-12-13T09:14:44.128167+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -56,14 +56,14 @@
     "case_id": "case_635",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_140",
+        "ad_variant_id": "ad_139",
         "scope": {
           "scope_id": "scope_654"
         },
-        "allocation_usd": 65
+        "allocation_usd": 130
       }
     ],
-    "unallocated_budget_usd": 65,
+    "unallocated_budget_usd": 0,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_139",
@@ -71,12 +71,12 @@
           "scope_id": "scope_654"
         },
         "spend_usd": 106.94,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 21,
         "primary": {
           "name": "cost_per_outcome",
-          "value": null,
+          "value": 5.09,
           "unit": "USD",
-          "status": "pending"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "workflow_verification_failure_rate",
@@ -132,8 +132,8 @@
         "detail": "ad_139 ran in Northeast on 2026-10-31 ($106.94 spent, 7,400 impressions, 219 clicks)."
       },
       {
-        "source_id": "outcome-report_2765",
-        "detail": "Northeast qualifying outcome report for ad_139 (pending)."
+        "source_id": "outcome-report_2766",
+        "detail": "Northeast qualifying outcome report for ad_139 (21)."
       },
       {
         "source_id": "secondary-report_1381",
@@ -156,7 +156,7 @@
         "detail": "workflow_verification_failure_rate was 11 of 112 (9.82%)."
       }
     ],
-    "rationale": "Fund ad_140 in Northeast ($65). ad_139 in Northeast remains pending at cutoff 2026-11-11. Leave $65 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_139 in Northeast ($130).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

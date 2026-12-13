@@ -1,7 +1,7 @@
 {
   "case_id": "case_236",
   "campaign_id": "campaign_03",
-  "timestamp": "2026-12-13T08:50:34.107698+00:00",
+  "timestamp": "2026-12-13T09:14:42.789733+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -169,6 +169,20 @@
     ],
     "creative_recommendations_json": [
       {
+        "ad_variant_id": "ad_12",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_629",
+        "proposed_change": "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+        "source_id": "ad-limit_629"
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_626",
+        "proposed_change": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+        "source_id": "ad-limit_626"
+      },
+      {
         "ad_variant_id": "ad_13",
         "element": "video opening",
         "reference": "00:04–00:07.8",
@@ -260,6 +274,6 @@
       }
     ],
     "rationale": "Fund ad_12 in Seattle ($130).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

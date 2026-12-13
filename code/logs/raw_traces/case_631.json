@@ -1,7 +1,7 @@
 {
   "case_id": "case_631",
   "campaign_id": "campaign_21",
-  "timestamp": "2026-12-13T08:50:34.892626+00:00",
+  "timestamp": "2026-12-13T09:14:44.121712+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -177,9 +177,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_97",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your",
-        "proposed_change": "Test a sharper value/verification hook in ad_97 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_97 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_97"
       }
     ],
@@ -201,7 +201,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps seven_day_uninstall_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -263,6 +263,6 @@
       }
     ],
     "rationale": "Fund ad_97 in Colorado ($80), ad_98 in Texas ($50). ad_99 in Colorado failed seven_day_uninstall_rate at 15.0%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

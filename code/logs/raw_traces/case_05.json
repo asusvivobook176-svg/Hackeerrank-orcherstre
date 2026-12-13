@@ -1,7 +1,7 @@
 {
   "case_id": "case_05",
   "campaign_id": "campaign_04",
-  "timestamp": "2026-12-12T16:07:43.647203+00:00",
+  "timestamp": "2026-12-13T09:11:23.882059+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -1002,7 +1002,7 @@
         "detail": "gift_claim_rejection_rate was 6 of 32 (18.75%)."
       }
     ],
-    "rationale": "Fund ad_21 in West Midlands ($87), ad_23 in Greater London ($74). ad_19 in Greater London failed gift_claim_rejection_rate at 20.0%. ad_22 in Greater London remains pending at cutoff 2026-12-07. Leave $21 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_21 in West Midlands ($87), ad_23 in Greater London ($74). ad_19 in Greater London failed gift_claim_rejection_rate at 20.0%. ad_22 in Greater London remains pending at cutoff 2026-12-07. Leave $21 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

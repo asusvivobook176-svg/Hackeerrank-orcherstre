@@ -1,7 +1,7 @@
 {
   "case_id": "case_628",
   "campaign_id": "campaign_18",
-  "timestamp": "2026-12-13T08:50:34.887189+00:00",
+  "timestamp": "2026-12-13T09:14:44.115590+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -177,9 +177,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_81",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery f",
-        "proposed_change": "Test a sharper value/verification hook in ad_81 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_81 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_81"
       }
     ],
@@ -201,7 +201,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window."
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps substitution_rate <= 10% after both arms settle."
       }
     ],
     "evidence_refs_json": [
@@ -262,7 +262,7 @@
         "detail": "substitution_rate was 48 of 608 (7.89%)."
       }
     ],
-    "rationale": "Fund ad_81 in Atlanta ($60), ad_82 in Chicago ($90). ad_84 in Atlanta failed substitution_rate at 14.95%. Leave $10 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_81 in Atlanta ($60), ad_82 in Chicago ($90). ad_84 in Atlanta failed substitution_rate at 14.95%. Leave $10 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

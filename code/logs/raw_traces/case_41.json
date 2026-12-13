@@ -1,7 +1,7 @@
 {
   "case_id": "case_41",
   "campaign_id": "campaign_04",
-  "timestamp": "2026-12-13T08:50:33.742511+00:00",
+  "timestamp": "2026-12-13T09:14:41.705462+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -167,7 +167,15 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "element": "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “Learn More”. Added an opening line to the existing ad copy.",
+        "reference": "ab-test_41",
+        "proposed_change": "Credit isolated change (This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “Learn More”. Added an opening line to the existing ad copy.) from ab-test_41 and replicate in eligible markets.",
+        "source_id": "ab-test_41"
+      }
+    ],
     "comparisons_json": [
       {
         "status": "analyzed",
@@ -240,6 +248,6 @@
       }
     ],
     "rationale": "Fund ad_147 in Greater London ($135).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

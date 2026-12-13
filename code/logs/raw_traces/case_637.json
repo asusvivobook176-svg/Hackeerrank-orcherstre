@@ -1,7 +1,7 @@
 {
   "case_id": "case_637",
   "campaign_id": "campaign_30",
-  "timestamp": "2026-12-12T16:07:43.769756+00:00",
+  "timestamp": "2026-12-13T09:11:24.009605+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -129,9 +129,9 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_139",
-        "element": "primary copy",
+        "element": "primary copy / opening hook",
         "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check",
-        "proposed_change": "Test a sharper value/verification hook in ad_139 copy while holding media and CTA fixed.",
+        "proposed_change": "Test a focused creative variation on ad_139 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
         "source_id": "ad_139"
       }
     ],
@@ -153,7 +153,7 @@
           "offer",
           "budget per arm"
         ],
-        "decision_rule": "Switch to treatment arm only if primary KPI improves AND secondary guardrail remains within client limit after settlement window.",
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps workflow_verification_failure_rate <= 6% after both arms settle.",
         "estimated_cost_usd": 50.0,
         "available_for_test_usd": 30,
         "fits_budget": false
@@ -197,7 +197,7 @@
         "detail": "workflow_verification_failure_rate was 2 of 24 (8.33%)."
       }
     ],
-    "rationale": "Fund ad_139 in Northeast ($120). ad_142 in Northeast failed workflow_verification_failure_rate at 8.33%. Leave $30 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_139 in Northeast ($120). ad_142 in Northeast failed workflow_verification_failure_rate at 8.33%. Leave $30 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

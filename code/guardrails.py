@@ -7,16 +7,20 @@ Never delegates budget math, eligibility, or limit checks to an LLM.
 Checks enforced:
 1. Total allocation <= budget_usd and (sum(allocations) + unallocated_budget_usd == budget_usd).
 2. No spend on ineligible scopes (eligible != 1) or paused/zero-cap ads/scopes.
-3. Each allocation respects both scope.max_spend_usd and effective ad_limits (<= as_of).
-4. Each funded (ad_variant_id, scope_id) has a confirmed secondary metric passing client limits,
-   a confirmed positive/valid primary metric, and no pending settlement.
-5. Every cited source_id in evidence_refs_json exists in the retrieved evidence IDs for this case.
+3. Each allocation respects scope.max_spend_usd, effective ad_limits (<= as_of),
+   and any effective shared caps across multiple ads stated in the request.
+4. Indivisible / single-block bookings allocate at most one complete block at its quoted price.
+5. Each funded (ad_variant_id, scope_id) has a confirmed secondary metric passing client limits,
+   a confirmed (or reservation-projected) valid primary metric, and no pending settlement.
+6. Every cited source_id in evidence_refs_json exists in the retrieved evidence IDs for this case.
+7. Proposed comparison feasibility flags (fits_budget) match exact math.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 try:
     from .data_loader import DatasetStore, MarketingRequest
@@ -33,6 +37,44 @@ class GuardrailResult:
 
 def _round2(val: float) -> float:
     return round(val, 2)
+
+
+def extract_effective_shared_caps(question: str, as_of: str) -> List[Tuple[Set[str], float]]:
+    """
+    Parse shared-cap clauses in the request prose, e.g.:
+    'The shared cap covers ad_135 and ad_136 together. The shared cap published and
+    effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110.'
+    Returns [(ad_set, effective_cap_usd), ...].
+    """
+    if "shared cap" not in question.lower():
+        return []
+    m_ads = re.search(r"shared cap covers\s+([a-z0-9_,\s]+?)\s+together", question, re.I)
+    if not m_ads:
+        return []
+    ad_ids = set(re.findall(r"ad_\d+", m_ads.group(1)))
+    if not ad_ids:
+        return []
+
+    dated: List[Tuple[str, float]] = []
+    for m_cap in re.finditer(
+        r"shared cap published and effective on\s+(\d{4}-\d{2}-\d{2})\s+(?:was|is)\s+\$(\d+(?:\.\d+)?)",
+        question,
+        re.I,
+    ):
+        eff_date = m_cap.group(1)
+        cap_val = float(m_cap.group(2))
+        if eff_date <= as_of:
+            dated.append((eff_date, cap_val))
+
+    if dated:
+        dated.sort(key=lambda x: x[0], reverse=True)
+        return [(ad_ids, dated[0][1])]
+
+    # Fallback: undated shared cap
+    m_plain = re.search(r"shared cap[^.$]*\$(\d+(?:\.\d+)?)", question, re.I)
+    if m_plain:
+        return [(ad_ids, float(m_plain.group(1)))]
+    return []
 
 
 def validate_plan(
@@ -63,6 +105,17 @@ def validate_plan(
             f"Budget mismatch: allocated (${alloc_sum}) + unallocated (${unallocated}) != budget (${req.budget_usd})."
         )
 
+    # Single-block / indivisible reservation constraint
+    if re.search(
+        r"book at most one complete block|use at most one|no partial blocks|full-budget alternatives",
+        req.question,
+        re.I,
+    ):
+        if len(allocations) > 1:
+            errors.append(
+                f"Request allows at most one complete block/reservation, got {len(allocations)} allocations."
+            )
+
     # Index scopes & computed metrics
     scopes = {s["scope_id"]: s for s in store.scopes_by_case.get(req.case_id, [])}
     metrics_by_key = {
@@ -71,6 +124,7 @@ def validate_plan(
 
     # 2. Scope eligibility, caps, ad_limits, and secondary metric guardrails
     scope_totals: Dict[str, float] = {}
+    ad_totals: Dict[str, float] = {}
     for alloc in allocations:
         ad_id = alloc.get("ad_variant_id", "")
         scope_id = (alloc.get("scope") or {}).get("scope_id", "")
@@ -94,6 +148,7 @@ def validate_plan(
         if sc.get("eligible") != 1:
             errors.append(f"Funded ineligible scope '{scope_id}' (eligible={sc.get('eligible')}).")
 
+        ad_totals[ad_id] = _round2(ad_totals.get(ad_id, 0.0) + amount)
         scope_totals[scope_id] = _round2(scope_totals.get(scope_id, 0.0) + amount)
         if sc.get("max_spend_usd") is not None and scope_totals[scope_id] > float(sc["max_spend_usd"]) + 0.01:
             errors.append(
@@ -109,12 +164,18 @@ def validate_plan(
             and lim["reported_on"] <= req.as_of
         ]
         if active_limits:
-            active_limits.sort(key=lambda x: x["effective_on"], reverse=True)
+            active_limits.sort(key=lambda x: (x["effective_on"], x["reported_on"], x["limit_id"]), reverse=True)
             cap = active_limits[0].get("max_spend_usd")
             if cap is not None and amount > float(cap) + 0.01:
                 errors.append(
                     f"Allocation ${amount} for {ad_id} in {scope_id} exceeds ad limit ${cap} ({active_limits[0]['limit_id']})."
                 )
+            reason = active_limits[0].get("reason") or ""
+            if cap is not None and re.search(r"indivisible|no partial placement|full \$\d+", reason, re.I):
+                if abs(amount - float(cap)) > 0.01:
+                    errors.append(
+                        f"Indivisible block allocation ${amount} for {ad_id} in {scope_id} must equal full quote ${cap}."
+                    )
 
         # Performance & guardrail verification
         m = metrics_by_key.get((ad_id, scope_id))
@@ -123,7 +184,7 @@ def validate_plan(
                 f"No performance evidence by cutoff {req.as_of} for funded placement ({ad_id}, {scope_id})."
             )
             continue
-        if m["primary"]["status"] != "confirmed" or m["primary"]["value"] is None:
+        if m["primary"]["status"] not in ("confirmed", "projected") or m["primary"]["value"] is None:
             errors.append(
                 f"Primary metric for ({ad_id}, {scope_id}) is {m['primary']['status']} at cutoff {req.as_of}; cannot fund."
             )
@@ -136,6 +197,14 @@ def validate_plan(
             errors.append(
                 f"Secondary guardrail failed or pending for ({ad_id}, {scope_id}): "
                 f"status={sec['status']}, value={sec['value']}%, limit={sec['operator']} {sec['limit']}%."
+            )
+
+    # Shared cap checks across multiple ads
+    for ad_set, cap_usd in extract_effective_shared_caps(req.question, req.as_of):
+        combined = _round2(sum(ad_totals.get(a, 0.0) for a in ad_set))
+        if combined > cap_usd + 0.01:
+            errors.append(
+                f"Combined allocation ${combined} across {sorted(ad_set)} exceeds shared cap ${cap_usd}."
             )
 
     # 3. Evidence citation integrity

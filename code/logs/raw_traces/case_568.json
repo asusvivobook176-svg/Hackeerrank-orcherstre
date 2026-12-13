@@ -1,7 +1,7 @@
 {
   "case_id": "case_568",
   "campaign_id": "campaign_02",
-  "timestamp": "2026-12-13T08:50:34.743842+00:00",
+  "timestamp": "2026-12-13T09:14:43.981039+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -56,14 +56,14 @@
     "case_id": "case_568",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_11",
+        "ad_variant_id": "ad_09",
         "scope": {
           "scope_id": "scope_627"
         },
-        "allocation_usd": 62
+        "allocation_usd": 125
       }
     ],
-    "unallocated_budget_usd": 63,
+    "unallocated_budget_usd": 0,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_09",
@@ -71,12 +71,12 @@
           "scope_id": "scope_627"
         },
         "spend_usd": 95.06,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 21,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": null,
+          "value": 21,
           "unit": "count",
-          "status": "pending"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "late_gift_fulfillment_rate",
@@ -132,8 +132,8 @@
         "detail": "ad_09 ran in Twin Cities on 2026-12-05 ($95.06 spent, 8,789 impressions, 344 clicks)."
       },
       {
-        "source_id": "outcome-report_2668",
-        "detail": "Twin Cities qualifying outcome report for ad_09 (pending)."
+        "source_id": "outcome-report_2669",
+        "detail": "Twin Cities qualifying outcome report for ad_09 (21)."
       },
       {
         "source_id": "secondary-report_1339",
@@ -156,7 +156,7 @@
         "detail": "late_gift_fulfillment_rate was 4 of 113 (3.54%)."
       }
     ],
-    "rationale": "Fund ad_11 in Twin Cities ($62). ad_09 in Twin Cities remains pending at cutoff 2026-12-16. Leave $63 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_09 in Twin Cities ($125).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

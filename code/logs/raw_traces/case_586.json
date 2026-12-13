@@ -1,7 +1,7 @@
 {
   "case_id": "case_586",
   "campaign_id": "campaign_17",
-  "timestamp": "2026-12-13T08:50:34.791597+00:00",
+  "timestamp": "2026-12-13T09:14:44.023016+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -79,16 +79,9 @@
           "scope_id": "scope_638"
         },
         "allocation_usd": 139
-      },
-      {
-        "ad_variant_id": "ad_76",
-        "scope": {
-          "scope_id": "scope_638"
-        },
-        "allocation_usd": 16
       }
     ],
-    "unallocated_budget_usd": 0,
+    "unallocated_budget_usd": 16,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_75",
@@ -96,12 +89,12 @@
           "scope_id": "scope_638"
         },
         "spend_usd": 454.8,
-        "qualifying_outcomes": 156,
+        "qualifying_outcomes": 96,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 156,
+          "value": 29,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -124,9 +117,9 @@
         "qualifying_outcomes": 120,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 120,
+          "value": 19,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -149,9 +142,9 @@
         "qualifying_outcomes": 186,
         "primary": {
           "name": "max_confirmed_outcomes",
-          "value": 186,
+          "value": 63,
           "unit": "count",
-          "status": "confirmed"
+          "status": "projected"
         },
         "secondary": {
           "name": "dealer_no_show_rate",
@@ -186,8 +179,8 @@
         "detail": "ad_75 in scope_638 capped at $139.0. Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
       },
       {
-        "source_id": "outcome-report_2705",
-        "detail": "Greater London qualifying outcome report for ad_75 (156)."
+        "source_id": "outcome-report_2708",
+        "detail": "Greater London qualifying outcome report for ad_75 (96)."
       },
       {
         "source_id": "secondary-report_1356",
@@ -226,7 +219,7 @@
         "detail": "dealer_no_show_rate was 84 of 546 (15.38%)."
       }
     ],
-    "rationale": "Fund ad_75 in Greater London ($139), ad_76 in Greater London ($16).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_75 in Greater London ($139). Leave $16 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

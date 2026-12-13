@@ -1,7 +1,7 @@
 {
   "case_id": "case_293",
   "campaign_id": "campaign_03",
-  "timestamp": "2026-12-13T08:50:34.214779+00:00",
+  "timestamp": "2026-12-13T09:14:43.094046+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -255,6 +255,6 @@
       }
     ],
     "rationale": "Fund ad_13 in Seattle ($62), ad_12 in Boston ($58). ad_12 in Seattle failed seven_day_uninstall_rate at 12.07%.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

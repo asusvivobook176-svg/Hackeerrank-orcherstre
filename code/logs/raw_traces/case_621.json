@@ -1,7 +1,7 @@
 {
   "case_id": "case_621",
   "campaign_id": "campaign_19",
-  "timestamp": "2026-12-13T08:50:34.870815+00:00",
+  "timestamp": "2026-12-13T09:14:44.100080+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -56,14 +56,14 @@
     "case_id": "case_621",
     "allocations_json": [
       {
-        "ad_variant_id": "ad_86",
+        "ad_variant_id": "ad_85",
         "scope": {
           "scope_id": "scope_648"
         },
-        "allocation_usd": 60
+        "allocation_usd": 120
       }
     ],
-    "unallocated_budget_usd": 60,
+    "unallocated_budget_usd": 0,
     "decision_metrics_json": [
       {
         "ad_variant_id": "ad_85",
@@ -71,12 +71,12 @@
           "scope_id": "scope_648"
         },
         "spend_usd": 98.05,
-        "qualifying_outcomes": null,
+        "qualifying_outcomes": 22,
         "primary": {
           "name": "cost_per_outcome",
-          "value": null,
+          "value": 4.46,
           "unit": "USD",
-          "status": "pending"
+          "status": "confirmed"
         },
         "secondary": {
           "name": "first_order_delivery_failure_rate",
@@ -132,8 +132,8 @@
         "detail": "ad_85 ran in Hyderabad on 2026-11-06 ($98.05 spent, 22,198 impressions, 685 clicks)."
       },
       {
-        "source_id": "outcome-report_2742",
-        "detail": "Hyderabad qualifying outcome report for ad_85 (pending)."
+        "source_id": "outcome-report_2743",
+        "detail": "Hyderabad qualifying outcome report for ad_85 (22)."
       },
       {
         "source_id": "secondary-report_1371",
@@ -156,7 +156,7 @@
         "detail": "first_order_delivery_failure_rate was 6 of 73 (8.22%)."
       }
     ],
-    "rationale": "Fund ad_86 in Hyderabad ($60). ad_85 in Hyderabad remains pending at cutoff 2026-11-17. Leave $60 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_85 in Hyderabad ($120).",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

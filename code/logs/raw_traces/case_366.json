@@ -1,7 +1,7 @@
 {
   "case_id": "case_366",
   "campaign_id": "campaign_06",
-  "timestamp": "2026-12-13T08:50:34.358777+00:00",
+  "timestamp": "2026-12-13T09:14:43.486148+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -159,8 +159,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "primary copy / opening hook",
+        "reference": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the o",
+        "proposed_change": "Test a focused creative variation on ad_29 addressing the request hypothesis while holding offer, CTA, and audience fixed.",
+        "source_id": "ad_29"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: current ad_29 opening (00:00–00:01.3, 2.03% CTA)",
+          "Treatment: open with 00:01.3–00:04.1 segment (4.42% CTA)"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "offer",
+          "budget per arm"
+        ],
+        "decision_rule": "Switch if the treatment improves cost_per_outcome and keeps number_transfer_failure_rate <= 10% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_366",
@@ -215,7 +243,7 @@
         "detail": "number_transfer_failure_rate was 24 of 292 (8.22%)."
       }
     ],
-    "rationale": "Fund ad_29 in Dallas–Fort Worth ($72). ad_28 in Dallas–Fort Worth remains pending at cutoff 2026-03-11. Leave $73 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_29 in Dallas–Fort Worth ($72). ad_28 in Dallas–Fort Worth remains pending at cutoff 2026-03-11. Leave $73 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

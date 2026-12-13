@@ -1,7 +1,7 @@
 {
   "case_id": "case_397",
   "campaign_id": "campaign_27",
-  "timestamp": "2026-12-13T08:50:34.418218+00:00",
+  "timestamp": "2026-12-13T09:14:43.620522+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -97,10 +97,10 @@
           "scope_id": "scope_1277"
         },
         "spend_usd": 791.44,
-        "qualifying_outcomes": 105,
+        "qualifying_outcomes": 101,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.54,
+          "value": 7.84,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -122,10 +122,10 @@
           "scope_id": "scope_1277"
         },
         "spend_usd": 791.44,
-        "qualifying_outcomes": 105,
+        "qualifying_outcomes": 75,
         "primary": {
           "name": "cost_per_outcome",
-          "value": 7.54,
+          "value": 10.55,
           "unit": "USD",
           "status": "confirmed"
         },
@@ -170,6 +170,20 @@
     "creative_recommendations_json": [
       {
         "ad_variant_id": "ad_208",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_873",
+        "proposed_change": "Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+        "source_id": "ad-limit_873"
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "element": "placement artwork & caption clearance",
+        "reference": "ad-limit_874",
+        "proposed_change": "Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+        "source_id": "ad-limit_874"
+      },
+      {
+        "ad_variant_id": "ad_208",
         "element": "video opening",
         "reference": "00:02.2–00:03.1",
         "proposed_change": "Open with the 00:02.2–00:03.1 segment (0.67% CTA rate, 63/9343 starts vs 0.31% opening).",
@@ -190,7 +204,7 @@
         "held_fixed": [
           "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
         ],
-        "finding": "arm_01: $791.44 spend, 105 outcomes ($7.54), featured_bar_substitution_rate 6.52% (24/368); arm_02: $791.44 spend, 105 outcomes ($7.54), featured_bar_substitution_rate 7.41% (32/432)"
+        "finding": "arm_01: $791.44 spend, 101 outcomes ($7.84), featured_bar_substitution_rate 6.52% (24/368); arm_02: $791.44 spend, 75 outcomes ($10.55), featured_bar_substitution_rate 7.41% (32/432)"
       },
       {
         "status": "proposed",
@@ -230,8 +244,8 @@
         "detail": "ad_208 in scope_1277 capped at $160.0. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
       },
       {
-        "source_id": "outcome-report_4691",
-        "detail": "Northeast qualifying outcome report for ad_208 (105)."
+        "source_id": "outcome-report_5252",
+        "detail": "Northeast qualifying outcome report for ad_208 (101)."
       },
       {
         "source_id": "secondary-report_2260",
@@ -246,8 +260,8 @@
         "detail": "ad_209 in scope_1277 capped at $160.0. Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
       },
       {
-        "source_id": "outcome-report_4693",
-        "detail": "Northeast qualifying outcome report for ad_209 (105)."
+        "source_id": "outcome-report_5253",
+        "detail": "Northeast qualifying outcome report for ad_209 (75)."
       },
       {
         "source_id": "secondary-report_2261",
@@ -279,6 +293,6 @@
       }
     ],
     "rationale": "Fund ad_208 in Northeast ($160).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

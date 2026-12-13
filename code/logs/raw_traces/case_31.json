@@ -1,7 +1,7 @@
 {
   "case_id": "case_31",
   "campaign_id": "campaign_30",
-  "timestamp": "2026-12-12T16:07:43.759301+00:00",
+  "timestamp": "2026-12-13T09:11:23.992675+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -163,6 +163,18 @@
       "args": {
         "ad_id": "ad_142",
         "scope_id": "scope_100",
+        "as_of": "2026-11-26"
+      }
+    },
+    {
+      "tool": "propose_test",
+      "args": {
+        "ad_set": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142"
+        ],
         "as_of": "2026-11-26"
       }
     }
@@ -599,8 +611,36 @@
         }
       }
     ],
-    "creative_recommendations_json": [],
-    "comparisons_json": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "video opening",
+        "reference": "00:01.2–00:03.1",
+        "proposed_change": "Open with the 00:01.2–00:03.1 segment (0.55% CTA rate, 3/545 starts vs 0.0% opening).",
+        "source_id": "video-segment_430"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current ad_139 opening",
+          "ad_139 opening at 00:01.2–00:03.1"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit improves cost_per_outcome and keeps workflow_verification_failure_rate <= 6% after both arms settle."
+      }
+    ],
     "evidence_refs_json": [
       {
         "source_id": "case_31",
@@ -813,9 +853,13 @@
       {
         "source_id": "secondary-report_577",
         "detail": "workflow_verification_failure_rate was 1 of 20 (5.0%)."
+      },
+      {
+        "source_id": "video-segment_430",
+        "detail": "Segment 00:01.2–00:03.1 of ad_139 (delivery_510) logged 3 CTA clicks on 545 starts."
       }
     ],
     "rationale": "Fund ad_139 in Northeast ($79), ad_139 in West Coast ($72). ad_141 in West Coast failed workflow_verification_failure_rate at 20.0%. ad_140 in West Coast remains pending at cutoff 2026-11-26.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

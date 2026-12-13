@@ -1,7 +1,7 @@
 {
   "case_id": "case_64",
   "campaign_id": "campaign_28",
-  "timestamp": "2026-12-13T08:50:33.786551+00:00",
+  "timestamp": "2026-12-13T09:14:41.794958+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -220,6 +220,6 @@
       }
     ],
     "rationale": "Fund ad_131 in Texas ($120).",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }

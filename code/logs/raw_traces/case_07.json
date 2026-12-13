@@ -1,7 +1,7 @@
 {
   "case_id": "case_07",
   "campaign_id": "campaign_06",
-  "timestamp": "2026-12-12T16:07:43.654592+00:00",
+  "timestamp": "2026-12-13T09:11:23.891233+00:00",
   "synthesis_mode": "deterministic_fallback",
   "tool_calls": [
     {
@@ -859,7 +859,7 @@
         "detail": "Segment 00:01.3–00:04.1 of ad_29 (delivery_106) logged 46 CTA clicks on 763 starts."
       }
     ],
-    "rationale": "Fund ad_31 in Dallas–Fort Worth ($65), ad_28 in Houston ($78). ad_29 in Houston failed port_completion_failure_rate at 17.65%. ad_31 in Houston remains pending at cutoff 2026-03-10. Leave $57 unallocated due to spend caps or pending evidence.",
-    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, or a proposed A/B test outperforming the active rollout variant."
+    "rationale": "Fund ad_31 in Dallas–Fort Worth ($65), ad_28 in Houston ($78). ad_29 in Houston failed port_completion_failure_rate at 17.65%. ad_31 in Houston remains pending at cutoff 2026-03-10. Leave $57 unallocated due to spend caps, block rules, or pending evidence.",
+    "what_would_change_this": "Pending reports settling within the secondary limit at a better primary metric, a cap/clearance revision by the decision date, or a proposed A/B test outperforming the active variant."
   }
 }
